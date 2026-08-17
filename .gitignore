@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Store contents. The watchlist itself is tracked (data/researchers.json) because it
+# carries hand-verified identities and the evidence they were accepted on; everything
+# else under data/ is rebuildable by a pull and too large to version.
+data/*
+!data/researchers.json

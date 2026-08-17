@@ -1,0 +1,2507 @@
+{
+  "version": 1,
+  "researchers": [
+    {
+      "researcher_id": "alex-waibel-kit",
+      "display_name": "Alex Waibel",
+      "name_variants": [
+        "A Waibel",
+        "A. Waibel",
+        "A.H. Waibel",
+        "ALEX WAIBEL",
+        "Alex  Waibel",
+        "Alex H. Waibel",
+        "Alex WAIBEL",
+        "Alex Waibe",
+        "Alex Waibel, Alex",
+        "Alexander H. Waibel",
+        "Alexander Waibel",
+        "Waibel, A.",
+        "Waibel, Alex",
+        "Waibel, Alexander"
+      ],
+      "ids": {
+        "orcid": null,
+        "openalex": "A5110453805",
+        "semantic_scholar": "2239133117",
+        "dblp": "08/2456",
+        "kitopen": "p2368.105",
+        "arxiv_author_query": "Alex Waibel",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Department of Informatics, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Carnegie Mellon University, Computer Science Department, USA",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Institut Mihajlo Pupin",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:31.726076Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Waibel",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Waibel'",
+          "Alex Waibel",
+          "  affiliations: Karlsruhe Institute of Technology, Department of Informatics, Germany; Carnegie Mellon University, Computer Science Department, USA",
+          "  works: 702",
+          "  sources: dblp=08/2456",
+          "updated 2026-08-17: ids.openalex: - -> A5110453805; name_variants: + A Waibel, A. Waibel, A.H. Waibel, ALEX WAIBEL, Alex  Waibel, Alex H. Waibel, Alex WAIBEL, Alex Waibe, Alex Waibel, Alex, Waibel, A., Waibel, Alex, Waibel, Alexander",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2239133117; affiliations: + Karlsruhe Institute of Technology; affiliations: + Institut Mihajlo Pupin"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:31.726076Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 108
+    },
+    {
+      "researcher_id": "alexandros-stamatakis-hits",
+      "display_name": "Alexandros Stamatakis",
+      "name_variants": [
+        "A Stamatakis",
+        "A. P. Stamatakis",
+        "A. Stamatakis",
+        "A.P. Stamatakis",
+        "Alexandros P. Stamatakis",
+        "Alexis Stamatakis",
+        "Stamatakis, A.",
+        "Stamatakis, Alexandros",
+        "Stamatakis, Alexandros P."
+      ],
+      "ids": {
+        "orcid": "0000-0003-0353-0691",
+        "openalex": "A5025640090",
+        "semantic_scholar": null,
+        "dblp": "01/501",
+        "kitopen": "p1171.105",
+        "arxiv_author_query": "Alexandros Stamatakis",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Heidelberg Institute for Theoretical Studies, Exelixis Lab, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology, Institute for Theoretical Informatics, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Swiss Federal Institute of Technology (EPFL), Lausanne, Switzerland",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Foundation for Research & Technology Hellas (FORTH), Heraklion, Greece",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "SIB Swiss Institute of Bioinformatics",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:16.701354Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Stamatakis",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Stamatakis'",
+          "Alexandros Stamatakis",
+          "  affiliations: Heidelberg Institute for Theoretical Studies, Exelixis Lab, Germany; Karlsruhe Institute of Technology, Institute for Theoretical Informatics, Germany; Swiss Federal Institute of Technology (EPFL), Lausanne, Switzerland",
+          "  works: 129",
+          "  sources: dblp=01/501",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-0353-0691; ids.openalex: - -> A5025640090; name_variants: + A Stamatakis, A. P. Stamatakis, A. Stamatakis, A.P. Stamatakis, Alexandros P. Stamatakis, Alexis Stamatakis, Stamatakis, A., Stamatakis, Alexandros, Stamatakis, Alexandros P.",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2256786148; affiliations: + Karlsruhe Institute of Technology; affiliations: + SIB Swiss Institute of Bioinformatics",
+          "updated 2026-08-17: ids.semantic_scholar: 2256786148 -> -"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:16.701354Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 81
+    },
+    {
+      "researcher_id": "andre-platzer-kit",
+      "display_name": "André Platzer",
+      "name_variants": [],
+      "ids": {
+        "orcid": "0000-0001-7238-5710",
+        "openalex": "A5080481427",
+        "semantic_scholar": "2717882",
+        "dblp": "55/950",
+        "kitopen": "p23084.105",
+        "arxiv_author_query": "André Platzer",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Department of Informatics, Karlsruhe, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Carnegie Mellon University, Computer Science Department, Pittsburgh, PA, USA",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Carl von Ossietzky University, Computer Science Department, Oldenburg, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "ACM",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Carl von Ossietzky Universitat Oldenburg",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:04.193069Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Platzer",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Platzer'",
+          "André Platzer",
+          "  orcid: 0000-0001-7238-5710",
+          "  affiliations: Karlsruhe Institute of Technology, Department of Informatics, Karlsruhe, Germany; Carnegie Mellon University, Computer Science Department, Pittsburgh, PA, USA; Carl von Ossietzky University, Computer Science Department, Oldenburg, Germany",
+          "  works: 242",
+          "  sources: dblp=55/950, orcid=0000-0001-7238-5710",
+          "updated 2026-08-17: ids.openalex: - -> A5138185959; affiliations: + Karlsruhe Institute of Technology; affiliations: + Carnegie Mellon University",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2717882; affiliations: + Carnegie Mellon University",
+          "updated 2026-08-17: ids.openalex: A5138185959 -> A5080481427"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0001-7238-5710"
+        ],
+        "resolved_at": "2026-08-17T14:20:04.193069Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 68
+    },
+    {
+      "researcher_id": "anne-koziolek-kit",
+      "display_name": "Anne Koziolek",
+      "name_variants": [
+        "A. Koziolek",
+        "Anne Martens",
+        "Jun.-Prof. Anne Koziolek",
+        "Jun.-Prof. Dr. Anne Koziolek",
+        "Jun.-Prof. Dr.-Ing. Anne Koziolek",
+        "Koziolek, A.",
+        "Koziolek, Anne",
+        "Koziolek, Anne [Hrsg.]",
+        "Prof. Dr.-Ing. Anne Koziolek"
+      ],
+      "ids": {
+        "orcid": "0000-0002-1593-3394",
+        "openalex": "A5069105710",
+        "semantic_scholar": "1909157",
+        "dblp": "51/1757",
+        "kitopen": "p13667.105",
+        "arxiv_author_query": "Anne Koziolek",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruher Institut für Technologie",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:42.642498Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Koziolek",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Koziolek'",
+          "Anne Koziolek",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 240",
+          "  sources: dblp=51/1757",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-1593-3394; ids.openalex: - -> A5069105710; affiliations: + Karlsruhe Institute of Technology; name_variants: + A. Koziolek, Jun.-Prof. Anne Koziolek, Jun.-Prof. Dr. Anne Koziolek, Jun.-Prof. Dr.-Ing. Anne Koziolek, Koziolek, A., Koziolek, Anne, Koziolek, Anne [Hrsg.], Prof. Dr.-Ing. Anne Koziolek",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1909157; affiliations: + Karlsruher Institut für Technologie"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:42.642498Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 141
+    },
+    {
+      "researcher_id": "bernhard-beckert-kit",
+      "display_name": "Bernhard Beckert",
+      "name_variants": [
+        "B Beckert",
+        "B. Beckert",
+        "Beckert, B.",
+        "Beckert, Bernhard",
+        "Beckert, Bernhard [Hrsg.]"
+      ],
+      "ids": {
+        "orcid": "0000-0002-9672-3291",
+        "openalex": "A5003024686",
+        "semantic_scholar": "1768339",
+        "dblp": "b/BBeckert",
+        "kitopen": "p3037.105",
+        "arxiv_author_query": "Bernhard Beckert",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Stuttgart",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:09.170124Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Beckert",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Beckert'",
+          "Bernhard Beckert",
+          "  orcid: 0000-0002-9672-3291",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Karlsruhe Institute of Technology",
+          "  works: 190",
+          "  sources: dblp=b/BBeckert, orcid=0000-0002-9672-3291",
+          "updated 2026-08-17: ids.openalex: - -> A5003024686; affiliations: + University of Stuttgart; name_variants: + B Beckert, B. Beckert, Beckert, B., Beckert, Bernhard, Beckert, Bernhard [Hrsg.]",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1768339"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-9672-3291"
+        ],
+        "resolved_at": "2026-08-17T14:19:09.170124Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 69
+    },
+    {
+      "researcher_id": "carsten-dachsbacher-kit",
+      "display_name": "Carsten Dachsbacher",
+      "name_variants": [
+        "C Dachsbacher",
+        "C. Dachsbacher",
+        "Dachsbacher Carsten",
+        "Dachsbacher, C.",
+        "Dachsbacher, Carsten"
+      ],
+      "ids": {
+        "orcid": "0000-0003-4690-3574",
+        "openalex": "A5026357260",
+        "semantic_scholar": "2275718310",
+        "dblp": "22/4239",
+        "kitopen": "p1313.105",
+        "arxiv_author_query": "Carsten Dachsbacher",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Stuttgart",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:23.082656Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Dachsbacher",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Dachsbacher'",
+          "Carsten Dachsbacher",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 182",
+          "  sources: dblp=22/4239",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-4690-3574; ids.openalex: - -> A5026357260; affiliations: + University of Stuttgart; name_variants: + C Dachsbacher, C. Dachsbacher, Dachsbacher Carsten, Dachsbacher, C., Dachsbacher, Carsten",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2275718310; affiliations: + Karlsruhe Institute of Technology"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:23.082656Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 31
+    },
+    {
+      "researcher_id": "dominik-schreiber-0001-kit",
+      "display_name": "Dominik Schreiber",
+      "name_variants": [
+        "Dominik P. Schreiber",
+        "Dominik Schreiber 0001"
+      ],
+      "ids": {
+        "orcid": "0000-0002-4185-1851",
+        "openalex": "A5022176266",
+        "semantic_scholar": null,
+        "dblp": "178/3095-1",
+        "kitopen": "p7738.105",
+        "arxiv_author_query": "Dominik Schreiber",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruher Institut für Technologie, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:57.746888Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Schreiber",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Schreiber'",
+          "Dominik Schreiber 0001",
+          "  affiliations: Karlsruher Institut für Technologie, Germany",
+          "  works: 33",
+          "  sources: dblp=178/3095-1",
+          "updated 2026-08-17: display_name: Dominik Schreiber 0001 -> Dominik Schreiber",
+          "updated 2026-08-17: ids.arxiv_author_query: Dominik Schreiber 0001 -> Dominik Schreiber",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-4185-1851",
+          "updated 2026-08-17: ids.openalex: - -> A5022176266"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:57.746888Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 41
+    },
+    {
+      "researcher_id": "gerhard-neumann-kit",
+      "display_name": "Gerhard Neumann",
+      "name_variants": [
+        "G NEUMANN",
+        "G. M. Neumann",
+        "G. Neumann",
+        "G.M. Neumann",
+        "GERHARD NEUMANN",
+        "Gerhard M Neumann",
+        "Gerhard M. Neumann",
+        "Gerhard Neumann (17164168)",
+        "Neumann, Gerhard"
+      ],
+      "ids": {
+        "orcid": "0000-0002-5483-4225",
+        "openalex": "A5110467801",
+        "semantic_scholar": null,
+        "dblp": "60/4878",
+        "kitopen": "p4274.105",
+        "arxiv_author_query": "Gerhard Neumann",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Institute for Anthropomatics and Robotics, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Lincoln, Center for Autonomous Systems (L-CAS), UK",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "TU Darmstadt, Department of Computer Science, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Graz University of Technology, Austria",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Lincoln",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:00.939714Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Neumann",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Neumann'",
+          "Gerhard Neumann",
+          "  orcid: 0000-0002-5483-4225",
+          "  affiliations: Karlsruhe Institute of Technology, Institute for Anthropomatics and Robotics, Germany; University of Lincoln, Center for Autonomous Systems (L-CAS), UK; TU Darmstadt, Department of Computer Science, Germany",
+          "  works: 327",
+          "  sources: dblp=60/4878, orcid=0000-0002-5483-4225",
+          "updated 2026-08-17: ids.openalex: - -> A5110467801; affiliations: + University of Lincoln; name_variants: + G NEUMANN, G. M. Neumann, G. Neumann, G.M. Neumann, GERHARD NEUMANN, Gerhard M Neumann, Gerhard M. Neumann, Gerhard Neumann (17164168), Neumann, Gerhard"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-5483-4225"
+        ],
+        "resolved_at": "2026-08-17T14:20:00.939714Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 135
+    },
+    {
+      "researcher_id": "hannes-hartenstein-kit",
+      "display_name": "Hannes Hartenstein",
+      "name_variants": [
+        "H Hartenstein",
+        "H J HARTENSTEIN",
+        "H. Hartenstein",
+        "Hartenstein, Hannes",
+        "Hartenstein, Hannes [Hrsg.]",
+        "Prof. Dr. Hannes Hartenstein",
+        "Prof. Hannes Hartenstein"
+      ],
+      "ids": {
+        "orcid": "0000-0003-3441-3180",
+        "openalex": "A5085339318",
+        "semantic_scholar": "1737017",
+        "dblp": "25/2112",
+        "kitopen": "p2525.105",
+        "arxiv_author_query": "Hannes Hartenstein",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "NEC (Japan)",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:35.100492Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Hartenstein",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Hartenstein'",
+          "Hannes Hartenstein",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 209",
+          "  sources: dblp=25/2112",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-3441-3180; ids.openalex: - -> A5085339318; affiliations: + Karlsruhe Institute of Technology; name_variants: + H Hartenstein, H J HARTENSTEIN, H. Hartenstein, Hartenstein, Hannes, Hartenstein, Hannes [Hrsg.], Prof. Dr. Hannes Hartenstein, Prof. Hannes Hartenstein",
+          "updated 2026-08-17: affiliations: + NEC (Japan)",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1737017"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:35.100492Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 44
+    },
+    {
+      "researcher_id": "henning-meyerhenke-kit",
+      "display_name": "Henning Meyerhenke",
+      "name_variants": [
+        "H. Meyerhenke",
+        "HENNING MEYERHENKE",
+        "Hening Meyerhenke",
+        "Henning Meyerhenke (10150461)",
+        "Jun.-Prof. Dr. Henning Meyerhenke",
+        "Juniorprof. Dr. Henning Meyerhenke",
+        "Meyerhenke, Henning"
+      ],
+      "ids": {
+        "orcid": "0000-0002-7769-726X",
+        "openalex": "A5020196859",
+        "semantic_scholar": "1732161",
+        "dblp": "55/3065",
+        "kitopen": "p15734.105",
+        "arxiv_author_query": "Henning Meyerhenke",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Institute of Theoretical Informatics, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Humboldt University of Berlin, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Cologne, Department of Computer Science, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Paderborn, Department of Computer Science, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Georgia Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:54.873038Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Meyerhenke",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Meyerhenke'",
+          "Henning Meyerhenke",
+          "  orcid: 0000-0002-7769-726X",
+          "  affiliations: Karlsruhe Institute of Technology, Institute of Theoretical Informatics, Germany; Humboldt University of Berlin, Germany; University of Cologne, Department of Computer Science, Germany",
+          "  works: 193",
+          "  sources: dblp=55/3065, orcid=0000-0002-7769-726X",
+          "updated 2026-08-17: ids.openalex: - -> A5020196859; affiliations: + Georgia Institute of Technology; name_variants: + H. Meyerhenke, HENNING MEYERHENKE, Hening Meyerhenke, Henning Meyerhenke (10150461), Jun.-Prof. Dr. Henning Meyerhenke, Juniorprof. Dr. Henning Meyerhenke, Meyerhenke, Henning",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1732161"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-7769-726X"
+        ],
+        "resolved_at": "2026-08-17T14:20:54.873038Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 42
+    },
+    {
+      "researcher_id": "ina-schaefer-kit",
+      "display_name": "Ina Schaefer",
+      "name_variants": [
+        "I. Schaefer",
+        "INA SCHAEFER",
+        "Schaefer, Ina"
+      ],
+      "ids": {
+        "orcid": "0000-0002-7153-761X",
+        "openalex": "A5065261670",
+        "semantic_scholar": null,
+        "dblp": "03/4484",
+        "kitopen": "p20864.105",
+        "arxiv_author_query": "Ina Schaefer",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology (KIT), Institute for Information Security and Dependability, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "TU Braunschweig, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Chalmers University of Technology, Gothenburg, Sweden",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "TU Kaiserslautern, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Max Planck Institute for Computer Science, Saarbrücken, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:11.777553Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Schaefer",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Schaefer'",
+          "Ina Schaefer",
+          "  orcid: 0000-0002-7153-761X",
+          "  affiliations: Karlsruhe Institute of Technology (KIT), Institute for Information Security and Dependability, Germany; TU Braunschweig, Germany; Chalmers University of Technology, Gothenburg, Sweden",
+          "  works: 357",
+          "  sources: dblp=03/4484, orcid=0000-0002-7153-761X",
+          "updated 2026-08-17: ids.openalex: - -> A5065261670; affiliations: + Karlsruhe Institute of Technology; affiliations: + Max Planck Society; name_variants: + I. Schaefer, INA SCHAEFER, Schaefer, Ina",
+          "updated 2026-08-17: affiliations: + Max Planck Society"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-7153-761X"
+        ],
+        "resolved_at": "2026-08-17T14:20:11.777553Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 125
+    },
+    {
+      "researcher_id": "jan-niehues-kit",
+      "display_name": "Jan Niehues",
+      "name_variants": [
+        "J. Niehues",
+        "Niehues, J.",
+        "Niehues, Jan",
+        "Niehues, Jan Moritz"
+      ],
+      "ids": {
+        "orcid": "0000-0002-4231-6543",
+        "openalex": "A5046084081",
+        "semantic_scholar": "2920247",
+        "dblp": "120/0365",
+        "kitopen": "p20309.105",
+        "arxiv_author_query": "Jan Niehues",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruher Institut für Technologie",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Universiteit Maastricht",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:02.032284Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Niehues",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Niehues'",
+          "Jan Niehues",
+          "  orcid: 0000-0002-4231-6543",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Karlsruhe Institute of Technology; Karlsruher Institut für Technologie",
+          "  works: 276",
+          "  sources: dblp=120/0365, orcid=0000-0002-4231-6543",
+          "updated 2026-08-17: ids.openalex: - -> A5046084081; name_variants: + J. Niehues, Niehues, J., Niehues, Jan, Niehues, Jan Moritz",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2920247"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-4231-6543"
+        ],
+        "resolved_at": "2026-08-17T14:20:02.032284Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 94
+    },
+    {
+      "researcher_id": "jan-stuhmer-hits",
+      "display_name": "Jan Stühmer",
+      "name_variants": [
+        "Jan Stuehmer",
+        "Jan Stuhmer",
+        "Jan Stühmer",
+        "Stühmer, Jan"
+      ],
+      "ids": {
+        "orcid": "0009-0002-0122-5482",
+        "openalex": "A5061756165",
+        "semantic_scholar": "2303857272",
+        "dblp": "91/8483",
+        "kitopen": "p25565.105",
+        "arxiv_author_query": "Jan Stühmer",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Heidelberg Institute for Theoretical Studies, Heidelberg, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Heidelberg Institute for Theoretical Studies",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:21.759087Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Stühmer",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Stühmer'",
+          "Jan Stühmer",
+          "  orcid: 0009-0002-0122-5482",
+          "  affiliations: Heidelberg Institute for Theoretical Studies, Heidelberg, Germany; Heidelberg Institute for Theoretical Studies; Karlsruhe Institute of Technology",
+          "  works: 38",
+          "  sources: dblp=91/8483, orcid=0009-0002-0122-5482",
+          "updated 2026-08-17: ids.openalex: - -> A5061756165; name_variants: + Jan Stuhmer, Jan Stühmer, Stühmer, Jan",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2303857272"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0009-0002-0122-5482"
+        ],
+        "resolved_at": "2026-08-17T14:20:21.759087Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 22
+    },
+    {
+      "researcher_id": "jorg-henkel-kit",
+      "display_name": "Jörg Henkel",
+      "name_variants": [
+        "Henkel, Jorg",
+        "Henkel, Jörg",
+        "J Henkel",
+        "J. H. HENKEL",
+        "J. Henkel",
+        "Joerg Henkel",
+        "Jorg Henkel",
+        "Jörg Henkel",
+        "JÖRG HENKEL",
+        "JÖrg Henkel",
+        "Prof. Dr. Jörg Henkel"
+      ],
+      "ids": {
+        "orcid": "0000-0001-9602-2922",
+        "openalex": "A5063508488",
+        "semantic_scholar": "144271439",
+        "dblp": "h/JorgHenkel",
+        "kitopen": "p2387.105",
+        "arxiv_author_query": "Jörg Henkel",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Stuttgart",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Embedded Systems (United States)",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:39.810776Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Henkel",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Henkel'",
+          "Jörg Henkel",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 716",
+          "  sources: dblp=h/JorgHenkel",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0001-9602-2922; ids.openalex: - -> A5063508488; affiliations: + University of Stuttgart; name_variants: + Henkel, Jorg, Henkel, Jörg, J Henkel, J. H. HENKEL, J. Henkel, Joerg Henkel, Jorg Henkel, Jörg Henkel, JÖRG HENKEL, JÖrg Henkel, Prof. Dr. Jörg Henkel",
+          "updated 2026-08-17: affiliations: + Embedded Systems (United States)",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 144271439"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:39.810776Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 184
+    },
+    {
+      "researcher_id": "klemens-bohm-kit",
+      "display_name": "Klemens Böhm",
+      "name_variants": [
+        "Böhm, Klemens",
+        "Böhm, Klemens 1969-",
+        "K Böhm",
+        "K. Bohm",
+        "K. Böhm",
+        "KLEMENS BÖHM",
+        "Klemens Bohm",
+        "Klemens Böhm",
+        "Klemens Bo̶hm"
+      ],
+      "ids": {
+        "orcid": "0000-0002-1706-1913",
+        "openalex": "A5049768806",
+        "semantic_scholar": "2257015508",
+        "dblp": "b/KBohm",
+        "kitopen": "p2337.105",
+        "arxiv_author_query": "Klemens Böhm",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, IPD, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Tata Elxsi (India)",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:18.146863Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Böhm",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Böhm'",
+          "Klemens Böhm",
+          "  affiliations: Karlsruhe Institute of Technology, IPD, Germany",
+          "  works: 315",
+          "  sources: dblp=b/KBohm",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-1706-1913; ids.openalex: - -> A5049768806; affiliations: + Karlsruhe Institute of Technology; name_variants: + Böhm, Klemens, Böhm, Klemens 1969-, K Böhm, K. Bohm, K. Böhm, KLEMENS BÖHM, Klemens Bohm, Klemens Böhm, Klemens Bo̶hm",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2257015508; affiliations: + Tata Elxsi (India)"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:18.146863Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 57
+    },
+    {
+      "researcher_id": "maike-schwammberger-kit",
+      "display_name": "Maike Schwammberger",
+      "name_variants": [
+        "Schwammberger, Maike"
+      ],
+      "ids": {
+        "orcid": "0000-0002-3344-6282",
+        "openalex": "A5060813727",
+        "semantic_scholar": "2335140261",
+        "dblp": "187/5792",
+        "kitopen": "p24491.105",
+        "arxiv_author_query": "Maike Schwammberger",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Oldenburg, Department of Computing Science, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Carl von Ossietzky Universität Oldenburg",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:15.615528Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Schwammberger",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Schwammberger'",
+          "Maike Schwammberger",
+          "  orcid: 0000-0002-3344-6282",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; University of Oldenburg, Department of Computing Science, Germany; Karlsruhe Institute of Technology",
+          "  works: 37",
+          "  sources: dblp=187/5792, orcid=0000-0002-3344-6282",
+          "updated 2026-08-17: ids.openalex: - -> A5060813727; affiliations: + Carl von Ossietzky Universität Oldenburg; name_variants: + Schwammberger, Maike",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2335140261"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-3344-6282"
+        ],
+        "resolved_at": "2026-08-17T14:20:15.615528Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 43
+    },
+    {
+      "researcher_id": "martina-zitterbart-kit",
+      "display_name": "Martina Zitterbart",
+      "name_variants": [
+        "M. Zitterbart",
+        "Prof. Dr. Martina Zitterbart",
+        "Zitterbart, Martina",
+        "Zitterbart, M"
+      ],
+      "ids": {
+        "orcid": "0000-0003-0088-6289",
+        "openalex": "A5083451909",
+        "semantic_scholar": "2238326911",
+        "dblp": "z/MZitterbart",
+        "kitopen": "p2458.105",
+        "arxiv_author_query": "Martina Zitterbart",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Institute of Telematics, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Technical University of Braunschweig, Department of Computer Science, TU Braunschweig, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "IBM T.J. Watson Research Center, Yorktown Heights, NY, USA",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Karlsruhe, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Juniper Networks (United States)",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:33.864605Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Zitterbart",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Zitterbart'",
+          "Martina Zitterbart",
+          "  affiliations: Karlsruhe Institute of Technology, Institute of Telematics, Germany; Technical University of Braunschweig, Department of Computer Science, TU Braunschweig, Germany; IBM T.J. Watson Research Center, Yorktown Heights, NY, USA",
+          "  works: 222",
+          "  sources: dblp=z/MZitterbart",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-0088-6289; ids.openalex: - -> A5083451909; name_variants: + M. Zitterbart, Prof. Dr. Martina Zitterbart, Zitterbart, Martina, Zitterbart, M",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2238326911; affiliations: + Karlsruhe Institute of Technology; affiliations: + Juniper Networks (United States)"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:33.864605Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 47
+    },
+    {
+      "researcher_id": "marvin-kunnemann-kit",
+      "display_name": "Marvin Künnemann",
+      "name_variants": [
+        "Künnemann, Marvin",
+        "Marvin Kunnemann",
+        "Marvin KüNnemann"
+      ],
+      "ids": {
+        "orcid": "0000-0003-4813-4852",
+        "openalex": "A5088790846",
+        "semantic_scholar": "2812301",
+        "dblp": "52/735",
+        "kitopen": "p25695.105",
+        "arxiv_author_query": "Marvin Künnemann",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, USA",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "TU Kaiserslautern, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Max Planck Institute for Informatics, Saarland Informatics Campus, Saarbrücken, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Saarland University, Saarbrücken, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Max Planck Society",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:45.197410Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Künnemann",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Künnemann'",
+          "Marvin Künnemann",
+          "  affiliations: Karlsruhe Institute of Technology, USA; TU Kaiserslautern, Germany; Max Planck Institute for Informatics, Saarland Informatics Campus, Saarbrücken, Germany",
+          "  works: 104",
+          "  sources: dblp=52/735",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-4813-4852; ids.openalex: - -> A5088790846; name_variants: + Künnemann, Marvin, Marvin Kunnemann, Marvin KüNnemann",
+          "updated 2026-08-17: affiliations: + Karlsruhe Institute of Technology; affiliations: + Max Planck Society",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2812301"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:45.197410Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 30
+    },
+    {
+      "researcher_id": "mehdi-baradaran-tahoori-kit",
+      "display_name": "Mehdi Baradaran Tahoori",
+      "name_variants": [
+        "M B Tahoori",
+        "M. B. Tahoori",
+        "M. Baradaran Tahoori",
+        "M. Tahoori",
+        "M.B. Tahoori",
+        "Mehdi B Tahoori",
+        "Mehdi B. Tahoori",
+        "Mehdi Tahoori",
+        "Prof. Dr. Mehdi Baradaran Tahoori",
+        "Tahoori, Mehdi",
+        "Tahoori, Mehdi B.",
+        "Tahoori, Mehdi Baradaran",
+        "tahoori, Mehdi B."
+      ],
+      "ids": {
+        "orcid": "0000-0002-8829-5610",
+        "openalex": "A5064445713",
+        "semantic_scholar": "2264968235",
+        "dblp": "55/3589",
+        "kitopen": "p1579.105",
+        "arxiv_author_query": "Mehdi Baradaran Tahoori",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruher Institut für Technologie",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:23.947786Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Tahoori",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Tahoori'",
+          "Mehdi Baradaran Tahoori",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 576",
+          "  sources: dblp=55/3589",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-8829-5610; ids.openalex: - -> A5064445713; affiliations: + Karlsruhe Institute of Technology; name_variants: + M B Tahoori, M. B. Tahoori, M. Baradaran Tahoori, M. Tahoori, M.B. Tahoori, Mehdi B Tahoori, Mehdi Tahoori, Prof. Dr. Mehdi Baradaran Tahoori, Tahoori, Mehdi, Tahoori, Mehdi B., Tahoori, Mehdi Baradaran, tahoori, Mehdi B.",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2264968235; affiliations: + Karlsruher Institut für Technologie"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:23.947786Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 248
+    },
+    {
+      "researcher_id": "michael-beigl-kit",
+      "display_name": "Michael Beigl",
+      "name_variants": [
+        "Beigl, Michael",
+        "Beigl, Michael [Hrsg.]",
+        "M Beigl",
+        "M. Beigl",
+        "Michael Beigl5",
+        "Prof. Dr. Michael Beigl",
+        "Prof. Michael Beigl"
+      ],
+      "ids": {
+        "orcid": "0000-0001-5009-2327",
+        "openalex": "A5082553444",
+        "semantic_scholar": "49389031",
+        "dblp": "97/4178",
+        "kitopen": "p2414.105",
+        "arxiv_author_query": "Michael Beigl",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, TECO research group, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology (KIT)",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:13.174577Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Beigl",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Beigl'",
+          "Michael Beigl",
+          "  orcid: 0000-0001-5009-2327",
+          "  affiliations: Karlsruhe Institute of Technology, TECO research group, Germany; Karlsruhe Institute of Technology (KIT)",
+          "  works: 364",
+          "  sources: dblp=97/4178, orcid=0000-0001-5009-2327",
+          "updated 2026-08-17: ids.openalex: - -> A5082553444; affiliations: + Karlsruhe Institute of Technology; name_variants: + Beigl, Michael, Beigl, Michael [Hrsg.], M Beigl, M. Beigl, Michael Beigl5, Prof. Dr. Michael Beigl, Prof. Michael Beigl",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 49389031"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0001-5009-2327"
+        ],
+        "resolved_at": "2026-08-17T14:19:13.174577Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 131
+    },
+    {
+      "researcher_id": "nadja-klein-kit",
+      "display_name": "Nadja Klein",
+      "name_variants": [
+        "Klein, Nadja",
+        "N. Klein",
+        "N.A. Klein",
+        "Nadja Klein,"
+      ],
+      "ids": {
+        "orcid": "0000-0002-5072-5347",
+        "openalex": "A5009563869",
+        "semantic_scholar": null,
+        "dblp": "182/0680",
+        "kitopen": "p26408.105",
+        "arxiv_author_query": "Nadja Klein",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Department of Informatics, Karlsruhe, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Bonn",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:55.186753Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Klein",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Klein'",
+          "Nadja Klein",
+          "  orcid: 0000-0002-5072-5347",
+          "  affiliations: Karlsruhe Institute of Technology, Department of Informatics, Karlsruhe, Germany; Karlsruhe Institute of Technology",
+          "  works: 61",
+          "  sources: dblp=182/0680, orcid=0000-0002-5072-5347",
+          "updated 2026-08-17: ids.openalex: - -> A5009563869; affiliations: + University of Bonn; name_variants: + Klein, Nadja, N. Klein, N.A. Klein, Nadja Klein,",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2269570678",
+          "updated 2026-08-17: ids.semantic_scholar: 2269570678 -> -"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-5072-5347"
+        ],
+        "resolved_at": "2026-08-17T14:19:55.186753Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 127
+    },
+    {
+      "researcher_id": "pascal-friederich-kit",
+      "display_name": "Pascal Friederich",
+      "name_variants": [
+        "Friederich, Pascal",
+        "P Friederich",
+        "P. Friederich"
+      ],
+      "ids": {
+        "orcid": "0000-0003-4465-1465",
+        "openalex": "A5052771582",
+        "semantic_scholar": "35323511",
+        "dblp": "182/0165",
+        "kitopen": "p6220.105",
+        "arxiv_author_query": "Pascal Friederich",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Harvard University",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Toronto",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:25.807690Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Friederich",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Friederich'",
+          "Pascal Friederich",
+          "  orcid: 0000-0003-4465-1465",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Harvard University; Karlsruhe Institute of Technology",
+          "  works: 60",
+          "  sources: dblp=182/0165, orcid=0000-0003-4465-1465",
+          "updated 2026-08-17: ids.openalex: - -> A5052771582; name_variants: + Friederich, Pascal, P Friederich, P. Friederich",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 35323511"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0003-4465-1465"
+        ],
+        "resolved_at": "2026-08-17T14:19:25.807690Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 119
+    },
+    {
+      "researcher_id": "peter-sanders-0001-kit",
+      "display_name": "Peter Sanders",
+      "name_variants": [
+        "P Sanders",
+        "P W Sanders",
+        "P. Sanders",
+        "P. W. Sanders",
+        "P.W. Sanders",
+        "PETER SANDERS",
+        "PW Sanders",
+        "Peter Sanders 0001",
+        "Peter Sanders.",
+        "Peter W Sanders",
+        "Peter W. Sanders",
+        "Prof. Dr. Peter Sanders",
+        "Sander, P.",
+        "Sanders, P.",
+        "Sanders, Peter",
+        "Sanders, Peter 1967-",
+        "Sanders, Peter L"
+      ],
+      "ids": {
+        "orcid": "0000-0003-3330-9349",
+        "openalex": "A5082922326",
+        "semantic_scholar": null,
+        "dblp": "s/PeterSanders",
+        "kitopen": "p25040.105",
+        "arxiv_author_query": "Peter Sanders",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Department of Informatics",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Max Planck Institute for Informatics",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:10.651278Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Sanders",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Sanders'",
+          "Peter Sanders 0001",
+          "  affiliations: Karlsruhe Institute of Technology, Department of Informatics; Max Planck Institute for Informatics",
+          "  works: 478",
+          "  sources: dblp=s/PeterSanders",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-3330-9349; ids.openalex: - -> A5082922326; name_variants: + P Sanders, P W Sanders, P. Sanders, P. W. Sanders, P.W. Sanders, PETER SANDERS, PW Sanders, Peter Sanders., Peter W Sanders, Peter W. Sanders, Prof. Dr. Peter Sanders, Sander, P., Sanders, P., Sanders, Peter, Sanders, Peter 1967-, Sanders, Peter L",
+          "updated 2026-08-17: display_name: Peter Sanders 0001 -> Peter Sanders",
+          "updated 2026-08-17: ids.arxiv_author_query: Peter Sanders 0001 -> Peter Sanders"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:10.651278Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 94
+    },
+    {
+      "researcher_id": "raffaela-mirandola-kit",
+      "display_name": "Raffaela Mirandola",
+      "name_variants": [
+        "MIRANDOLA, RAFFAELA",
+        "Mirandola, R.",
+        "Mirandola, Raffaela",
+        "R Mirandola",
+        "R. Mirandola",
+        "RAFFAELA MIRANDOLA",
+        "Raffaela Mir"
+      ],
+      "ids": {
+        "orcid": "0000-0003-3154-2438",
+        "openalex": "A5055586939",
+        "semantic_scholar": "1806346",
+        "dblp": "80/191",
+        "kitopen": "p24796.105",
+        "arxiv_author_query": "Raffaela Mirandola",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Politecnico di Milano, Italy",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology - The Research University in the Helmholtz Association",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Politecnico di MILANO",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:54.076839Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Mirandola",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Mirandola'",
+          "Raffaela Mirandola",
+          "  orcid: 0000-0003-3154-2438",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Politecnico di Milano, Italy; Karlsruhe Institute of Technology - The Research University in the Helmholtz Association",
+          "  works: 258",
+          "  sources: dblp=80/191, orcid=0000-0003-3154-2438",
+          "updated 2026-08-17: ids.openalex: - -> A5055586939; name_variants: + MIRANDOLA, RAFFAELA, Mirandola, R., Mirandola, Raffaela, R Mirandola, R. Mirandola, Raffaela Mir",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1806346"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0003-3154-2438"
+        ],
+        "resolved_at": "2026-08-17T14:19:54.076839Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 81
+    },
+    {
+      "researcher_id": "rainer-stiefelhagen-kit",
+      "display_name": "Rainer Stiefelhagen",
+      "name_variants": [
+        "R. Stiefelhagen",
+        "RAINER STIEFELHAGEN",
+        "Stiefelhagen, R.",
+        "Stiefelhagen, Rainer"
+      ],
+      "ids": {
+        "orcid": "0000-0001-8046-4945",
+        "openalex": "A5087051920",
+        "semantic_scholar": "2306997192",
+        "dblp": "31/4699",
+        "kitopen": "p1360.105",
+        "arxiv_author_query": "Rainer Stiefelhagen",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruher Institut für Technologie",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:20.648952Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Stiefelhagen",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Stiefelhagen'",
+          "Rainer Stiefelhagen",
+          "  affiliations: Karlsruhe Institute of Technology, Germany",
+          "  works: 651",
+          "  sources: dblp=31/4699",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0001-8046-4945; ids.openalex: - -> A5087051920; affiliations: + Karlsruhe Institute of Technology; name_variants: + R. Stiefelhagen, RAINER STIEFELHAGEN, Stiefelhagen, R., Stiefelhagen, Rainer",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2306997192; affiliations: + Karlsruher Institut für Technologie"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:20.648952Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 225
+    },
+    {
+      "researcher_id": "ralf-reussner-kit",
+      "display_name": "Ralf Reussner",
+      "name_variants": [
+        "Prof. Dr. Ralf H. Reussner",
+        "Prof. Dr. Ralf Reussner",
+        "R. H. Reussner",
+        "R. Reussner",
+        "R.H. Reussner",
+        "Ralf H. Reussner",
+        "Reussner",
+        "Reussner Ralf",
+        "Reussner, R H",
+        "Reussner, R.",
+        "Reussner, Ralf",
+        "Reussner, Ralf H.",
+        "Reussner, Ralf [Hrsg.]"
+      ],
+      "ids": {
+        "orcid": "0000-0002-9308-6290",
+        "openalex": "A5033445475",
+        "semantic_scholar": "1729455",
+        "dblp": "r/RalfReussner",
+        "kitopen": "p2484.105",
+        "arxiv_author_query": "Ralf Reussner",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology (KIT), Institute for Program Structures and Data Organization, Karlsruhe, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Association for Computing Machinery",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Forschungszentrum Informatik",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Gesellschaft für Informatik eV",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "IEEE",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:06.722555Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Reussner",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Reussner'",
+          "Ralf Reussner",
+          "  orcid: 0000-0002-9308-6290",
+          "  affiliations: Karlsruhe Institute of Technology (KIT), Institute for Program Structures and Data Organization, Karlsruhe, Germany; Association for Computing Machinery; Forschungszentrum Informatik",
+          "  works: 311",
+          "  sources: dblp=r/RalfReussner, orcid=0000-0002-9308-6290",
+          "updated 2026-08-17: ids.openalex: - -> A5033445475; affiliations: + Karlsruhe Institute of Technology; name_variants: + Prof. Dr. Ralf H. Reussner, Prof. Dr. Ralf Reussner, R. H. Reussner, R. Reussner, R.H. Reussner, Reussner, Reussner Ralf, Reussner, R H, Reussner, R., Reussner, Ralf, Reussner, Ralf H., Reussner, Ralf [Hrsg.]",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1729455"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-9308-6290"
+        ],
+        "resolved_at": "2026-08-17T14:20:06.722555Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 93
+    },
+    {
+      "researcher_id": "rudolf-lioutikov-kit",
+      "display_name": "Rudolf Lioutikov",
+      "name_variants": [
+        "Lioutikov, Rudolf"
+      ],
+      "ids": {
+        "orcid": "0000-0002-8924-7514",
+        "openalex": "A5033283742",
+        "semantic_scholar": "2931067",
+        "dblp": "151/9451",
+        "kitopen": "p23260.105",
+        "arxiv_author_query": "Rudolf Lioutikov",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:36.398686Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Lioutikov",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Lioutikov'",
+          "Rudolf Lioutikov",
+          "  orcid: 0000-0002-8924-7514",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Karlsruhe Institute of Technology",
+          "  works: 80",
+          "  sources: dblp=151/9451, orcid=0000-0002-8924-7514",
+          "updated 2026-08-17: ids.openalex: - -> A5033283742; affiliations: + Friedrich-Alexander-Universität Erlangen-Nürnberg; name_variants: + Lioutikov, Rudolf",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2931067"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-8924-7514"
+        ],
+        "resolved_at": "2026-08-17T14:20:36.398686Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 46
+    },
+    {
+      "researcher_id": "sebastian-erdweg-kit",
+      "display_name": "Sebastian Erdweg",
+      "name_variants": [
+        "Erdweg, Sebastian",
+        "Sebastian Thore Erdweg"
+      ],
+      "ids": {
+        "orcid": "0000-0002-1974-5956",
+        "openalex": "A5059992246",
+        "semantic_scholar": "2321208319",
+        "dblp": "69/9170",
+        "kitopen": "p29293.105",
+        "arxiv_author_query": "Sebastian Erdweg",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "KIT, Karlsruhe, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Johannes Gutenberg University Mainz, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Delft University of Technology, Netherlands",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "KIT",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Johannes Gutenberg Universität Mainz",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "ess",
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:55.948846Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Erdweg",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Erdweg'",
+          "Sebastian Erdweg",
+          "  affiliations: KIT, Karlsruhe, Germany; Johannes Gutenberg University Mainz, Germany; Delft University of Technology, Netherlands",
+          "  works: 99",
+          "  sources: dblp=69/9170",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-1974-5956; ids.openalex: - -> A5059992246; name_variants: + Erdweg, Sebastian",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2321208319; affiliations: + KIT; affiliations: + Johannes Gutenberg Universität Mainz"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:20:55.948846Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 27
+    },
+    {
+      "researcher_id": "simon-reiss",
+      "display_name": "Simon Reiß",
+      "name_variants": [
+        "Reiss, Simon",
+        "Rei{\\ss}, Simon",
+        "Reiß, Simon",
+        "Simon Reis",
+        "Simon Reiss"
+      ],
+      "ids": {
+        "orcid": "0000-0003-1953-6211",
+        "openalex": "A5091379199",
+        "semantic_scholar": "1845905584",
+        "dblp": "259/5361",
+        "kitopen": "p21885.105",
+        "arxiv_author_query": "Simon Reiß",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Stuttgart",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:21:03.191761Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Reiß",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Reiß'",
+          "Simon Reiß",
+          "  works: 55",
+          "  sources: dblp=259/5361",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-1953-6211; ids.openalex: - -> A5091379199; ids.semantic_scholar: - -> 1845905584; affiliations: + University of Stuttgart; name_variants: + Reiss, Simon, Rei{\\ss}, Simon, Reiß, Simon, Simon Reis, Simon Reiss"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:21:03.191761Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 40
+    },
+    {
+      "researcher_id": "stefan-walzer-cu",
+      "display_name": "Stefan Walzer",
+      "name_variants": [
+        "S Walzer",
+        "S. Irvin Walzer",
+        "S. Walzer",
+        "Stefan WALZER",
+        "Walzer S",
+        "Walzer, Stefan"
+      ],
+      "ids": {
+        "orcid": "0000-0002-6477-0106",
+        "openalex": "A5024860874",
+        "semantic_scholar": null,
+        "dblp": "139/7331",
+        "kitopen": "p12070.105",
+        "arxiv_author_query": "Stefan Walzer",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Cologne University, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Stuttgart",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:21:00.330922Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Walzer",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Walzer'",
+          "Stefan Walzer",
+          "  affiliations: Cologne University, Germany",
+          "  works: 80",
+          "  sources: dblp=139/7331",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0002-6477-0106; ids.openalex: - -> A5024860874; affiliations: + University of Stuttgart; name_variants: + S Walzer, S. Irvin Walzer, S. Walzer, Stefan WALZER, Walzer S, Walzer, Stefan",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 2390910651; affiliations: + Karlsruhe Institute of Technology",
+          "updated 2026-08-17: ids.semantic_scholar: 2390910651 -> -"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:21:00.330922Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 85
+    },
+    {
+      "researcher_id": "thomas-blasius-kit",
+      "display_name": "Thomas Bläsius",
+      "name_variants": [
+        "Bl\\\"asius, Thomas",
+        "Blasius, Thomas",
+        "Bläsius, Thomas",
+        "T Blasius",
+        "T. Blasius",
+        "T. D. Blasius",
+        "T.D. Blasius",
+        "Thomas Blasius"
+      ],
+      "ids": {
+        "orcid": "0000-0003-2450-744X",
+        "openalex": "A5058590949",
+        "semantic_scholar": "1806855",
+        "dblp": "74/9125",
+        "kitopen": "p12039.105",
+        "arxiv_author_query": "Thomas Bläsius",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Hasso Plattner Institute, Potsdam, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "University of Notre Dame",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:19:14.535619Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Bläsius",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Bläsius'",
+          "Thomas Bläsius",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Hasso Plattner Institute, Potsdam, Germany",
+          "  works: 133",
+          "  sources: dblp=74/9125",
+          "updated 2026-08-17: ids.orcid: - -> 0000-0003-2450-744X; ids.openalex: - -> A5058590949; name_variants: + Bl\\\"asius, Thomas, Blasius, Thomas, Bläsius, Thomas, T Blasius, T. Blasius, T. D. Blasius, T.D. Blasius, Thomas Blasius",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1806855; affiliations: + Karlsruhe Institute of Technology; affiliations: + University of Notre Dame"
+        ],
+        "alternatives_rejected": [],
+        "resolved_at": "2026-08-17T14:19:14.535619Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 57
+    },
+    {
+      "researcher_id": "torsten-ueckerdt-kit",
+      "display_name": "Torsten Ueckerdt",
+      "name_variants": [
+        "Dr. Rer. Nat. Torsten Ueckerdt",
+        "Dr. Torsten Ueckerdt",
+        "T. Ueckerdt",
+        "Ueckerdt, T.",
+        "Ueckerdt, Torsten"
+      ],
+      "ids": {
+        "orcid": "0000-0002-0645-9715",
+        "openalex": "A5063296115",
+        "semantic_scholar": "1740764",
+        "dblp": "87/2203",
+        "kitopen": "p3509.105",
+        "arxiv_author_query": "Torsten Ueckerdt",
+        "google_scholar": null
+      },
+      "affiliations": [
+        {
+          "name": "Karlsruhe Institute of Technology, Germany",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "Karlsruhe Institute of Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        },
+        {
+          "name": "FZI Research Center for Information Technology",
+          "ror_id": null,
+          "role": null,
+          "start_year": null,
+          "end_year": null
+        }
+      ],
+      "fields": [],
+      "groups": [
+        "kikit"
+      ],
+      "homepage": null,
+      "external_ids": {},
+      "status": "active",
+      "added_at": "2026-08-17T14:20:30.628941Z",
+      "added_by_input": "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml:Ueckerdt",
+      "resolution": {
+        "method": "manual",
+        "confidence": 1.0,
+        "evidence": [
+          "imported from https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml as 'Ueckerdt'",
+          "Torsten Ueckerdt",
+          "  orcid: 0000-0002-0645-9715",
+          "  affiliations: Karlsruhe Institute of Technology, Germany; Karlsruhe Institute of Technology",
+          "  works: 180",
+          "  sources: dblp=87/2203, orcid=0000-0002-0645-9715",
+          "updated 2026-08-17: ids.openalex: - -> A5063296115; affiliations: + FZI Research Center for Information Technology; name_variants: + Dr. Rer. Nat. Torsten Ueckerdt, Dr. Torsten Ueckerdt, Ueckerdt, T., Ueckerdt, Torsten",
+          "updated 2026-08-17: ids.semantic_scholar: - -> 1740764; name_variants: + T. Ueckerdt"
+        ],
+        "alternatives_rejected": [
+          "orcid matched by name and affiliation: 0000-0002-0645-9715"
+        ],
+        "resolved_at": "2026-08-17T14:20:30.628941Z"
+      },
+      "last_pull_at": "2026-08-17T15:52:26.942217Z",
+      "paper_count": 59
+    }
+  ]
+}
