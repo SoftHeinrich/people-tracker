@@ -12,13 +12,24 @@ Two things happen here:
    records are normalized, deduplicated and merged into structured `Paper` records, and
    nothing reaches the store until it has been verified.
 
+Drive it three ways, over one tool surface: as commands, as `tracker chat`, or as a
+[skill family](#in-claude-code) for Claude Code and other coding agents.
+
 ## Install
 
 ```bash
+git clone https://github.com/SoftHeinrich/people-tracker.git
+cd people-tracker
 pip install -e .
+
 export TRACKER_CONTACT_EMAIL=you@example.org   # polite pool at OpenAlex and Crossref
 export OAI_KEY=sk-...                          # optional; see "Without a model key"
 ```
+
+The repository ships the watchlist it was built against — 32 KIT and HITS researchers in
+`data/researchers.json`, with the evidence each identity was accepted on. Every id in it
+comes from a public profile. Start from it, or `tracker remove` your way to an empty one
+and import your own list.
 
 OpenAI drives the model work — `OPENAI_API_KEY` or `OAI_KEY`, whichever your shell
 already exports. Claude is fully supported as an alternative:
@@ -548,6 +559,21 @@ CSL-JSON needs a subclass with its own query and collection definitions, not a s
 parser. The endpoint and its parameters were learned from the
 [KiKIT bibliography generator](https://github.com/wadoon/kikit-bibliography) (GPL-3.0);
 the implementation here is our own.
+
+## Layout
+
+```
+src/tracker/
+  sources/    one adapter per bibliographic source, over a shared HTTP client and cache
+  pull/       the workflow: fetch, dedupe+merge, flag, verify, gate
+  resolve/    identity resolution, curated-list import, record updates
+  chat/       the agent loop, its tool surface, and the guards around every call
+  workflow/   the stage runner: snapshots, retries, resume
+  cli.py      the commands, and `tracker tool` for a host agent
+  llm.py      one provider-neutral model interface, two adapters
+skills/       the Claude Code skill family; .claude/skills/ symlinks here
+tests/        292 tests, no network and no model calls
+```
 
 ## Tests
 
