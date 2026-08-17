@@ -145,6 +145,40 @@ work reads as coverage while silently missing the rest:
 `tracker show <id>` prints the gaps as `missing ids:`, and `tracker update <id> --set-id
 orcid=…` fills one in when a human knows better than the evidence does.
 
+## Two ways to drive it
+
+The tool surface — fifteen typed functions over the store and the workflow — has two
+drivers, and neither is privileged. `tracker chat` is our own agent loop, for a plain
+shell and for cron. `tracker tool` is the same surface as a command, for a coding agent
+that already has a loop of its own.
+
+```bash
+tracker tools                         # what exists; w = writes or spends minutes
+tracker tools --schemas               # the JSON schemas, for an agent to read
+tracker tool brief --args '{"researcher_id":"anne-koziolek-kit","year":2025}'
+tracker tool update_researcher --args '{"researcher_id":"anne-koziolek-kit",
+  "set_ids":{"kitopen":"p3037.105"}}' --yes
+```
+
+Both go through one dispatcher, so the argument checks, the identifier grounding, the
+read-only fingerprint, the row bound and `data/tool_audit.jsonl` apply identically
+whichever loop is asking. There is no second path, and adding a driver did not add one.
+
+What differs is where the human sits. Our loop asks in the terminal. A host agent has its
+own user, so a mutating tool is **refused outright unless `--yes` is passed**, and the
+refusal says to put the call to the user and come back — an agent running unattended
+cannot approve its own write.
+
+`skills/people-tracker*/SKILL.md` is the guidance that goes with the second driver: a
+router plus one skill per job (add, pull, report, maintain), holding what our system
+prompt would otherwise have to carry — which window `brief` uses, what a quarantine
+reason means, why a refusal is information rather than an obstacle. Point Claude Code or
+Codex at that directory and the tool is a skill family; it needs no model key of its own,
+because the only model in the loop is the host's.
+
+Stdout from `tracker tool` is the JSON result and nothing else; progress goes to stderr.
+Exit codes: `0` ran, `1` refused or cancelled or errored, `2` the request was malformed.
+
 ## The chat front end
 
 `tracker chat` is an agent loop over the same functions the commands call — there is no
@@ -233,6 +267,12 @@ the model is told to present what it found and ask, and specifically not to repa
 refused id by trying a near-miss. Asked here about a researcher who is not tracked, it
 answers that she is not on the watchlist and offers to search; asked to summarise three
 NeurIPS papers that do not exist, it says it cannot verify them and offers a pull.
+
+The standing part of that prompt is kept to those rules — what a tool description cannot
+say for itself. Explaining how a pull works, which window `brief` uses, what a quarantine
+reason means: that is guidance for a driver, it belongs to whoever is driving, and for a
+host agent it lives in `skills/` instead. Keeping it in one place means not maintaining
+the same prose twice, and not paying for it on every turn.
 
 What none of this can promise is that the prose around a correct tool result is itself
 correct: the guards constrain which calls happen and which data comes back, not how a

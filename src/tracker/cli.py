@@ -221,6 +221,106 @@ def _run_turn(agent, user_text: str) -> None:
     typer.echo("")
 
 
+# --------------------------------------------------------------------------------------
+# The tool surface, for an agent that is not ours
+# --------------------------------------------------------------------------------------
+#
+# `tracker chat` is one way to drive the tool surface; a coding agent holding a shell is
+# another, and neither gets a privileged path. Both call `chat.tools.execute`, so the
+# argument checks, the identifier grounding, the read-only fingerprint, the row bound and
+# the audit log apply identically whichever loop is asking.
+#
+# The difference is where the human sits. Our own loop asks in the terminal. A host agent
+# has its own user, so a mutating tool is refused outright unless `--yes` is passed: the
+# refusal tells the agent to put the call to its user and come back, which keeps the
+# confirmation with the person rather than with whichever model is driving.
+
+
+@app.command("tools")
+def list_tools(
+    schemas: Annotated[bool, typer.Option("--schemas", help="Print the full JSON schemas instead of a summary.")] = False,
+) -> None:
+    """List the tools `tracker tool` can run. `--schemas` is what an agent should read."""
+    import json
+
+    from .chat.tools import MUTATING, TOOLS
+
+    if schemas:
+        typer.echo(json.dumps({"tools": TOOLS, "mutating": sorted(MUTATING)}, indent=2))
+        return
+
+    width = max(len(tool["name"]) for tool in TOOLS)
+    for tool in TOOLS:
+        mark = "w" if tool["name"] in MUTATING else "-"
+        typer.echo(f"{mark}  {tool['name']:<{width}}  {tool['description'].split('.')[0]}.")
+    typer.echo("")
+    typer.echo("w = writes to the store or spends minutes on the network; needs --yes.")
+
+
+@app.command("tool")
+def run_tool(
+    name: Annotated[str, typer.Argument(help="Tool name, as listed by `tracker tools`.")],
+    args: Annotated[str, typer.Option("--args", help="Arguments as a JSON object.")] = "{}",
+    yes: Annotated[bool, typer.Option("--yes", "-y", help="The user has agreed to this write. Required for a mutating tool.")] = False,
+) -> None:
+    """Run one tool and print its JSON result.
+
+    The entry point for a host agent (Claude Code, Codex) driving this tool over a shell.
+    stdout is the result and nothing else; progress lines go to stderr.
+
+    Exit codes: 0 the call ran, 1 it was refused, cancelled or errored, 2 the request
+    itself was malformed.
+    """
+    import json
+
+    from .chat.tools import MUTATING, ToolContext, execute
+
+    try:
+        parsed = json.loads(args or "{}")
+    except json.JSONDecodeError as exc:
+        typer.echo(json.dumps({"error": f"--args is not valid JSON: {exc}"}, indent=2))
+        raise typer.Exit(code=2) from exc
+    if not isinstance(parsed, dict):
+        typer.echo(json.dumps({"error": "--args must be a JSON object"}, indent=2))
+        raise typer.Exit(code=2)
+
+    settings = load_settings()
+    services = PullServices.build(settings)
+    context = ToolContext(
+        services=services,
+        confirm=_tool_confirmer(yes),
+        report=lambda line: typer.echo(f"  · {line}", err=True),
+    )
+    result = execute(name, parsed, context)
+
+    typer.echo(json.dumps(result, indent=2, default=str))
+    if result.get("refused") or result.get("cancelled") or result.get("error"):
+        raise typer.Exit(code=1)
+
+
+def _tool_confirmer(assume_yes: bool):
+    """Who says yes to a write from `tracker tool`.
+
+    With `--yes`, the caller states the user already agreed. Without it, a terminal is
+    asked and a pipe is refused — an agent must not be able to approve its own write by
+    virtue of running unattended.
+    """
+
+    def confirm(name: str, args: dict) -> bool:
+        if assume_yes:
+            return True
+        shown = ", ".join(f"{key}={value!r}" for key, value in args.items() if value not in (None, [], {}))
+        if not sys.stdin.isatty():
+            typer.echo(
+                f"  {name} writes or fetches. Put it to your user, then re-run with --yes.",
+                err=True,
+            )
+            return False
+        return typer.confirm(f"  run {name}({shown})?", default=True, err=True)
+
+    return confirm
+
+
 @app.command("import")
 def import_list(
     location: Annotated[str, typer.Argument(help="Path or URL of a curated researcher list (YAML).")],
