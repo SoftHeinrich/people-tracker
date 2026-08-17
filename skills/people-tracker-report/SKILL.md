@@ -1,6 +1,10 @@
 ---
 name: people-tracker-report
 description: Answer questions about what tracked researchers published — one person, one period, one cohort, what is new this week, which source is missing a paper. Use for any "what did X publish", "what is new", digest, or coverage question in people_tracker.
+allowed-tools:
+  - Bash
+  - Read
+  - Write
 ---
 
 # Reporting

@@ -1,6 +1,9 @@
 ---
 name: people-tracker
 description: Router for the people_tracker skill family. Use when the user asks about a tracked researcher's publications, wants someone added to or removed from the watchlist, wants a pull/digest/brief run, or wants to review what the verification gate held back. Points at the sub-skill for the job and states the rules that hold across all of them.
+allowed-tools:
+  - Bash
+  - Read
 ---
 
 # people_tracker

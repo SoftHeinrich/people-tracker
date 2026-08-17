@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tracker tools:*)",
+      "Bash(tracker tool list_researchers:*)",
+      "Bash(tracker tool show_researcher:*)",
+      "Bash(tracker tool search_papers:*)",
+      "Bash(tracker tool recent_papers:*)",
+      "Bash(tracker tool brief:*)",
+      "Bash(tracker tool search_people:*)",
+      "Bash(tracker tool list_quarantine:*)",
+      "Bash(tracker list:*)",
+      "Bash(tracker show:*)",
+      "Bash(tracker brief:*)",
+      "Bash(tracker report:*)",
+      "Bash(tracker coverage:*)",
+      "Bash(tracker runs:*)",
+      "Bash(tracker audit:*)",
+      "Bash(tracker sources:*)",
+      "Bash(tracker verify-identity:*)"
+    ]
+  }
+}

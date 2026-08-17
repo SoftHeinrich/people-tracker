@@ -179,6 +179,25 @@ because the only model in the loop is the host's.
 Stdout from `tracker tool` is the JSON result and nothing else; progress goes to stderr.
 Exit codes: `0` ran, `1` refused or cancelled or errored, `2` the request was malformed.
 
+### In Claude Code
+
+`.claude/skills/` already points at `skills/`, so opening this repo is the whole install:
+
+```bash
+pip install -e .            # `tracker` on PATH is what the skills call
+claude                      # in this directory
+```
+
+Ask in English — *what has Koziolek published this year?*, *add this ORCID*, *review the
+quarantine* — and the router skill loads, picks the sub-skill, and calls `tracker tool`.
+For the same skills outside this repo, `ln -s "$PWD/skills/"* ~/.claude/skills/`.
+
+`.claude/settings.json` allowlists the read tools, so questions run without a permission
+prompt each time. **The seven mutating tools are deliberately not allowlisted**: a write
+needs `--yes`, and `--yes` needs a permission prompt, so approving a write stays an act by
+the person at the keyboard. Two independent gates, and the audit log records what happened
+either way. Adding `Bash(tracker tool:*)` to that allowlist would collapse both — don't.
+
 ## The chat front end
 
 `tracker chat` is an agent loop over the same functions the commands call — there is no

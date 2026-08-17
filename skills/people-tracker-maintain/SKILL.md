@@ -1,6 +1,9 @@
 ---
 name: people-tracker-maintain
 description: Correct a people_tracker record — refresh or state a source id, fix an affiliation, move someone between groups, pause or remove them. Use when a stored record is wrong, out of date, missing an id, or when a researcher should stop being pulled.
+allowed-tools:
+  - Bash
+  - Read
 ---
 
 # Maintaining a record

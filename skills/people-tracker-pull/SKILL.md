@@ -1,6 +1,9 @@
 ---
 name: people-tracker-pull
 description: Fetch new publications for the people_tracker watchlist and adjudicate what the verification gate held back. Use when the user asks to pull, refresh, update the publications, check for new papers, or review the quarantine queue.
+allowed-tools:
+  - Bash
+  - Read
 ---
 
 # Pulling, and the quarantine queue

@@ -1,6 +1,9 @@
 ---
 name: people-tracker-add
 description: Add a researcher to the people_tracker watchlist, or import a curated list. Use when the user names someone to start tracking, gives an ORCID/OpenAlex/DBLP profile link, or points at a YAML list of people. Covers the disambiguation conversation — two researchers with the same name is the normal case.
+allowed-tools:
+  - Bash
+  - Read
 ---
 
 # Adding people
