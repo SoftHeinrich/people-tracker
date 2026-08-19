@@ -74,6 +74,13 @@ the query rather than paging blindly.
 ## What is not a tool
 
 `tracker coverage`, `tracker runs`, `tracker audit`, `tracker verify-identity`,
-`tracker sources` are commands only, deliberately outside the tool surface. Run them
+`tracker sources`, `tracker classify`, `tracker ranks`, `tracker taxonomy` are commands
+only, deliberately outside the tool surface. Run them
 directly when a sub-skill says to. `tracker audit --tools` prints what was actually
 called — yours included.
+
+`tracker serve` is a third thing again: a read-only web portal over the same store, for
+the people in a group who do not use a terminal. It answers the same questions
+`people-tracker-report` does, in a browser, and it cannot write. If someone asks where
+their colleagues can see this, that is the answer; if someone asks you to change
+something *through* it, it has no write path — make the change with the tools here.

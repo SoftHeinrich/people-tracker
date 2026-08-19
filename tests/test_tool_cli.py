@@ -140,3 +140,33 @@ class TestAudit:
         ]
         assert [entry["outcome"] for entry in entries] == ["ok", "refused", "ok"]
         assert entries[-1]["mutating"] is True and entries[-1]["store_changed"] is True
+
+
+# --------------------------------------------------------------------------------------
+# The entry point itself
+# --------------------------------------------------------------------------------------
+
+
+def test_version_flag_reports_the_package_version():
+    from tracker import __version__
+
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert __version__ in result.output
+
+
+def test_the_console_entry_point_still_runs_the_app():
+    """`cli.main` wraps `app()` to turn a Ctrl-C into exit 130. A Typer callback named
+    `main` would silently replace it and leave `python -m tracker.cli` dispatching
+    nothing — which is exactly what happened once."""
+    import inspect
+
+    from tracker import cli
+
+    assert "app()" in inspect.getsource(cli.main)
+
+
+def test_the_read_only_portal_and_prune_are_registered():
+    result = runner.invoke(app, ["--help"])
+    assert "serve" in result.output
+    assert "prune" in result.output

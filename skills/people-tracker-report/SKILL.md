@@ -89,6 +89,33 @@ indexes know and the institutional repository does not is a filing gap, and it i
 invisible from any single source. Only sources that could plausibly hold a paper are
 reported — a group with no KITopen ids is not told KITopen is "missing" everything.
 
+## CORE ranks — also commands, not tools
+
+`tracker classify` places each stored paper in the CORE conference ranking taxonomy;
+`tracker ranks` reports what it found. Classification is a separate workflow over the
+store, so a rank question is answered from `data/classifications.jsonl`, never by asking
+a model where a paper was published.
+
+```bash
+tracker ranks --group kikit                  # the distribution, then the papers
+tracker ranks --group kikit --format csv     # one row per paper, with the table entry
+tracker ranks --explain <paper_id>           # which entry the rank came from, and whether it still holds
+tracker ranks --recheck                      # re-derive every stored rank from the table
+tracker classify --group kikit               # classify what is not classified yet (writes; ask first)
+tracker taxonomy --search architecture       # the vocabulary and the table in force
+```
+
+The table is `data/core_ranks.json` in the store — local, tracked, editable. A user who
+says a rank is wrong is asking for an edit to that file, not for a different answer from
+you; after the edit, `tracker ranks --recheck` names the papers it moved.
+
+Four answers are possible and they mean different things. A CORE tier (`A*`, `A`, `B`,
+`C`, ...) came from a table entry, named in the record. `not-applicable` means CORE does
+not rank this kind of work — a journal article, a preprint, a thesis. `unknown` means the
+venue was looked up and the table does not list it. `unclassified` means nobody has run
+`tracker classify` over that paper yet. Do not report the last three as if they were a
+low rank.
+
 ## Style
 
 Tables and lists over prose. Include researcher ids when the user might want to act on a

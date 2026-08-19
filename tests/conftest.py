@@ -50,6 +50,9 @@ _ENV_VARS = (
     "TRACKER_VERIFY_BATCH",
     "TRACKER_VERIFY_FLOOR",
     "TRACKER_CURSOR_OVERLAP_DAYS",
+    "TRACKER_RUN_RETENTION_DAYS",
+    "TRACKER_CACHE_TTL_DAYS",
+    "TRACKER_WEB_DIST",
 )
 
 
@@ -58,6 +61,9 @@ def settings(tmp_path, monkeypatch) -> Settings:
     for name in _ENV_VARS:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("TRACKER_DATA_DIR", str(tmp_path / "data"))
+    # Never the repository's own built frontend: whether `web/dist` happens to exist on
+    # this machine must not decide what a test sees.
+    monkeypatch.setenv("TRACKER_WEB_DIST", str(tmp_path / "web-dist"))
     resolved = load_settings()
     resolved.ensure_dirs()
     return resolved

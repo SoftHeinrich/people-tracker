@@ -14,6 +14,8 @@
       "Bash(tracker brief:*)",
       "Bash(tracker report:*)",
       "Bash(tracker coverage:*)",
+      "Bash(tracker ranks:*)",
+      "Bash(tracker taxonomy:*)",
       "Bash(tracker runs:*)",
       "Bash(tracker audit:*)",
       "Bash(tracker sources:*)",

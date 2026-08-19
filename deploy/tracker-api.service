@@ -1,0 +1,33 @@
+# systemd unit for the read-only portal. Install to /etc/systemd/system/, then:
+#   systemctl daemon-reload && systemctl enable --now tracker-api
+#
+# It binds loopback on purpose: nginx terminates TLS and does the rate limiting, and
+# nothing here should be reachable from outside without passing through it.
+
+[Unit]
+Description=people_tracker read-only portal
+After=network.target
+
+[Service]
+Type=simple
+User=tracker
+Group=tracker
+WorkingDirectory=/srv/people_tracker
+Environment=TRACKER_DATA_DIR=/srv/people_tracker/data
+Environment=TRACKER_CONTACT_EMAIL=publications@example.org
+ExecStart=/srv/people_tracker/.venv/bin/tracker serve --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+# The process only ever reads the store. Saying so here means a bug cannot turn into a
+# write, whatever the code does.
+ProtectSystem=strict
+ReadOnlyPaths=/srv/people_tracker
+PrivateTmp=true
+NoNewPrivileges=true
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

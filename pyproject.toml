@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "people-tracker"
-version = "0.1.0"
+version = "0.2.0"
 description = "Track researcher publications across OpenAlex, Crossref, Semantic Scholar, arXiv, DBLP and ORCID"
 requires-python = ">=3.11"
 dependencies = [
@@ -23,6 +23,12 @@ dependencies = [
 # alternative (TRACKER_LLM_PROVIDER=anthropic) that only needs its SDK when chosen.
 anthropic = [
     "anthropic>=0.40",
+]
+# The public read-only portal (`tracker serve`) and its built frontend. Optional so a
+# laptop that only wants the CLI does not pull a web stack.
+web = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
 ]
 dev = [
     "pytest>=8.0",

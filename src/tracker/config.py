@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEFAULT_WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 
 # Left unset, the model defaults to the best one for whichever provider is in use
 # (see `llm.DEFAULT_MODELS`).
@@ -55,9 +56,26 @@ class Settings:
     verify_batch_size: int = field(default_factory=lambda: _env_int("TRACKER_VERIFY_BATCH", 20))
     verify_confidence_floor: float = field(default_factory=lambda: _env_float("TRACKER_VERIFY_FLOOR", 0.7))
 
+    # CORE classification. Empty means the seed table that ships with the tool; point it
+    # at the CSV exported from the CORE portal to classify against the full, current list.
+    core_taxonomy_path: str = field(default_factory=lambda: os.environ.get("TRACKER_CORE_TABLE", ""))
+    classify_batch_size: int = field(default_factory=lambda: _env_int("TRACKER_CLASSIFY_BATCH", 20))
+    classify_confidence_floor: float = field(default_factory=lambda: _env_float("TRACKER_CLASSIFY_FLOOR", 0.7))
+
     # Re-fetch this far behind the last watermark: source indexing lags by weeks, and
     # overlapping fetches are cheap next to missing a paper entirely.
     cursor_overlap_days: int = field(default_factory=lambda: _env_int("TRACKER_CURSOR_OVERLAP_DAYS", 90))
+
+    # How long a finished run's records and snapshots are worth keeping. `runs/` is the
+    # heavy part of the store (hundreds of MB after a handful of pulls) and only the
+    # recent ones can still be resumed, so a server that pulls nightly has to forget.
+    run_retention_days: int = field(default_factory=lambda: _env_int("TRACKER_RUN_RETENTION_DAYS", 30))
+    #: HTTP response cache entries older than this are dropped; any pull refetches them.
+    cache_ttl_days: int = field(default_factory=lambda: _env_int("TRACKER_CACHE_TTL_DAYS", 90))
+
+    #: Built frontend assets, served by `tracker serve` at `/`. Empty means `web/dist`
+    #: beside the package, which is where `npm run build` puts them.
+    web_dist: str = field(default_factory=lambda: os.environ.get("TRACKER_WEB_DIST", ""))
 
     http_timeout_seconds: float = field(default_factory=lambda: _env_float("TRACKER_HTTP_TIMEOUT", 30.0))
     http_max_retries: int = field(default_factory=lambda: _env_int("TRACKER_HTTP_RETRIES", 4))
@@ -76,8 +94,21 @@ class Settings:
         return self.data_dir / "quarantine.jsonl"
 
     @property
+    def classifications_path(self) -> Path:
+        """CORE rank per paper. Its own file: classifying a paper never rewrites it."""
+        return self.data_dir / "classifications.jsonl"
+
+    @property
+    def classify_quarantine_path(self) -> Path:
+        return self.data_dir / "classify_quarantine.jsonl"
+
+    @property
     def state_path(self) -> Path:
         return self.data_dir / "state.json"
+
+    @property
+    def web_dist_path(self) -> Path:
+        return Path(self.web_dist) if self.web_dist else DEFAULT_WEB_DIST
 
     @property
     def runs_dir(self) -> Path:
@@ -97,7 +128,9 @@ class Settings:
         return self.data_dir / "tool_audit.jsonl"
 
     def user_agent(self) -> str:
-        base = "people-tracker/0.1"
+        from . import __version__
+
+        base = f"people-tracker/{__version__}"
         return f"{base} (mailto:{self.contact_email})" if self.contact_email else base
 
     def ensure_dirs(self) -> None:

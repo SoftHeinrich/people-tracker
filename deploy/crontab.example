@@ -1,0 +1,24 @@
+# The nightly pull, and how you find out it broke.
+#
+# MAILTO is the failure channel: cron mails this address whatever the job writes to
+# stderr and any non-zero exit. The tool sends no mail itself and holds no SMTP
+# credentials — the OS relay does it.
+MAILTO=maintainer@example.org
+
+SHELL=/bin/bash
+PATH=/srv/people_tracker/.venv/bin:/usr/local/bin:/usr/bin:/bin
+TRACKER_DATA_DIR=/srv/people_tracker/data
+TRACKER_CONTACT_EMAIL=publications@example.org
+OAI_KEY=sk-...
+
+# 07:00 pull. `tracker pull` exits 0 clean, 1 degraded or something quarantined, 2 a
+# stage failed — so a bad night is mail rather than a quiet morning. The curl afterwards
+# is a dead-man's switch: it only fires on success, so a run that never starts (crashed
+# box, full disk, deleted crontab) alerts too, which no failure-only scheme can do.
+0 7 * * * cd /srv/people_tracker && tracker pull && curl -fsS -m 10 https://hc-ping.com/<uuid> > /dev/null
+
+# 07:40 backup of the parts that cannot be refetched.
+40 7 * * * /srv/people_tracker/scripts/backup.sh
+
+# Quarantine and identity drift are a human's job; this is the reminder, weekly.
+0 8 * * 1 cd /srv/people_tracker && tracker quarantine

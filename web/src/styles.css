@@ -1,0 +1,284 @@
+/* A reading surface, not a product page: one column, one accent, system fonts. */
+:root {
+  --ink: #16181d;
+  --muted: #62666f;
+  --line: #dcdfe4;
+  --bg: #fbfbfc;
+  --accent: #1f4f82;
+  --warn: #8a5a00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+nav {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+nav a.active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.lede {
+  color: var(--muted);
+  margin: 0.25rem 0 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.filters label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.filters input[type='search'] {
+  min-width: 18rem;
+}
+
+.filters input[type='number'] {
+  width: 6rem;
+}
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+table.grid th,
+table.grid td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+table.grid th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+table.grid .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.warn {
+  color: var(--warn);
+}
+
+ol.papers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ol.papers li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.papers .title {
+  font-weight: 600;
+}
+
+.papers .meta,
+.papers .authors {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  margin: 0.25rem 0.3rem 0 0;
+  background: #fff;
+}
+
+.tag.retracted {
+  color: #8a1c1c;
+  border-color: #e2bcbc;
+}
+
+.tag.oa {
+  color: #1c6b3a;
+  border-color: #bfdcc9;
+}
+
+.tag.missing {
+  color: var(--warn);
+  border-style: dashed;
+}
+
+.ids {
+  margin: 0.5rem 0 1rem;
+}
+
+.evidence {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.evidence summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.breakdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.breakdown h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+
+.breakdown dl {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.breakdown dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dotted var(--line);
+  padding: 0.1rem 0;
+}
+
+.breakdown dt {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breakdown dd {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  color: var(--muted);
+}
+
+.pager button {
+  font: inherit;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.status {
+  color: var(--muted);
+  padding: 1rem 0;
+}
+
+.status.error {
+  color: #8a1c1c;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.prose {
+  max-width: 40rem;
+}
+
+.prose p {
+  margin: 0.9rem 0;
+}
+
+.version {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

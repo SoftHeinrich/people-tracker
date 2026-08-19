@@ -26,6 +26,10 @@ export TRACKER_CONTACT_EMAIL=you@example.org   # polite pool at OpenAlex and Cro
 export OAI_KEY=sk-...                          # optional; see "Without a model key"
 ```
 
+`pip install -e '.[web]'` adds the read-only web portal (`tracker serve`); the CLI does
+not need it.
+
+
 The repository ships the watchlist it was built against — 32 KIT and HITS researchers in
 `data/researchers.json`, with the evidence each identity was accepted on. Every id in it
 comes from a public profile. Start from it, or `tracker remove` your way to an empty one
@@ -91,11 +95,16 @@ tracker update <id> --refresh-ids  # correct or refresh one record
 tracker report --since 7d --format md
 tracker coverage --group kikit                  # which sources have which paper
 tracker coverage --group kikit --missing kitopen  # ... and what each one is missing
+tracker classify --group kikit     # place each paper in the CORE ranking taxonomy
+tracker ranks --group kikit        # the rank distribution, and the papers behind it
+tracker taxonomy --search icse     # the vocabulary, and the table in force
 tracker runs                       # recent workflow runs
 tracker audit --run <run_id>       # every stage and every verification verdict
 tracker quarantine --review        # adjudicate what the gate refused
 tracker verify-identity <id>       # re-check a stored identity for drift
 tracker sources                    # what is configured
+tracker serve                      # the read-only web portal, for everyone else
+tracker prune --dry-run            # what retention would drop from runs/ and cache/
 ```
 
 ## First run
@@ -179,6 +188,10 @@ What differs is where the human sits. Our loop asks in the terminal. A host agen
 own user, so a mutating tool is **refused outright unless `--yes` is passed**, and the
 refusal says to put the call to the user and come back — an agent running unattended
 cannot approve its own write.
+
+A third surface, for a different audience, is the read-only web portal below: it drives
+nothing, writes nothing, and exists so the rest of a group can read what the watchlist
+found without a terminal or an account.
 
 `skills/people-tracker*/SKILL.md` is the guidance that goes with the second driver: a
 router plus one skill per job (add, pull, report, maintain), holding what our system
@@ -438,6 +451,147 @@ invisible from any single source. `--format csv` exports one row per paper.
 Only sources that could plausibly hold the paper are reported: a group with no KITopen
 ids is not told that KITopen is "missing" everything.
 
+## The public portal
+
+The two drivers above are for the person who maintains the watchlist. The portal is for
+everyone else in the group — the people who need to know what was published and will
+never open a terminal.
+
+```bash
+pip install -e '.[web]'
+npm --prefix web install && npm --prefix web run build
+tracker serve                      # http://127.0.0.1:8000
+```
+
+Three views: a person (their brief for a window, the papers, and when the record was last
+pulled), a search across the whole store with CSV and BibTeX export, and the coverage
+table per cohort with the list of papers a given source is missing. `deploy/` has the
+systemd unit, the nginx configuration and the crontab; `docs/DEPLOY.md` is the runbook,
+including the order that matters — build, then restart, never the other way round.
+
+**It reads and nothing else.** There is no POST, PUT or DELETE route in `tracker/api/`.
+A correction from a reader is a mail to the maintainer, who makes it in the CLI where the
+confirmation prompt lives — so the invariant that a write needs a human survives the
+audience growing by an order of magnitude, rather than being re-implemented in a browser
+session. The test suite asserts both halves: every write verb is refused, and a read
+leaves `papers.jsonl` and `researchers.json` byte-identical.
+
+**It publishes bibliography and provenance, not verdicts.** `api/schema.py` is a
+hand-written projection: title, authors, venue, ids, open access, citations, which sources
+hold the record, which source won each merged field, and — for a person — the evidence
+their identity was accepted on and the ids the evidence could *not* confirm. What it never
+returns is the verification block: whether a model was asked about a paper, what it
+answered, how confident it was. That is operational detail for the maintainer's CLI, and
+publishing it would turn a language model's judgement into a public statement about a
+named person's work. Deriving the response from the stored `Paper` would have shipped it
+by default, which is exactly why the projection is written out by hand and why a test
+asserts the omission.
+
+**It asks not to be indexed.** `robots.txt` and `X-Robots-Tag: noindex` on every response.
+Everything here comes from public sources, but a page per named researcher — including
+where identity matching came up short — has no business being the top search result for
+somebody's name. The About page states what is shown, where it comes from, and the address
+to write to for a correction or to be removed. Removal is `tracker remove`, and it is
+granted on request without a reason.
+
+**No login, no mail, no third party.** The data is public, so there is nothing to
+authenticate; the process holds no SMTP credentials, so it cannot be turned into a relay;
+and no error reporter phones anywhere. It logs one line per request to the journal.
+
+One number worth knowing before you point a crawler at it: the API re-reads the store on
+every request, which is ~195 ms and ~60 MB at 2583 papers. That is a deliberate,
+provisional choice for a reading group, and the nginx rate limit is what makes it safe to
+expose. `docs/DEPLOY.md` records when to replace it — p95 over 500 ms, or the store past
+10k papers — and with what.
+
+## CORE ranks: classifying where the work appeared
+
+"How much of this group's output is A* work" is a different question from "what did they
+publish", and it is the one a reporting exercise actually asks. `tracker classify` is a
+second workflow over the store that answers it, and it is built so that every answer can
+be checked afterwards.
+
+```bash
+tracker classify --group kikit          # classify what is not classified yet
+tracker ranks --group kikit             # A* 14, A 22, B 5, not-applicable 41, unknown 9
+tracker ranks --explain doi:10.1145/1234.5678
+tracker ranks --recheck                 # re-derive every stored rank from the table
+tracker taxonomy --search architecture  # what the table holds
+```
+
+**The taxonomy is closed and total.** Ten labels, and every paper gets exactly one. Eight
+are CORE's own tiers — `A*`, `A`, `B`, `C`, `Australasian B`, `National`, `Regional`,
+`Unranked`. Two are this tool's, because the alternative to naming them is a silent gap:
+`not-applicable` for work CORE does not rank (a journal article, a preprint, a thesis) and
+`unknown` for a conference paper whose venue the table does not list. A table may only
+state the eight; `unknown` is a statement about our lookup, and code refuses to load a
+table that claims it.
+
+**The table is local data.** It lives in the store, at `data/core_ranks.json`, next to the
+papers it classifies — and it is tracked in git like the watchlist, because a rank you
+disagree with should be an edit you can see and commit rather than a fork of the tool.
+Nothing is fetched at classification time and nothing hides inside the installed package.
+
+```bash
+tracker taxonomy                        # which table answered, and where it is
+$EDITOR data/core_ranks.json            # correct a rank, add a venue, add an alias
+tracker ranks --recheck                 # which stored classifications that edit moved
+tracker classify --refresh              # re-derive them
+```
+
+The repository ships a subset of the CORE2023 round covering the venues this watchlist
+publishes in — enough to be useful, and explicitly not the authority. Export the current
+list from the [CORE portal](https://portal.core.edu.au) and bring it in wholesale:
+
+```bash
+tracker taxonomy --taxonomy ~/Downloads/CORE.csv --localize   # writes data/core_ranks.json
+TRACKER_CORE_TABLE=~/CORE.csv tracker classify                # or just point at it
+```
+
+The portal export is read as it downloads, with or without a header row. The table in
+force is the first of: `TRACKER_CORE_TABLE`, this store's `data/core_ranks.json`, the copy
+this repository ships — and `tracker taxonomy` says which one answered.
+
+**Rules decide, the model only points.** The workflow is
+`select → match → resolve → gate → commit`. `match` is deterministic: an acronym or a
+full title the table holds needs no model at all, and neither does a paper that is not a
+conference paper. Only what is left — a venue string that resembles several entries, or
+none exactly — reaches the model, and the question it is asked is *which of these
+candidates is this venue*, answered with an index. It is never shown a rank and its answer
+schema has no field for one, so a rank can only ever be read off the table entry the index
+points at. An index outside the list, a chosen entry the venue string does not support (an
+off-by-one in a batch looks exactly like that), confidence below the floor, an unanswered
+paper, no model key at all: each holds the paper rather than committing a guess.
+
+**The gate re-derives before it writes.** As in a pull, the gate is a whitelist — only
+statuses it trusts are committed, and everything else goes to
+`data/classify_quarantine.jsonl`. Beyond that it looks the named entry up again and checks
+that the rank on the assignment is the rank the table states. Nothing is trusted to have
+stayed true between the stage that set it and the stage that writes it.
+
+**An assignment can be checked months later.** Each one records the entry key, the string
+that matched it, the method, the model that signed it if one did, and the version and
+digest of the table in force at the time:
+
+```
+$ tracker ranks --explain doi:10.1145/3597503.3639099
+  venue:    46th International Conference on Software Engineering  (ICSE)
+  rank:     A*
+  status:   rule_ok by exact_acronym
+  entry:    CORE2023:ICSE  International Conference on Software Engineering
+  table:    core2023-local-1 (5ca4c89a)
+  recheck:  holds against core2023-local-1
+```
+
+`tracker ranks --recheck` asks that question of the whole file at once, which is what
+makes replacing the table safe: a venue CORE promoted since the last run comes back as
+drift with the paper named, not as a number that quietly changed. `tracker classify
+--refresh` then re-runs them.
+
+Classification never touches `papers.jsonl`. An assignment is a separate record about a
+paper, in `data/classifications.jsonl`, joined back by `paper_id` — the pull gate stays
+the only writer of the bibliographic store.
+
 ## How a pull works
 
 `fetch → normalize → enrich → attribute → dedupe+merge → flag → verify → gate → diff → commit`
@@ -527,6 +681,9 @@ data/
   researchers.json     the watchlist, with the evidence each identity was accepted on
   papers.jsonl         one merged, structured record per paper
   quarantine.jsonl     records the gate refused, kept in full for review
+  core_ranks.json      the CORE table this store classifies against — tracked, editable
+  classifications.jsonl  one CORE rank per paper, with the table entry it came from
+  classify_quarantine.jsonl  classifications the classify gate refused
   tool_audit.jsonl     every tool call the agent made, append-only
   state.json           per (researcher, source) fetch cursor and last outcome
   runs/<id>.json       what each stage did; <id>.payload.json is the resume snapshot
@@ -538,6 +695,20 @@ entry saying where it came from, and a non-null `verification.status`.
 
 Writes are atomic (temp file plus rename) and guarded by a lock file, so an interrupted
 or concurrent run cannot leave a half-written store.
+
+Two of those directories grow without bound on a machine that pulls nightly — `runs/`
+reached 610 MB and `cache/` 181 MB here from a handful of pulls — so a committed pull
+prunes as its last act: run records and their snapshots after
+`TRACKER_RUN_RETENTION_DAYS`, cached HTTP responses after `TRACKER_CACHE_TTL_DAYS`, with
+the newest few runs kept whatever their age so `--resume` still works. `tracker prune`
+does the same by hand, `--dry-run` first. The verdict cache is exempt: refetching an HTTP
+response costs a request, re-deciding a verdict costs a model call on a paper already
+judged.
+
+`scripts/backup.sh` archives the part of the store that a pull cannot rebuild —
+`researchers.json` above all, because hand-verified identities and the evidence behind them
+have no upstream to fetch them from again — and deliberately excludes `cache/` and `runs/`.
+It is ~2.5 MB compressed for this store, against ~800 MB for the whole directory.
 
 ## Sources
 
@@ -566,13 +737,19 @@ the implementation here is our own.
 src/tracker/
   sources/    one adapter per bibliographic source, over a shared HTTP client and cache
   pull/       the workflow: fetch, dedupe+merge, flag, verify, gate
+  classify/   the CORE taxonomy, the venue matcher, and its own gate
   resolve/    identity resolution, curated-list import, record updates
   chat/       the agent loop, its tool surface, and the guards around every call
   workflow/   the stage runner: snapshots, retries, resume
+  api/        the public read-only web surface: routes, and the projection they return
   cli.py      the commands, and `tracker tool` for a host agent
   llm.py      one provider-neutral model interface, two adapters
+  maintenance.py  retention: what a nightly pull is allowed to forget
+web/          the browser app the portal serves (React + Vite); builds to web/dist
+deploy/       systemd, nginx and crontab templates
+docs/         DEPLOY.md, the runbook for running the portal
 skills/       the Claude Code skill family; .claude/skills/ symlinks here
-tests/        292 tests, no network and no model calls
+tests/        371 tests, no network and no model calls
 ```
 
 ## Tests
@@ -585,6 +762,14 @@ No network and no model calls: sources are faked and the model is stubbed at the
 provider-neutral interface — one stub for the chat loop, the verifier and the ranker —
 including the cases where it answers wrongly or not at all. Both provider adapters are
 tested against faked SDK objects, so the request each one builds is pinned.
+
+The web surface is tested the same way: `TestClient` runs the ASGI app in-process, so no
+socket is opened. The tests that carry the most weight there are the negative ones — that
+no verification verdict, flag or internal field reaches a response, that every write verb
+is refused, and that a read leaves both store files byte-identical.
+
+The browser app has `npm --prefix web run typecheck` and `npm --prefix web test`, the
+latter covering the pure formatting logic. There is no browser in the suite.
 
 ## Configuration
 
@@ -604,5 +789,11 @@ a personal one, or leave it unset and accept the slower pool.
 | `TRACKER_OPENAI_SERVICE_TIER` | `flex` | OpenAI processing tier; empty sends none |
 | `S2_API_KEY` | unset | lifts the Semantic Scholar rate limit |
 | `TRACKER_VERIFY_BATCH` | `20` | papers per verification call |
+| `TRACKER_CORE_TABLE` | `data/core_ranks.json` | a CORE portal CSV (or our JSON) to classify against instead |
+| `TRACKER_CLASSIFY_BATCH` | `20` | papers per venue-matching call |
+| `TRACKER_CLASSIFY_FLOOR` | `0.7` | confidence below which a venue match is held |
 | `TRACKER_VERIFY_FLOOR` | `0.7` | confidence below which a verdict quarantines |
 | `TRACKER_CURSOR_OVERLAP_DAYS` | `90` | how far behind the watermark to re-fetch |
+| `TRACKER_RUN_RETENTION_DAYS` | `30` | age at which run records and snapshots are pruned |
+| `TRACKER_CACHE_TTL_DAYS` | `90` | age at which cached HTTP responses are pruned |
+| `TRACKER_WEB_DIST` | `web/dist` | built frontend that `tracker serve` mounts at `/` |

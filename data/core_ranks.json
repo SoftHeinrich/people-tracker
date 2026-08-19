@@ -1,0 +1,743 @@
+{
+  "version": "core2023-local-1",
+  "edition": "CORE2023",
+  "note": "The CORE table this store classifies against. A subset of the CORE2023 conference ranking, transcribed by hand and covering the venues this watchlist publishes in. It is local data, not code: correct a rank or add a venue by editing this file, and `tracker ranks --recheck` will tell you which stored classifications the edit moved. It is not the authority — point TRACKER_CORE_TABLE at the CSV exported from portal.core.edu.au, or `tracker taxonomy --taxonomy that.csv --localize` to bring the full list in here.",
+  "entries": [
+    {
+      "acronym": "ICSE",
+      "title": "International Conference on Software Engineering",
+      "rank": "A*"
+    },
+    {
+      "acronym": "FSE",
+      "title": "ACM SIGSOFT Symposium on the Foundations of Software Engineering",
+      "rank": "A*",
+      "aliases": [
+        "ESEC/FSE",
+        "ESEC-FSE",
+        "SIGSOFT FSE",
+        "ESEC"
+      ]
+    },
+    {
+      "acronym": "ASE",
+      "title": "IEEE/ACM International Conference on Automated Software Engineering",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ISSTA",
+      "title": "International Symposium on Software Testing and Analysis",
+      "rank": "A*"
+    },
+    {
+      "acronym": "POPL",
+      "title": "ACM SIGPLAN Symposium on Principles of Programming Languages",
+      "rank": "A*"
+    },
+    {
+      "acronym": "PLDI",
+      "title": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+      "rank": "A*"
+    },
+    {
+      "acronym": "CAV",
+      "title": "International Conference on Computer Aided Verification",
+      "rank": "A*"
+    },
+    {
+      "acronym": "LICS",
+      "title": "IEEE Symposium on Logic in Computer Science",
+      "rank": "A*"
+    },
+    {
+      "acronym": "OOPSLA",
+      "title": "ACM Conference on Object Oriented Programming Systems Languages and Applications",
+      "rank": "A",
+      "aliases": [
+        "SPLASH"
+      ]
+    },
+    {
+      "acronym": "ICFP",
+      "title": "ACM SIGPLAN International Conference on Functional Programming",
+      "rank": "A"
+    },
+    {
+      "acronym": "ECOOP",
+      "title": "European Conference on Object-Oriented Programming",
+      "rank": "A"
+    },
+    {
+      "acronym": "ESOP",
+      "title": "European Symposium on Programming",
+      "rank": "A"
+    },
+    {
+      "acronym": "TACAS",
+      "title": "International Conference on Tools and Algorithms for the Construction and Analysis of Systems",
+      "rank": "A"
+    },
+    {
+      "acronym": "FASE",
+      "title": "International Conference on Fundamental Approaches to Software Engineering",
+      "rank": "A"
+    },
+    {
+      "acronym": "CC",
+      "title": "International Conference on Compiler Construction",
+      "rank": "A"
+    },
+    {
+      "acronym": "CGO",
+      "title": "International Symposium on Code Generation and Optimization",
+      "rank": "A"
+    },
+    {
+      "acronym": "FM",
+      "title": "International Symposium on Formal Methods",
+      "rank": "A",
+      "aliases": [
+        "FME"
+      ]
+    },
+    {
+      "acronym": "CADE",
+      "title": "International Conference on Automated Deduction",
+      "rank": "A"
+    },
+    {
+      "acronym": "IJCAR",
+      "title": "International Joint Conference on Automated Reasoning",
+      "rank": "A"
+    },
+    {
+      "acronym": "SAT",
+      "title": "International Conference on Theory and Applications of Satisfiability Testing",
+      "rank": "A"
+    },
+    {
+      "acronym": "CONCUR",
+      "title": "International Conference on Concurrency Theory",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICALP",
+      "title": "International Colloquium on Automata Languages and Programming",
+      "rank": "A"
+    },
+    {
+      "acronym": "ATVA",
+      "title": "International Symposium on Automated Technology for Verification and Analysis",
+      "rank": "B"
+    },
+    {
+      "acronym": "VMCAI",
+      "title": "International Conference on Verification Model Checking and Abstract Interpretation",
+      "rank": "B"
+    },
+    {
+      "acronym": "FMCAD",
+      "title": "Conference on Formal Methods in Computer-Aided Design",
+      "rank": "B"
+    },
+    {
+      "acronym": "SPIN",
+      "title": "International Symposium on Model Checking of Software",
+      "rank": "B"
+    },
+    {
+      "acronym": "SEFM",
+      "title": "International Conference on Software Engineering and Formal Methods",
+      "rank": "B"
+    },
+    {
+      "acronym": "ICFEM",
+      "title": "International Conference on Formal Engineering Methods",
+      "rank": "B"
+    },
+    {
+      "acronym": "TABLEAUX",
+      "title": "International Conference on Automated Reasoning with Analytic Tableaux and Related Methods",
+      "rank": "B"
+    },
+    {
+      "acronym": "ICSME",
+      "title": "IEEE International Conference on Software Maintenance and Evolution",
+      "rank": "A"
+    },
+    {
+      "acronym": "MSR",
+      "title": "International Conference on Mining Software Repositories",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICST",
+      "title": "IEEE International Conference on Software Testing Verification and Validation",
+      "rank": "A"
+    },
+    {
+      "acronym": "RE",
+      "title": "IEEE International Requirements Engineering Conference",
+      "rank": "A"
+    },
+    {
+      "acronym": "ISSRE",
+      "title": "IEEE International Symposium on Software Reliability Engineering",
+      "rank": "A"
+    },
+    {
+      "acronym": "MODELS",
+      "title": "ACM/IEEE International Conference on Model Driven Engineering Languages and Systems",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICSA",
+      "title": "IEEE International Conference on Software Architecture",
+      "rank": "A"
+    },
+    {
+      "acronym": "ESEM",
+      "title": "International Symposium on Empirical Software Engineering and Measurement",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICPC",
+      "title": "IEEE International Conference on Program Comprehension",
+      "rank": "A"
+    },
+    {
+      "acronym": "SANER",
+      "title": "IEEE International Conference on Software Analysis Evolution and Reengineering",
+      "rank": "A"
+    },
+    {
+      "acronym": "ECSA",
+      "title": "European Conference on Software Architecture",
+      "rank": "B"
+    },
+    {
+      "acronym": "ICSR",
+      "title": "International Conference on Software Reuse",
+      "rank": "B"
+    },
+    {
+      "acronym": "SCAM",
+      "title": "IEEE International Working Conference on Source Code Analysis and Manipulation",
+      "rank": "B"
+    },
+    {
+      "acronym": "PROFES",
+      "title": "International Conference on Product-Focused Software Process Improvement",
+      "rank": "B"
+    },
+    {
+      "acronym": "ICPE",
+      "title": "ACM/SPEC International Conference on Performance Engineering",
+      "rank": "B"
+    },
+    {
+      "acronym": "SEAMS",
+      "title": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+      "rank": "B"
+    },
+    {
+      "acronym": "SOSP",
+      "title": "ACM Symposium on Operating Systems Principles",
+      "rank": "A*"
+    },
+    {
+      "acronym": "OSDI",
+      "title": "USENIX Symposium on Operating Systems Design and Implementation",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ASPLOS",
+      "title": "International Conference on Architectural Support for Programming Languages and Operating Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ISCA",
+      "title": "International Symposium on Computer Architecture",
+      "rank": "A*"
+    },
+    {
+      "acronym": "MICRO",
+      "title": "IEEE/ACM International Symposium on Microarchitecture",
+      "rank": "A*"
+    },
+    {
+      "acronym": "EuroSys",
+      "title": "European Conference on Computer Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "SC",
+      "title": "International Conference for High Performance Computing Networking Storage and Analysis",
+      "rank": "A*",
+      "aliases": [
+        "Supercomputing"
+      ]
+    },
+    {
+      "acronym": "SIGMETRICS",
+      "title": "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "NSDI",
+      "title": "USENIX Symposium on Networked Systems Design and Implementation",
+      "rank": "A*"
+    },
+    {
+      "acronym": "SIGCOMM",
+      "title": "ACM SIGCOMM Conference on Data Communication",
+      "rank": "A*"
+    },
+    {
+      "acronym": "INFOCOM",
+      "title": "IEEE International Conference on Computer Communications",
+      "rank": "A*"
+    },
+    {
+      "acronym": "MobiCom",
+      "title": "International Conference on Mobile Computing and Networking",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ATC",
+      "title": "USENIX Annual Technical Conference",
+      "rank": "A",
+      "aliases": [
+        "USENIX ATC",
+        "USENIX Annual Technical Conference"
+      ]
+    },
+    {
+      "acronym": "FAST",
+      "title": "USENIX Conference on File and Storage Technologies",
+      "rank": "A"
+    },
+    {
+      "acronym": "PPoPP",
+      "title": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+      "rank": "A"
+    },
+    {
+      "acronym": "HPDC",
+      "title": "International Symposium on High Performance Distributed Computing",
+      "rank": "A"
+    },
+    {
+      "acronym": "IPDPS",
+      "title": "IEEE International Parallel and Distributed Processing Symposium",
+      "rank": "A"
+    },
+    {
+      "acronym": "PODC",
+      "title": "ACM Symposium on Principles of Distributed Computing",
+      "rank": "A"
+    },
+    {
+      "acronym": "DISC",
+      "title": "International Symposium on Distributed Computing",
+      "rank": "A"
+    },
+    {
+      "acronym": "SPAA",
+      "title": "ACM Symposium on Parallelism in Algorithms and Architectures",
+      "rank": "A"
+    },
+    {
+      "acronym": "Euro-Par",
+      "title": "European Conference on Parallel Computing",
+      "rank": "B",
+      "aliases": [
+        "EuroPar"
+      ]
+    },
+    {
+      "acronym": "CCS",
+      "title": "ACM Conference on Computer and Communications Security",
+      "rank": "A*"
+    },
+    {
+      "acronym": "SP",
+      "title": "IEEE Symposium on Security and Privacy",
+      "rank": "A*",
+      "aliases": [
+        "S&P",
+        "Oakland",
+        "IEEE S&P"
+      ]
+    },
+    {
+      "acronym": "USENIX Security",
+      "title": "USENIX Security Symposium",
+      "rank": "A*",
+      "aliases": [
+        "SEC",
+        "USENIX-Security"
+      ]
+    },
+    {
+      "acronym": "NDSS",
+      "title": "Network and Distributed System Security Symposium",
+      "rank": "A*"
+    },
+    {
+      "acronym": "SIGMOD",
+      "title": "ACM SIGMOD International Conference on Management of Data",
+      "rank": "A*"
+    },
+    {
+      "acronym": "VLDB",
+      "title": "International Conference on Very Large Databases",
+      "rank": "A*",
+      "aliases": [
+        "PVLDB",
+        "Proceedings of the VLDB Endowment"
+      ]
+    },
+    {
+      "acronym": "ICDE",
+      "title": "IEEE International Conference on Data Engineering",
+      "rank": "A*"
+    },
+    {
+      "acronym": "PODS",
+      "title": "ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "KDD",
+      "title": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "rank": "A*"
+    },
+    {
+      "acronym": "WWW",
+      "title": "The Web Conference",
+      "rank": "A*",
+      "aliases": [
+        "The Web Conference",
+        "WebConf",
+        "International World Wide Web Conference"
+      ]
+    },
+    {
+      "acronym": "SIGIR",
+      "title": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ICDM",
+      "title": "IEEE International Conference on Data Mining",
+      "rank": "A*"
+    },
+    {
+      "acronym": "WSDM",
+      "title": "ACM International Conference on Web Search and Data Mining",
+      "rank": "A*"
+    },
+    {
+      "acronym": "CIKM",
+      "title": "ACM International Conference on Information and Knowledge Management",
+      "rank": "A"
+    },
+    {
+      "acronym": "ECML PKDD",
+      "title": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+      "rank": "A",
+      "aliases": [
+        "ECML",
+        "PKDD",
+        "ECML/PKDD"
+      ]
+    },
+    {
+      "acronym": "RecSys",
+      "title": "ACM Conference on Recommender Systems",
+      "rank": "A"
+    },
+    {
+      "acronym": "ISWC",
+      "title": "International Semantic Web Conference",
+      "rank": "A"
+    },
+    {
+      "acronym": "ESWC",
+      "title": "Extended Semantic Web Conference",
+      "rank": "B"
+    },
+    {
+      "acronym": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "rank": "A*",
+      "aliases": [
+        "NIPS",
+        "Advances in Neural Information Processing Systems"
+      ]
+    },
+    {
+      "acronym": "ICML",
+      "title": "International Conference on Machine Learning",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ICLR",
+      "title": "International Conference on Learning Representations",
+      "rank": "A*"
+    },
+    {
+      "acronym": "AAAI",
+      "title": "AAAI Conference on Artificial Intelligence",
+      "rank": "A*"
+    },
+    {
+      "acronym": "IJCAI",
+      "title": "International Joint Conference on Artificial Intelligence",
+      "rank": "A*"
+    },
+    {
+      "acronym": "AAMAS",
+      "title": "International Conference on Autonomous Agents and Multiagent Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "KR",
+      "title": "International Conference on Principles of Knowledge Representation and Reasoning",
+      "rank": "A*"
+    },
+    {
+      "acronym": "COLT",
+      "title": "Annual Conference on Learning Theory",
+      "rank": "A*"
+    },
+    {
+      "acronym": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "rank": "A"
+    },
+    {
+      "acronym": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICAPS",
+      "title": "International Conference on Automated Planning and Scheduling",
+      "rank": "A"
+    },
+    {
+      "acronym": "ECAI",
+      "title": "European Conference on Artificial Intelligence",
+      "rank": "A"
+    },
+    {
+      "acronym": "GECCO",
+      "title": "Genetic and Evolutionary Computation Conference",
+      "rank": "A"
+    },
+    {
+      "acronym": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ICCV",
+      "title": "International Conference on Computer Vision",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ECCV",
+      "title": "European Conference on Computer Vision",
+      "rank": "A"
+    },
+    {
+      "acronym": "ACM MM",
+      "title": "ACM International Conference on Multimedia",
+      "rank": "A*",
+      "aliases": [
+        "ACMMM",
+        "MM"
+      ]
+    },
+    {
+      "acronym": "BMVC",
+      "title": "British Machine Vision Conference",
+      "rank": "A"
+    },
+    {
+      "acronym": "WACV",
+      "title": "IEEE Winter Conference on Applications of Computer Vision",
+      "rank": "B"
+    },
+    {
+      "acronym": "ACL",
+      "title": "Annual Meeting of the Association for Computational Linguistics",
+      "rank": "A*"
+    },
+    {
+      "acronym": "EMNLP",
+      "title": "Conference on Empirical Methods in Natural Language Processing",
+      "rank": "A*"
+    },
+    {
+      "acronym": "NAACL",
+      "title": "Annual Conference of the North American Chapter of the Association for Computational Linguistics",
+      "rank": "A"
+    },
+    {
+      "acronym": "EACL",
+      "title": "Conference of the European Chapter of the Association for Computational Linguistics",
+      "rank": "A"
+    },
+    {
+      "acronym": "COLING",
+      "title": "International Conference on Computational Linguistics",
+      "rank": "A"
+    },
+    {
+      "acronym": "CoNLL",
+      "title": "Conference on Computational Natural Language Learning",
+      "rank": "A"
+    },
+    {
+      "acronym": "Interspeech",
+      "title": "Conference of the International Speech Communication Association",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICASSP",
+      "title": "IEEE International Conference on Acoustics Speech and Signal Processing",
+      "rank": "B"
+    },
+    {
+      "acronym": "CHI",
+      "title": "ACM Conference on Human Factors in Computing Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "CSCW",
+      "title": "ACM Conference on Computer Supported Cooperative Work and Social Computing",
+      "rank": "A*"
+    },
+    {
+      "acronym": "UIST",
+      "title": "ACM Symposium on User Interface Software and Technology",
+      "rank": "A*"
+    },
+    {
+      "acronym": "UbiComp",
+      "title": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
+      "rank": "A*",
+      "aliases": [
+        "IMWUT"
+      ]
+    },
+    {
+      "acronym": "IEEE VIS",
+      "title": "IEEE Visualization Conference",
+      "rank": "A*",
+      "aliases": [
+        "VIS",
+        "InfoVis",
+        "VAST"
+      ]
+    },
+    {
+      "acronym": "EuroVis",
+      "title": "Eurographics Conference on Visualization",
+      "rank": "A"
+    },
+    {
+      "acronym": "SIGGRAPH",
+      "title": "ACM SIGGRAPH Annual Conference",
+      "rank": "A*"
+    },
+    {
+      "acronym": "MobileHCI",
+      "title": "International Conference on Human Computer Interaction with Mobile Devices and Services",
+      "rank": "B"
+    },
+    {
+      "acronym": "ICRA",
+      "title": "IEEE International Conference on Robotics and Automation",
+      "rank": "A*"
+    },
+    {
+      "acronym": "RSS",
+      "title": "Robotics Science and Systems",
+      "rank": "A*"
+    },
+    {
+      "acronym": "IROS",
+      "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "rank": "A"
+    },
+    {
+      "acronym": "STOC",
+      "title": "ACM Symposium on Theory of Computing",
+      "rank": "A*"
+    },
+    {
+      "acronym": "FOCS",
+      "title": "IEEE Symposium on Foundations of Computer Science",
+      "rank": "A*"
+    },
+    {
+      "acronym": "SODA",
+      "title": "ACM/SIAM Symposium on Discrete Algorithms",
+      "rank": "A*"
+    },
+    {
+      "acronym": "ESA",
+      "title": "European Symposium on Algorithms",
+      "rank": "A"
+    },
+    {
+      "acronym": "ISMB",
+      "title": "Intelligent Systems for Molecular Biology",
+      "rank": "A*"
+    },
+    {
+      "acronym": "RECOMB",
+      "title": "International Conference on Research in Computational Molecular Biology",
+      "rank": "A"
+    },
+    {
+      "acronym": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer Assisted Intervention",
+      "rank": "A"
+    },
+    {
+      "acronym": "CAiSE",
+      "title": "International Conference on Advanced Information Systems Engineering",
+      "rank": "A"
+    },
+    {
+      "acronym": "ER",
+      "title": "International Conference on Conceptual Modeling",
+      "rank": "A"
+    },
+    {
+      "acronym": "BPM",
+      "title": "International Conference on Business Process Management",
+      "rank": "A"
+    },
+    {
+      "acronym": "ICSOC",
+      "title": "International Conference on Service Oriented Computing",
+      "rank": "B"
+    },
+    {
+      "acronym": "SIGCSE",
+      "title": "ACM Technical Symposium on Computer Science Education",
+      "rank": "A"
+    },
+    {
+      "acronym": "ITiCSE",
+      "title": "Conference on Innovation and Technology in Computer Science Education",
+      "rank": "B"
+    }
+  ]
+}

@@ -13,3 +13,10 @@ dist/
 # else under data/ is rebuildable by a pull and too large to version.
 data/*
 !data/researchers.json
+# A localized CORE table is edited by hand, so it is versioned like the watchlist.
+!data/core_ranks.json
+
+# Frontend: installed dependencies and the build output. `npm --prefix web ci &&
+# npm --prefix web run build` regenerates both, and the deploy runbook does exactly that.
+web/node_modules/
+web/dist/

@@ -11,13 +11,16 @@ the cron mail instead of looking like a clean run.
 
 from __future__ import annotations
 
+import logging
 import sys
 import time
+from pathlib import Path
 from datetime import date, datetime, timezone
 from typing import Annotated
 
 import typer
 
+from .api import create_app
 from .config import load_settings
 from . import quarantine as quarantine_module
 from .models import ResearcherStatus, SourceName, VerificationStatus
@@ -30,6 +33,23 @@ from .workflow.engine import StageFailure, StoreMissingRun
 from .workflow.run_state import RunStore
 
 app = typer.Typer(add_completion=False, help="Track researcher publications across bibliographic sources.")
+
+
+def _version(value: bool) -> None:
+    if value:
+        from . import __version__
+
+        typer.echo(f"people-tracker {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def _root(
+    version: Annotated[
+        bool, typer.Option("--version", callback=_version, is_eager=True, help="Print the version and exit.")
+    ] = False,
+) -> None:
+    """Track researcher publications across bibliographic sources."""
 
 
 # --------------------------------------------------------------------------------------
@@ -658,6 +678,16 @@ def _run_pull(
             typer.echo(f"Resume with: tracker pull --resume {exc.run_id}")
         raise typer.Exit(code=2) from exc
     _report_run(run)
+
+    # Last act of a real pull: forget the runs and cache entries that have aged out, so
+    # a nightly schedule does not fill the disk it writes the store to.
+    if not dry_run:
+        from .maintenance import prune
+
+        result = prune(services.settings)
+        if result.total_bytes:
+            typer.echo(f"  pruned: {result.describe()}")
+
     return run
 
 
@@ -877,6 +907,227 @@ def coverage_report(
     typer.echo("`--format csv` exports one row per paper.")
 
 
+# --------------------------------------------------------------------------------------
+# classify / ranks / taxonomy
+# --------------------------------------------------------------------------------------
+
+
+def _classify_services(taxonomy_file: str | None = None):
+    from .classify.pipeline import ClassifyServices
+    from .classify.taxonomy import Taxonomy, TaxonomyError
+
+    settings = load_settings()
+    try:
+        table = Taxonomy.load(Path(taxonomy_file)) if taxonomy_file else None
+        return ClassifyServices.build(settings, taxonomy=table)
+    except TaxonomyError as exc:
+        typer.echo(str(exc))
+        raise typer.Exit(code=2) from exc
+
+
+def _target_researchers(settings, researcher: list[str] | None, group: str | None) -> list[str] | None:
+    """Which researchers a report or a run covers, or None for everybody."""
+    if researcher:
+        return list(researcher)
+    if group is None:
+        return None
+    from .store import ResearcherStore
+
+    members = [r.researcher_id for r in ResearcherStore.load(settings.researchers_path).all() if group in r.groups]
+    if not members:
+        typer.echo(f"No researcher is in group {group!r}.")
+        raise typer.Exit(code=1)
+    return members
+
+
+@app.command("classify")
+def classify(
+    researcher: Annotated[list[str] | None, typer.Option("--researcher", "-r", help="Limit to these ids; repeatable.")] = None,
+    group: Annotated[str | None, typer.Option("--group", "-g", help="Limit to a group of researchers.")] = None,
+    since_year: Annotated[int | None, typer.Option("--since-year", help="Only papers from this year onwards.")] = None,
+    until_year: Annotated[int | None, typer.Option("--until-year", help="Only papers up to this year.")] = None,
+    conference_only: Annotated[bool, typer.Option("--conference-only", help="Skip work CORE does not rank instead of labelling it.")] = False,
+    refresh: Annotated[bool, typer.Option("--refresh", help="Re-classify papers already classified against this table.")] = False,
+    taxonomy_file: Annotated[str | None, typer.Option("--taxonomy", help="A CORE table to use instead of the configured one.")] = None,
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Run every stage but write nothing.")] = False,
+    resume: Annotated[str | None, typer.Option("--resume", help="Continue an interrupted run by id.")] = None,
+) -> None:
+    """Classify stored papers into the CORE conference ranking taxonomy."""
+    from .classify.pipeline import ClassifyPayload, build_engine, new_payload, select_papers
+
+    services = _classify_services(taxonomy_file)
+
+    if resume:
+        engine = build_engine(services, on_progress=_progress_bar())
+        try:
+            run, _ = engine.resume(resume, ClassifyPayload)
+        except StoreMissingRun as exc:
+            typer.echo(str(exc))
+            raise typer.Exit(code=2) from exc
+        _report_run(run)
+        raise typer.Exit(code=_exit_code(run))
+
+    targets = _target_researchers(services.settings, researcher, group)
+    papers = select_papers(
+        services,
+        researcher_ids=targets,
+        since_year=since_year,
+        until_year=until_year,
+        conference_only=conference_only,
+    )
+    if not papers:
+        typer.echo("No stored papers match. Pull first, or widen the filter.")
+        raise typer.Exit(code=1)
+
+    typer.echo(f"{len(papers)} paper(s) against {services.taxonomy.version} ({len(services.taxonomy)} venues)")
+    payload = new_payload(papers=papers, taxonomy=services.taxonomy, refresh=refresh)
+    engine = build_engine(services, on_progress=_progress_bar())
+    try:
+        run, _ = engine.start(
+            payload,
+            dry_run=dry_run,
+            params={"taxonomy": services.taxonomy.version, "papers": len(papers), "dry_run": dry_run},
+        )
+    except StageFailure as exc:
+        typer.echo(f"Run failed: {exc}")
+        if exc.run_id:
+            typer.echo(f"Resume with: tracker classify --resume {exc.run_id}")
+        raise typer.Exit(code=2) from exc
+
+    _report_run(run)
+    # Held classifications are this workflow's quarantine, so they carry the same exit
+    # code a held paper does: a cron run that decided nothing must not look clean.
+    code = _exit_code(run)
+    if run.summary.get("held"):
+        typer.echo("  the held ones are in data/classify_quarantine.jsonl")
+        code = max(code, 1)
+    raise typer.Exit(code=code)
+
+
+@app.command("ranks")
+def ranks(
+    researcher: Annotated[list[str] | None, typer.Option("--researcher", "-r", help="Limit to these ids; repeatable.")] = None,
+    group: Annotated[str | None, typer.Option("--group", "-g", help="Limit to a group of researchers.")] = None,
+    since_year: Annotated[int | None, typer.Option("--since-year", help="Only papers from this year onwards.")] = None,
+    until_year: Annotated[int | None, typer.Option("--until-year", help="Only papers up to this year.")] = None,
+    conference_only: Annotated[bool, typer.Option("--conference-only", help="Only the work CORE ranks.")] = False,
+    explain_paper: Annotated[str | None, typer.Option("--explain", help="Show the evidence behind one paper's rank.")] = None,
+    recheck: Annotated[bool, typer.Option("--recheck", help="Re-derive every stored classification from the table.")] = False,
+    output_format: Annotated[str, typer.Option("--format", help="table, csv or md.")] = "table",
+) -> None:
+    """The CORE rank distribution, and the evidence behind any one of them."""
+    from .classify import report as rank_report
+    from .classify.pipeline import select_papers
+
+    services = _classify_services()
+
+    if explain_paper:
+        typer.echo(rank_report.explain(services, explain_paper))
+        return
+
+    if recheck:
+        problems = rank_report.recheck(services)
+        total = len(services.classifications)
+        if not problems:
+            typer.echo(f"{total} classification(s) re-derived against {services.taxonomy.version}; all hold.")
+            return
+        typer.echo(f"{len(problems)} of {total} classification(s) no longer hold against {services.taxonomy.version}:")
+        for assignment, problem in problems:
+            typer.echo(f"  {assignment.paper_id}  {assignment.rank:<8} {problem}")
+        typer.echo("")
+        typer.echo("Re-run them with: tracker classify --refresh")
+        raise typer.Exit(code=1)
+
+    targets = _target_researchers(services.settings, researcher, group)
+    papers = select_papers(
+        services,
+        researcher_ids=targets,
+        since_year=since_year,
+        until_year=until_year,
+        conference_only=conference_only,
+    )
+    rows = rank_report.rows_for(services, papers)
+    if not rows:
+        typer.echo("No stored papers match.")
+        raise typer.Exit(code=1)
+
+    if output_format == "csv":
+        typer.echo(rank_report.render_csv(rows))
+        return
+    if output_format == "md":
+        typer.echo(rank_report.render_markdown(rows))
+        return
+
+    counts = rank_report.distribution(rows)
+    typer.echo(f"{len(rows)} paper(s), classified against {services.taxonomy.version}")
+    for rank, count in counts.items():
+        typer.echo(f"  {rank:<16} {count}")
+    typer.echo("")
+    typer.echo(rank_report.render_table(rows))
+    if counts.get(rank_report.UNCLASSIFIED):
+        typer.echo("")
+        typer.echo(f"{counts[rank_report.UNCLASSIFIED]} paper(s) never classified — run: tracker classify")
+
+
+@app.command("taxonomy")
+def taxonomy_command(
+    search: Annotated[str | None, typer.Option("--search", help="Substring of an acronym or a title.")] = None,
+    taxonomy_file: Annotated[str | None, typer.Option("--taxonomy", help="A CORE table to read instead of the configured one.")] = None,
+    localize: Annotated[bool, typer.Option("--localize", help="Copy the table in force into the store, to edit in place.")] = False,
+    force: Annotated[bool, typer.Option("--force", help="Overwrite a local table that already exists.")] = False,
+) -> None:
+    """The classification taxonomy in force: its vocabulary and its table."""
+    from .classify.taxonomy import CORE_TIERS, CoreRank, local_table_path, write_table
+
+    services = _classify_services(taxonomy_file)
+    table = services.taxonomy
+
+    if localize:
+        destination = local_table_path(services.settings)
+        if destination.exists() and not force:
+            typer.echo(f"{destination} already exists; --force overwrites it.")
+            raise typer.Exit(code=1)
+        if table.path == destination:
+            typer.echo(f"{destination} is already the table in force.")
+            raise typer.Exit(code=1)
+        write_table(
+            table,
+            destination,
+            note=(
+                f"Copied from {table.path} ({table.version}). This file is now the table in force for "
+                f"{services.settings.data_dir}; edit it to correct a rank or add a venue. Classifications "
+                "record its digest, so `tracker ranks --recheck` reports what an edit changed."
+            ),
+        )
+        typer.echo(f"Wrote {len(table)} venue(s) to {destination}")
+        typer.echo("It is now the table `tracker classify` uses. Re-run held papers with: tracker classify --refresh")
+        return
+
+    local = local_table_path(services.settings)
+    if services.settings.core_taxonomy_path:
+        origin = "TRACKER_CORE_TABLE"
+    elif table.path == local:
+        origin = "local to this store"
+    else:
+        origin = f"this repository's table — `tracker taxonomy --localize` copies it into {local}"
+
+    typer.echo(f"vocabulary: {', '.join(str(rank) for rank in CoreRank)}")
+    typer.echo(f"  a table may state: {', '.join(str(rank) for rank in CoreRank if rank in CORE_TIERS)}")
+    typer.echo("  'not-applicable' = not the kind of work CORE ranks; 'unknown' = looked up, not listed")
+    typer.echo("")
+    typer.echo(f"table: {table.version} ({table.digest[:12]}) from {table.path}")
+    typer.echo(f"  {origin}")
+    for rank, count in table.counts_by_rank().items():
+        typer.echo(f"  {rank:<16} {count}")
+
+    if search:
+        hits = table.search(search)
+        typer.echo("")
+        typer.echo(f"{len(hits)} entr{'y' if len(hits) == 1 else 'ies'} matching {search!r}:")
+        for entry in hits[:40]:
+            typer.echo(f"  {entry.label()}")
+
+
 @app.command("verify-identity")
 def verify_identity(researcher_id: str) -> None:
     """Re-run candidate clustering for a tracked researcher and report any drift."""
@@ -925,6 +1176,65 @@ def sources() -> None:
     key_state = "key set" if has_key(settings) else "NO API KEY: flagged records will quarantine"
     typer.echo(f"model: {describe(settings)} ({key_state})")
     typer.echo(f"semantic scholar key: {'set' if settings.semantic_scholar_api_key else 'unset (1 request/second)'}")
+
+
+# --------------------------------------------------------------------------------------
+# serve / prune
+# --------------------------------------------------------------------------------------
+
+
+@app.command("serve")
+def serve(
+    host: Annotated[str, typer.Option(help="Bind address. Keep it on loopback behind a reverse proxy.")] = "127.0.0.1",
+    port: Annotated[int, typer.Option(help="Port to listen on.")] = 8000,
+    reload: Annotated[bool, typer.Option("--reload", help="Restart on code changes; for development only.")] = False,
+) -> None:
+    """Serve the public, read-only web portal.
+
+    Reads the store and writes nothing: there is no endpoint here that can change the
+    watchlist or the papers. Corrections arrive as mail and are made in this CLI, where
+    the confirmation lives. Needs the web extra: `pip install -e '.[web]'`.
+    """
+    try:
+        import uvicorn
+    except ModuleNotFoundError:
+        typer.echo("The web extra is not installed. Run: pip install -e '.[web]'")
+        raise typer.Exit(code=2) from None
+
+    settings = load_settings()
+    settings.ensure_dirs()
+    if not settings.web_dist_path.joinpath("index.html").is_file():
+        typer.echo(f"note: no built frontend at {settings.web_dist_path}; the API still answers at /api/docs")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s", stream=sys.stdout)
+
+    uvicorn.run(
+        "tracker.api.app:create_app" if reload else create_app(settings),
+        host=host,
+        port=port,
+        reload=reload,
+        factory=reload,
+        log_level="warning",  # the app logs one line per request itself
+    )
+
+
+@app.command("prune")
+def prune_store(
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Report what would go, delete nothing.")] = False,
+) -> None:
+    """Drop run snapshots and cache entries that have aged out.
+
+    A pull does this itself; run it by hand after changing the retention settings, or on
+    a store that grew before they existed.
+    """
+    from .maintenance import KEEP_RECENT_RUNS, prune
+
+    settings = load_settings()
+    result = prune(settings, dry_run=dry_run)
+    typer.echo(result.describe())
+    typer.echo(
+        f"(runs kept: {settings.run_retention_days} days or the newest {KEEP_RECENT_RUNS}, "
+        f"cache kept: {settings.cache_ttl_days} days)"
+    )
 
 
 def main() -> None:  # pragma: no cover - console entry point
