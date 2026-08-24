@@ -36,9 +36,9 @@ Two consequences to set expectations with:
 It writes and it is slow, so the user agrees first, to a specific scope:
 
 ```bash
-tracker tool pull --args '{"group":"kikit"}' --yes
+tracker tool pull --args '{"group":"kastel"}' --yes
 tracker tool pull --args '{"researcher_ids":["anne-koziolek-kit"],"since":"2025-01-01"}' --yes
-tracker tool pull --args '{"group":"kikit","dry_run":true}' --yes
+tracker tool pull --args '{"group":"kastel","dry_run":true}' --yes
 tracker tool pull --args '{"researcher_ids":["andre-platzer-kit"],"sources":["openalex","dblp"]}' --yes
 ```
 

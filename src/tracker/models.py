@@ -152,9 +152,6 @@ class PaperIds(Strict):
             object.__setattr__(self, "doi", None)
         return self
 
-    def any_strong_id(self) -> str | None:
-        """The most authoritative external id available, if any."""
-        return self.doi or self.arxiv_id or self.openalex_id or self.s2_corpus_id or self.dblp_key
 
 
 class PaperAuthor(Strict):
@@ -298,8 +295,6 @@ class Paper(Strict):
     def source_names(self) -> set[SourceName]:
         return {ref.source for ref in self.sources}
 
-    def has_flag(self, code: FlagCode) -> bool:
-        return any(flag.code == code for flag in self.flags)
 
 
 def make_paper_id(ids: PaperIds, title: str, year: int, first_author: str) -> str:
@@ -421,11 +416,6 @@ class Researcher(Strict):
     last_pull_at: datetime | None = None
     paper_count: int = 0
 
-    def shares_id_with(self, other: Researcher) -> bool:
-        """True when any source id matches — used to update instead of duplicating."""
-        mine = self.ids.model_dump(exclude_none=True)
-        theirs = other.ids.model_dump(exclude_none=True)
-        return any(theirs.get(key) == value for key, value in mine.items())
 
 
 class QuarantineRecord(Strict):

@@ -30,7 +30,7 @@ costs no second call. Read the breakdowns you already have before calling anythi
 
 ```bash
 tracker tool brief --args '{"researcher_id":"anne-koziolek-kit","year":2025}'
-tracker tool brief --args '{"group":"kikit","since":"2023","until":"2025"}'
+tracker tool brief --args '{"group":"kastel","since":"2023","until":"2025"}'
 tracker tool brief --args '{"researcher_id":"ralf-reussner-kit","since":"6m"}'
 ```
 
@@ -45,7 +45,7 @@ dropped. A paper two tracked people share is counted once.
 
 ```bash
 tracker tool recent_papers --args '{"since":"7d"}'
-tracker tool recent_papers --args '{"since":"2w","group":"kikit"}'
+tracker tool recent_papers --args '{"since":"2w","group":"kastel"}'
 ```
 
 Grouped by researcher. `since` takes `7d`, `2w`, `3m` or an ISO date.
@@ -55,7 +55,7 @@ Grouped by researcher. `since` takes `7d`, `2w`, `3m` or an ISO date.
 ```bash
 tracker tool search_papers --args '{"text":"reinforcement learning","year_from":2024}'
 tracker tool search_papers --args '{"researcher_id":"jan-niehues-kit","work_type":"conference-paper"}'
-tracker tool search_papers --args '{"group":"kikit","source":"kitopen","limit":50}'
+tracker tool search_papers --args '{"group":"kastel","source":"kitopen","limit":50}'
 ```
 
 Filters combine and all are optional. Results cap at 50 rows; a `truncated` key means
@@ -79,9 +79,9 @@ Deliberately outside the tool surface. Run them directly when the user wants the
 ```bash
 tracker report --since 7d --format md      # a digest, ready to send; --format json too
 tracker brief anne-koziolek-kit --year 2025
-tracker coverage --group kikit             # which source has which paper, per researcher
-tracker coverage --group kikit --missing kitopen   # ... and the actual papers each lacks
-tracker coverage --group kikit --format csv        # one row per paper
+tracker coverage --group kastel             # which source has which paper, per researcher
+tracker coverage --group kastel --missing kitopen   # ... and the actual papers each lacks
+tracker coverage --group kastel --format csv        # one row per paper
 ```
 
 `coverage` is what a group needs when it has to report its own output: a paper four global
@@ -97,11 +97,11 @@ store, so a rank question is answered from `data/classifications.jsonl`, never b
 a model where a paper was published.
 
 ```bash
-tracker ranks --group kikit                  # the distribution, then the papers
-tracker ranks --group kikit --format csv     # one row per paper, with the table entry
+tracker ranks --group kastel                  # the distribution, then the papers
+tracker ranks --group kastel --format csv     # one row per paper, with the table entry
 tracker ranks --explain <paper_id>           # which entry the rank came from, and whether it still holds
 tracker ranks --recheck                      # re-derive every stored rank from the table
-tracker classify --group kikit               # classify what is not classified yet (writes; ask first)
+tracker classify --group kastel               # classify what is not classified yet (writes; ask first)
 tracker taxonomy --search architecture       # the vocabulary and the table in force
 ```
 

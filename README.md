@@ -30,10 +30,10 @@ export OAI_KEY=sk-...                          # optional; see "Without a model 
 not need it.
 
 
-The repository ships the watchlist it was built against — 32 KIT and HITS researchers in
-`data/researchers.json`, with the evidence each identity was accepted on. Every id in it
-comes from a public profile. Start from it, or `tracker remove` your way to an empty one
-and import your own list.
+The repository ships the watchlist it was built against — the eight research-group
+leaders of KIT's KASTEL institute, in `data/researchers.json`, with the evidence each
+identity was accepted on. Every id in it comes from a public profile. Start from it, or
+`tracker remove` your way to an empty one and import your own list.
 
 OpenAI drives the model work — `OPENAI_API_KEY` or `OAI_KEY`, whichever your shell
 already exports. Claude is fully supported as an alternative:
@@ -53,7 +53,7 @@ tracker chat
 you> who are we tracking at KIT, and what has Koziolek published this year?
   · list_researchers
   · brief
-32 researchers, all in the group `kikit`. Anne Koziolek has 12 papers from 2026 ...
+8 researchers, all in the group `kastel`. Anne Koziolek has 12 papers from 2026 ...
 
 you> and how much of that was conference work?
   · brief
@@ -72,13 +72,13 @@ list current, and reporting what was published. The reporting sidelines below (`
 wrong.
 
 ```bash
-tracker ask "what is new this week for the kikit group?"   # one shot, for cron
+tracker ask "what is new this week for the kastel group?"   # one shot, for cron
 tracker add "https://orcid.org/0000-0002-9322-3515"   # a profile link resolves directly
 tracker add "Wei Zhang" --affiliation KIT --field "reinforcement learning"
 
 # a whole curated list at once (the KiKIT bibliography's people file)
 tracker import "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml" \
-  --only kikit --group kikit --affiliation "Karlsruhe Institute of Technology"
+  --only kikit --group kastel --affiliation "Karlsruhe Institute of Technology"
 
 # any other group, from a plain list
 tracker import people/robotics-lab.yml --format simple --group robotics-lab
@@ -93,10 +93,10 @@ tracker list / show <id> / pause <id> / remove <id>
 tracker brief <id> --year 2025     # one person, one period, or both
 tracker update <id> --refresh-ids  # correct or refresh one record
 tracker report --since 7d --format md
-tracker coverage --group kikit                  # which sources have which paper
-tracker coverage --group kikit --missing kitopen  # ... and what each one is missing
-tracker classify --group kikit     # place each paper in the CORE ranking taxonomy
-tracker ranks --group kikit        # the rank distribution, and the papers behind it
+tracker coverage --group kastel                  # which sources have which paper
+tracker coverage --group kastel --missing kitopen  # ... and what each one is missing
+tracker classify --group kastel     # place each paper in the CORE ranking taxonomy
+tracker ranks --group kastel        # the rank distribution, and the papers behind it
 tracker taxonomy --search icse     # the vocabulary, and the table in force
 tracker runs                       # recent workflow runs
 tracker audit --run <run_id>       # every stage and every verification verdict
@@ -115,11 +115,11 @@ export OAI_KEY=sk-...
 
 # 1. the watchlist
 tracker import "https://github.com/wadoon/kikit-bibliography/blob/main/poeple.yml" \
-  --only kikit --group kikit --affiliation "Karlsruhe Institute of Technology" --no-pull
+  --only kikit --group kastel --affiliation "Karlsruhe Institute of Technology" --no-pull
 
 # 2. a bounded first pull: two years is plenty for "what has been published lately",
 #    and it keeps the first run to minutes rather than an afternoon
-tracker pull --group kikit --since 2024-01-01
+tracker pull --group kastel --since 2024-01-01
 
 # 3. whatever the gate held back
 tracker quarantine --review
@@ -158,9 +158,7 @@ work reads as coverage while silently missing the rest:
 
 | record | gap | why |
 |---|---|---|
-| Alex Waibel | orcid | his ORCID lists no works, so nothing corroborates it |
-| Sanders, Neumann, Schaefer, Schreiber | semantic_scholar | S2 has no canonical entity for them — across 12 of their own papers, its best id covers 3–6 |
-| Walzer, Stamatakis, Klein | semantic_scholar | best candidate shared 0–4 DOIs; not enough to be sure it is them |
+| Ina Schaefer | semantic_scholar | S2 has no canonical entity for her — across 12 of her own papers, its best id covers 3–6 |
 
 `tracker show <id>` prints the gaps as `missing ids:`, and `tracker update <id> --set-id
 orcid=…` fills one in when a human knows better than the evidence does.
@@ -379,7 +377,7 @@ showed up here during the year; her last pull was 2026-08-11.
 
 you> her KITopen id is p3037.105, and move her to the ESS group
   · update_researcher
-Set ids.kitopen: - -> p3037.105, groups: + ess, - kikit. The next pull reaches
+Set ids.kitopen: - -> p3037.105, groups: + ess, - kastel. The next pull reaches
 KITopen for her, which it could not before.
 ```
 
@@ -426,7 +424,7 @@ answer to "why does she have a KITopen id now" stays in the file.
 
 ```bash
 # the same two skills, for cron and scripts
-tracker brief --group kikit --since 2023 --until 2025
+tracker brief --group kastel --since 2023 --until 2025
 tracker update jane-zhang-kit --refresh-ids
 tracker update jane-zhang-kit --set-id kitopen=p3037.105 --add-group ess
 ```
@@ -499,7 +497,7 @@ authenticate; the process holds no SMTP credentials, so it cannot be turned into
 and no error reporter phones anywhere. It logs one line per request to the journal.
 
 One number worth knowing before you point a crawler at it: the API re-reads the store on
-every request, which is ~195 ms and ~60 MB at 2583 papers. That is a deliberate,
+every request, which is ~100 ms and ~34 MB at 1673 papers. That is a deliberate,
 provisional choice for a reading group, and the nginx rate limit is what makes it safe to
 expose. `docs/DEPLOY.md` records when to replace it — p95 over 500 ms, or the store past
 10k papers — and with what.
@@ -512,8 +510,8 @@ second workflow over the store that answers it, and it is built so that every an
 be checked afterwards.
 
 ```bash
-tracker classify --group kikit          # classify what is not classified yet
-tracker ranks --group kikit             # A* 14, A 22, B 5, not-applicable 41, unknown 9
+tracker classify --group kastel          # classify what is not classified yet
+tracker ranks --group kastel             # A* 14, A 22, B 5, not-applicable 41, unknown 9
 tracker ranks --explain doi:10.1145/1234.5678
 tracker ranks --recheck                 # re-derive every stored rank from the table
 tracker taxonomy --search architecture  # what the table holds

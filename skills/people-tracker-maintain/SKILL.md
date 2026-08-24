@@ -49,7 +49,7 @@ be traced back to the list it came from.
 
 ```bash
 tracker tool update_researcher --args '{"researcher_id":"anne-koziolek-kit",
-  "add_groups":["ess"],"remove_groups":["kikit"]}' --yes
+  "add_groups":["ess"],"remove_groups":["kastel"]}' --yes
 tracker tool update_researcher --args '{"researcher_id":"simon-reiss",
   "affiliation":"Karlsruhe Institute of Technology","fields":["computer vision"]}' --yes
 ```
@@ -64,7 +64,7 @@ The result separates `changes` from `already_correct`. Report only what `changes
 as concrete `field: old -> new` lines. What came back as `already_correct` was already
 true — say that instead of claiming you changed it.
 
-> Set `ids.kitopen`: `-` → `p3037.105`, groups: `+ess`, `-kikit`. The next pull reaches
+> Set `ids.kitopen`: `-` → `p3037.105`, groups: `+ess`, `-kastel`. The next pull reaches
 > KITopen for her, which it could not before. Her ORCID was already what you gave me.
 
 Every change is appended to the record's own evidence trail, so "why does she have a

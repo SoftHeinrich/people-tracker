@@ -77,8 +77,8 @@ The service logs one line per request — method, path, status, duration — to 
 
 ## Two decisions written down
 
-**The API re-reads the store on every request.** ~195 ms of CPU and ~60 MB per call at
-2583 papers. That is a deliberate, provisional choice for a small audience, and the nginx
+**The API re-reads the store on every request.** ~100 ms of CPU and ~34 MB per call at
+1673 papers. That is a deliberate, provisional choice for a small audience, and the nginx
 rate limit is what makes it safe to expose. Revisit it — an in-process cache keyed on the
 file's mtime, or a SQLite read model written at the end of each pull — when p95 request
 time crosses 500 ms or the store passes 10k papers. The request log is how you find out.

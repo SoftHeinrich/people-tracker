@@ -21,15 +21,6 @@ class Hints:
     orcid: str | None = None
     homepage: str | None = None
 
-    def as_text(self) -> str:
-        parts = []
-        if self.affiliation:
-            parts.append(f"affiliation: {self.affiliation}")
-        if self.fields:
-            parts.append("fields: " + ", ".join(self.fields))
-        if self.orcid:
-            parts.append(f"orcid: {self.orcid}")
-        return "; ".join(parts)
 
 
 @dataclass(slots=True)

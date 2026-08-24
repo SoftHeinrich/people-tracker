@@ -277,12 +277,6 @@ class ResearcherStore:
     def get(self, researcher_id: str) -> Researcher | None:
         return self._by_id.get(researcher_id)
 
-    def find_by_shared_id(self, candidate: Researcher) -> Researcher | None:
-        """Existing entry for the same human, matched on any shared source id."""
-        for existing in self._by_id.values():
-            if existing.shares_id_with(candidate):
-                return existing
-        return None
 
     def upsert(self, researcher: Researcher) -> None:
         self._by_id[researcher.researcher_id] = researcher
