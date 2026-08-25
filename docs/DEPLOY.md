@@ -70,6 +70,7 @@ the restart.
 | pull mail says a stage failed | `tracker audit --run <id>`, then `tracker pull --resume <id>` |
 | no cron mail at all for days | the dead-man's-switch monitor should already have alerted; check the box is up and `crontab -l` still lists the job |
 | 502 from nginx | `systemctl status tracker-api`, `journalctl -u tracker-api -n 50` |
+| every page 500s right after a CLI run | the service is running older code than wrote the store — a new enum value (a classification method, a rank) fails validation in the old process. `systemctl restart tracker-api`. Deploy order prevents it: restart before running a CLI that writes with the new code |
 | slow pages | `journalctl -u tracker-api | grep -c 500ms` — see "when to stop reading JSONL" below |
 | disk filling | `tracker prune --dry-run`, then `tracker prune` |
 

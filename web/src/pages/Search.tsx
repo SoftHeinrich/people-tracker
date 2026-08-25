@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import type { Meta, PaperPage } from '../api'
+import type { Meta, PaperPage, Ranks } from '../api'
 import { exportUrl } from '../api'
 import { useApi } from '../hooks'
 import { PaperList } from '../components/PaperList'
@@ -13,6 +13,8 @@ export function Search() {
   const [params, setParams] = useSearchParams()
   const [draft, setDraft] = useState(params.get('q') ?? '')
   const meta = useApi<Meta>('/meta')
+  // The ranks actually present, so the filter never offers a tier that matches nothing.
+  const ranks = useApi<Ranks>('/ranks')
 
   // The text box is debounced; the selects apply at once, because a click is a decision.
   useEffect(() => {
@@ -32,6 +34,7 @@ export function Search() {
     researcher: params.get('researcher') ?? undefined,
     source: params.get('source') ?? undefined,
     work_type: params.get('work_type') ?? undefined,
+    rank: params.get('rank') ?? undefined,
     year_from: params.get('year_from') ?? undefined,
     year_to: params.get('year_to') ?? undefined,
     sort: params.get('sort') ?? 'date',
@@ -98,10 +101,22 @@ export function Search() {
           />
         </label>
         <label>
+          CORE rank
+          <select value={query.rank ?? ''} onChange={(event) => set('rank', event.target.value)}>
+            <option value="">any</option>
+            {(ranks.data?.ranks ?? []).map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           Sort
           <select value={query.sort} onChange={(event) => set('sort', event.target.value)}>
             <option value="date">newest first</option>
             <option value="citations">most cited</option>
+            <option value="rank">best CORE rank</option>
             <option value="first_seen">recently added</option>
             <option value="title">title</option>
           </select>

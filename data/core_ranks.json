@@ -1,743 +1,5544 @@
 {
-  "version": "core2023-local-1",
-  "edition": "CORE2023",
-  "note": "The CORE table this store classifies against. A subset of the CORE2023 conference ranking, transcribed by hand and covering the venues this watchlist publishes in. It is local data, not code: correct a rank or add a venue by editing this file, and `tracker ranks --recheck` will tell you which stored classifications the edit moved. It is not the authority — point TRACKER_CORE_TABLE at the CSV exported from portal.core.edu.au, or `tracker taxonomy --taxonomy that.csv --localize` to bring the full list in here.",
+  "version": "core:CORE2023",
+  "note": "Copied from /tmp/claude-1000/-mnt-disk2-home-yu-project-people-tracker/df772809-fb7e-413c-bd05-fe093016b569/scratchpad/core.csv (core:CORE2023). This file is now the table in force for /mnt/disk2/home/yu/project/people_tracker/data; edit it to correct a rank or add a venue. Classifications record its digest, so `tracker ranks --recheck` reports what an edit changed.",
   "entries": [
     {
-      "acronym": "ICSE",
-      "title": "International Conference on Software Engineering",
-      "rank": "A*"
+      "acronym": "INFOCOMP",
+      "title": "International Conference on Advanced Communications and Computation",
+      "rank": "Unranked",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "FSE",
-      "title": "ACM SIGSOFT Symposium on the Foundations of Software Engineering",
+      "acronym": "ANT",
+      "title": "International Conference on Ambient Systems, Networks and Technologies",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HCOMP",
+      "title": "AAAI Conference on Human Computation and Crowdsourcing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SERA",
+      "title": "ACIS Conference on Software Engineering Research, Management and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGCOMM",
+      "title": "ACM Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
       "rank": "A*",
-      "aliases": [
-        "ESEC/FSE",
-        "ESEC-FSE",
-        "SIGSOFT FSE",
-        "ESEC"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ASE",
-      "title": "IEEE/ACM International Conference on Automated Software Engineering",
-      "rank": "A*"
+      "acronym": "CCS",
+      "title": "ACM Conference on Computer and Communications Security",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ISSTA",
-      "title": "International Symposium on Software Testing and Analysis",
-      "rank": "A*"
+      "acronym": "CSCW",
+      "title": "ACM Conference on Computer Supported Cooperative Work",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "POPL",
-      "title": "ACM SIGPLAN Symposium on Principles of Programming Languages",
-      "rank": "A*"
+      "acronym": "EC",
+      "title": "ACM Conference on Economics and Computation",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "PLDI",
-      "title": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
-      "rank": "A*"
-    },
-    {
-      "acronym": "CAV",
-      "title": "International Conference on Computer Aided Verification",
-      "rank": "A*"
-    },
-    {
-      "acronym": "LICS",
-      "title": "IEEE Symposium on Logic in Computer Science",
-      "rank": "A*"
+      "acronym": "SENSYS",
+      "title": "ACM Conference on Embedded Networked Sensor Systems",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
       "acronym": "OOPSLA",
       "title": "ACM Conference on Object Oriented Programming Systems Languages and Applications",
       "rank": "A",
-      "aliases": [
-        "SPLASH"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICFP",
-      "title": "ACM SIGPLAN International Conference on Functional Programming",
-      "rank": "A"
+      "acronym": "ACM_WiSec",
+      "title": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ECOOP",
-      "title": "European Conference on Object-Oriented Programming",
-      "rank": "A"
+      "acronym": "SIGITE",
+      "title": "ACM Information Technology Education",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ESOP",
-      "title": "European Symposium on Programming",
-      "rank": "A"
+      "acronym": "ACE",
+      "title": "ACM International Conference on Advances in Computer Entertainment (merged with DIMEA, Digital Interactive Media in Entertainment and Arts, in 2009)",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "TACAS",
-      "title": "International Conference on Tools and Algorithms for the Construction and Analysis of Systems",
-      "rank": "A"
-    },
-    {
-      "acronym": "FASE",
-      "title": "International Conference on Fundamental Approaches to Software Engineering",
-      "rank": "A"
-    },
-    {
-      "acronym": "CC",
-      "title": "International Conference on Compiler Construction",
-      "rank": "A"
-    },
-    {
-      "acronym": "CGO",
-      "title": "International Symposium on Code Generation and Optimization",
-      "rank": "A"
-    },
-    {
-      "acronym": "FM",
-      "title": "International Symposium on Formal Methods",
+      "acronym": "SIGSPATIAL",
+      "title": "ACM International Conference on Advances in Geographic Information Systems",
       "rank": "A",
-      "aliases": [
-        "FME"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CADE",
-      "title": "International Conference on Automated Deduction",
-      "rank": "A"
+      "acronym": "CoNEXT",
+      "title": "ACM International Conference on Emerging Networking Experiments and Technologies",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "IJCAR",
-      "title": "International Joint Conference on Automated Reasoning",
-      "rank": "A"
+      "acronym": "CIKM",
+      "title": "ACM International Conference on Information and Knowledge Management",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "SAT",
-      "title": "International Conference on Theory and Applications of Satisfiability Testing",
-      "rank": "A"
+      "acronym": "KDD",
+      "title": "ACM International Conference on Knowledge Discovery and Data Mining",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CONCUR",
-      "title": "International Conference on Concurrency Theory",
-      "rank": "A"
+      "acronym": "MOBICOM",
+      "title": "ACM International Conference on Mobile Computing and Networking",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICALP",
-      "title": "International Colloquium on Automata Languages and Programming",
-      "rank": "A"
+      "acronym": "RecSys",
+      "title": "ACM International Conference on Recommender Systems",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ATVA",
-      "title": "International Symposium on Automated Technology for Verification and Analysis",
-      "rank": "B"
+      "acronym": "SIGIR",
+      "title": "ACM International Conference on Research and Development in Information Retrieval",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "VMCAI",
-      "title": "International Conference on Verification Model Checking and Abstract Interpretation",
-      "rank": "B"
+      "acronym": "ICS",
+      "title": "ACM International Conference on Supercomputing",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "FMCAD",
-      "title": "Conference on Formal Methods in Computer-Aided Design",
-      "rank": "B"
+      "acronym": "FSE",
+      "title": "ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "SPIN",
-      "title": "International Symposium on Model Checking of Software",
-      "rank": "B"
-    },
-    {
-      "acronym": "SEFM",
-      "title": "International Conference on Software Engineering and Formal Methods",
-      "rank": "B"
-    },
-    {
-      "acronym": "ICFEM",
-      "title": "International Conference on Formal Engineering Methods",
-      "rank": "B"
-    },
-    {
-      "acronym": "TABLEAUX",
-      "title": "International Conference on Automated Reasoning with Analytic Tableaux and Related Methods",
-      "rank": "B"
-    },
-    {
-      "acronym": "ICSME",
-      "title": "IEEE International Conference on Software Maintenance and Evolution",
-      "rank": "A"
-    },
-    {
-      "acronym": "MSR",
-      "title": "International Conference on Mining Software Repositories",
-      "rank": "A"
-    },
-    {
-      "acronym": "ICST",
-      "title": "IEEE International Conference on Software Testing Verification and Validation",
-      "rank": "A"
-    },
-    {
-      "acronym": "RE",
-      "title": "IEEE International Requirements Engineering Conference",
-      "rank": "A"
-    },
-    {
-      "acronym": "ISSRE",
-      "title": "IEEE International Symposium on Software Reliability Engineering",
-      "rank": "A"
-    },
-    {
-      "acronym": "MODELS",
-      "title": "ACM/IEEE International Conference on Model Driven Engineering Languages and Systems",
-      "rank": "A"
-    },
-    {
-      "acronym": "ICSA",
-      "title": "IEEE International Conference on Software Architecture",
-      "rank": "A"
-    },
-    {
-      "acronym": "ESEM",
-      "title": "International Symposium on Empirical Software Engineering and Measurement",
-      "rank": "A"
-    },
-    {
-      "acronym": "ICPC",
-      "title": "IEEE International Conference on Program Comprehension",
-      "rank": "A"
-    },
-    {
-      "acronym": "SANER",
-      "title": "IEEE International Conference on Software Analysis Evolution and Reengineering",
-      "rank": "A"
-    },
-    {
-      "acronym": "ECSA",
-      "title": "European Conference on Software Architecture",
-      "rank": "B"
-    },
-    {
-      "acronym": "ICSR",
-      "title": "International Conference on Software Reuse",
-      "rank": "B"
-    },
-    {
-      "acronym": "SCAM",
-      "title": "IEEE International Working Conference on Source Code Analysis and Manipulation",
-      "rank": "B"
-    },
-    {
-      "acronym": "PROFES",
-      "title": "International Conference on Product-Focused Software Process Improvement",
-      "rank": "B"
-    },
-    {
-      "acronym": "ICPE",
-      "title": "ACM/SPEC International Conference on Performance Engineering",
-      "rank": "B"
-    },
-    {
-      "acronym": "SEAMS",
-      "title": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
-      "rank": "B"
-    },
-    {
-      "acronym": "SOSP",
-      "title": "ACM Symposium on Operating Systems Principles",
-      "rank": "A*"
-    },
-    {
-      "acronym": "OSDI",
-      "title": "USENIX Symposium on Operating Systems Design and Implementation",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ASPLOS",
-      "title": "International Conference on Architectural Support for Programming Languages and Operating Systems",
-      "rank": "A*"
+      "acronym": "WSDM",
+      "title": "ACM International Conference on Web Search and Data Mining",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
       "acronym": "ISCA",
-      "title": "International Symposium on Computer Architecture",
-      "rank": "A*"
-    },
-    {
-      "acronym": "MICRO",
-      "title": "IEEE/ACM International Symposium on Microarchitecture",
-      "rank": "A*"
-    },
-    {
-      "acronym": "EuroSys",
-      "title": "European Conference on Computer Systems",
-      "rank": "A*"
-    },
-    {
-      "acronym": "SC",
-      "title": "International Conference for High Performance Computing Networking Storage and Analysis",
+      "title": "ACM International Symposium on Computer Architecture",
       "rank": "A*",
-      "aliases": [
-        "Supercomputing"
-      ]
-    },
-    {
-      "acronym": "SIGMETRICS",
-      "title": "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems",
-      "rank": "A*"
-    },
-    {
-      "acronym": "NSDI",
-      "title": "USENIX Symposium on Networked Systems Design and Implementation",
-      "rank": "A*"
-    },
-    {
-      "acronym": "SIGCOMM",
-      "title": "ACM SIGCOMM Conference on Data Communication",
-      "rank": "A*"
-    },
-    {
-      "acronym": "INFOCOM",
-      "title": "IEEE International Conference on Computer Communications",
-      "rank": "A*"
-    },
-    {
-      "acronym": "MobiCom",
-      "title": "International Conference on Mobile Computing and Networking",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ATC",
-      "title": "USENIX Annual Technical Conference",
-      "rank": "A",
-      "aliases": [
-        "USENIX ATC",
-        "USENIX Annual Technical Conference"
-      ]
-    },
-    {
-      "acronym": "FAST",
-      "title": "USENIX Conference on File and Storage Technologies",
-      "rank": "A"
-    },
-    {
-      "acronym": "PPoPP",
-      "title": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
-      "rank": "A"
+      "edition": "CORE2023"
     },
     {
       "acronym": "HPDC",
-      "title": "International Symposium on High Performance Distributed Computing",
-      "rank": "A"
+      "title": "ACM International Symposium on High Performance Distributed Computing",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "IPDPS",
-      "title": "IEEE International Parallel and Distributed Processing Symposium",
-      "rank": "A"
+      "acronym": "IWCMC",
+      "title": "ACM International Wireless Communications and Mobile Computing Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACMMM",
+      "title": "ACM Multimedia",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGGRAPH",
+      "title": "ACM SIG International Conference on Computer Graphics and Interactive Techniques",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SCA",
+      "title": "ACM SIGGRAPH/Eurographics Symposium on Computer Animation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Mobisys",
+      "title": "ACM SIGMOBILE International Conference on Mobile Systems, Applications and Services",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PODS",
+      "title": "ACM SIGMOD-SIGACT-SIGART Conference on Principles of Database Systems",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SOSP",
+      "title": "ACM SIGOPS Symposium on Operating Systems Principles",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LCTES",
+      "title": "ACM SIGPLAN Conference on Languages, Compilers and Tools for Embedded Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PEPM",
+      "title": "ACM SIGPLAN Workshop on Partial Evaluation and Program Manipulation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PADS",
+      "title": "ACM SIGSIM Conference on Principles of Advanced Discrete Simulation (was Parallel and Distributed Simulation)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGUCCS",
+      "title": "ACM SIGUCCS Conference on User Services",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGCSE",
+      "title": "ACM Special Interest Group on Computer Science Education Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGMOD",
+      "title": "ACM Special Interest Group on Management of Data Conference",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Group",
+      "title": "ACM Special Interest Group on Supporting Group Work (was SIGGRoup)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SACMAT",
+      "title": "ACM Symposium on Access Control Models and Technologies (previously ACM Workshop on Role-Based Access Control, RBAC, changed in 2000)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DocEng",
+      "title": "ACM Symposium on Document Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MOBIHOC",
+      "title": "ACM Symposium on Mobile Ad Hoc Networking and Computing",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
       "acronym": "PODC",
       "title": "ACM Symposium on Principles of Distributed Computing",
-      "rank": "A"
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "DISC",
-      "title": "International Symposium on Distributed Computing",
-      "rank": "A"
+      "acronym": "SPM",
+      "title": "ACM Symposium on Solid and Physical Modelling",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "SPAA",
-      "title": "ACM Symposium on Parallelism in Algorithms and Architectures",
-      "rank": "A"
+      "acronym": "STOC",
+      "title": "ACM Symposium on Theory of Computing",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "Euro-Par",
-      "title": "European Conference on Parallel Computing",
+      "acronym": "UIST",
+      "title": "ACM Symposium on User Interface Software and Technology",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VRST",
+      "title": "ACM Virtual Reality Software and Technology",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HOTNETS",
+      "title": "ACM Workshop on Hot Topics in Networks",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "POPL",
+      "title": "ACM-SIGACT Symposium on Principles of Programming Languages",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PLDI",
+      "title": "ACM-SIGPLAN Conference on Programming Language Design and Implementation",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "I3DG",
+      "title": "ACM-SIGRAPH Interactive 3D Graphics and Games",
       "rank": "B",
-      "aliases": [
-        "EuroPar"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CCS",
-      "title": "ACM Conference on Computer and Communications Security",
-      "rank": "A*"
+      "acronym": "HRI",
+      "title": "ACM/IEEE International Conference on Human-Robot Interaction",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MSWIM",
+      "title": "ACM/IEEE International Conference on Modelling, Analysis and Simulation of Wireless and Mobile Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEC",
+      "title": "ACM/IEEE Symposium on Edge Computing",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Middleware",
+      "title": "ACM/IFIP/USENIX International Middleware Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SODA",
+      "title": "ACM/SIAM Symposium on Discrete Algorithms",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPE",
+      "title": "ACM/SPEC International Conference on Performance Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AICCSA",
+      "title": "ACS/IEEE International Conference on Computer Systems and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACIVS",
+      "title": "Advanced Concepts for Intelligent Vision Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AVI",
+      "title": "Advanced Visual Interfaces",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CRYPTO",
+      "title": "Advances in Cryptology",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AiML",
+      "title": "Advances in Modal Logic",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NeurIPS",
+      "title": "Advances in Neural Information Processing Systems (was NIPS)",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ALT",
+      "title": "Algorithmic Learning Theory",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WADS",
+      "title": "Algorithms and Data Structures Symposium (was Workshop on Algorithms and Data Structures)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AMIA",
+      "title": "American Medical Informatics Annual Fall Symposium",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACSAC",
+      "title": "Annual Computer Security Applications Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSL",
+      "title": "Annual Conference on Computer Science Logic",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITiCSE",
+      "title": "Annual Conference on Innovation and Technology in Computer Science Education",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PST",
+      "title": "Annual Conference on Privacy, Security and Trust",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISPR",
+      "title": "Annual International Workshop on Presence",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CogSci",
+      "title": "Annual Meeting of the Cognitive Science Society",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGdial",
+      "title": "Annual Meeting of the Special Interest Group on Discourse and Dialog",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IV-App",
+      "title": "Applications of Information Visualization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NLDB",
+      "title": "Applications of Natural Language to Data Bases",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACC",
+      "title": "Applied Computing Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASPLOS",
+      "title": "Architectural Support for Programming Languages and Operating Systems",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AIAI",
+      "title": "Artificial Intelligence Applications and Innovations",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ArtsIT",
+      "title": "ArtsIT, Interactivity & Game Creation (was International Conference on Arts and Technology)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASPDAC",
+      "title": "Asia and South Pacific Design Automation Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AsiaCCS",
+      "title": "Asia Conference on Information, Computer and Communications Security",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APCC",
+      "title": "Asia Pacific Conference on Communications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IES",
+      "title": "Asia Pacific Symposium on Intelligent and Evolutionary Systems (was Australia-Japan Joint Workshop on  Intelligent and Evolutionary Systems)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APBC",
+      "title": "Asia-Pacific Bioinformatics Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APCCM",
+      "title": "Asia-Pacific Conference on Conceptual Modelling",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APNOMS",
+      "title": "Asia-Pacific Network Operations and Management Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APSCC",
+      "title": "Asia-Pacific Services Computing Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APSEC",
+      "title": "Asia-Pacific Software Engineering Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACCV",
+      "title": "Asian Conference on Computer Vision",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACIIDS",
+      "title": "Asian Conference on Intelligent Information and Database Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACML",
+      "title": "Asian Conference on Machine Learning",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APLAS",
+      "title": "ASIAN Symposium on Programming Languages and Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACSSC",
+      "title": "Asilomar Conference on Signals, Systems and Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACL",
+      "title": "Association for Computational Linguistics",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CAADRIA",
+      "title": "Association for Computer-Aided Architectural Design Research in Asia (CAADRIA) annual conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACE",
+      "title": "Australasian Computing Education Conference (ACE)",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACCMCC",
+      "title": "Australasian Conference on Combinatorial Mathematics and Combinatorial Computing",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACISP",
+      "title": "Australasian Conference on Information Security and Privacy",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACRA",
+      "title": "Australasian Conference on Robotics and Automation",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ADC",
+      "title": "Australasian Database Conference",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ADCS",
+      "title": "Australasian Document Computing Symposium",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AISC",
+      "title": "Australasian Information Security Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AI",
+      "title": "Australasian Joint Conference on Artificial Intelligence",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ALTA",
+      "title": "Australasian Language Technology Workshop",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SST",
+      "title": "Australasian Speech Science and Technology",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AusPDC",
+      "title": "Australasian Symposium on Parallel and Distributed Computing (was AusGrid)",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "OZCHI",
+      "title": "Australian Computer Human Interaction Conference",
+      "rank": "Australasian B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AusDM",
+      "title": "Australian Data Mining Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AICE",
+      "title": "Australian Institute of Computer Ethics Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASE",
+      "title": "Automated Software Engineering Conference",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AST",
+      "title": "Automation of Software Test",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BSN",
+      "title": "Body Sensor Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HCI",
+      "title": "British Computer Society Conference on Human-Computer Interaction",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BMVC",
+      "title": "British Machine Vision Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CTW",
+      "title": "Cologne-Twente Workshop on Graphs and Combinatorial Optimization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CPM",
+      "title": "Combinatorial Pattern Matching",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CiE",
+      "title": "Computability in Europe: Logic and Theory of Algorithms",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CISIS",
+      "title": "Computational Intelligence in Security for Information Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CAV",
+      "title": "Computer Aided Verification",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CASC",
+      "title": "Computer Algebra in Scientific Computing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CAivDE",
+      "title": "Computer Animation, Information Visualisation, and Digital Effects",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CGI",
+      "title": "Computer Graphics International",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSIT",
+      "title": "Computer Sciences and Information Technologies",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISAGA",
+      "title": "Conference for the International Simulation and Gaming Association",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UAI",
+      "title": "Conference in Uncertainty in Artificial Intelligence",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AMTA",
+      "title": "Conference of the Association for Machine Translation in the Americas",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APORS",
+      "title": "Conference of the Association of Asian-Pacific Operational Research Societies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EAMT",
+      "title": "Conference of the European Association for Machine Translation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EUSFLAT",
+      "title": "Conference of the European Society for Fuzzy Logic and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "XP",
+      "title": "Conference on Agile Software Development",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CALCO",
+      "title": "Conference on Algebra and Coalgebra in Computer Science",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AAIM",
+      "title": "Conference on Algorithmic Aspects in Information and Management",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COCOA",
+      "title": "Conference on Combinatorial Optimization and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CoNLL",
+      "title": "Conference on Computational Natural Language Learning",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FAST",
+      "title": "Conference on File and Storage Technologies",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FUN",
+      "title": "Conference on Fun with Algorithms",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COG",
+      "title": "Conference on Games (was Computational Intelligence and Games CIG)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CISS",
+      "title": "Conference on Information Sciences and Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIN",
+      "title": "Conference on Innovation in Clouds, Internet and Networks",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIDR",
+      "title": "Conference on Innovative Data Systems Research",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPCO",
+      "title": "Conference on Integer Programming and Combinatorial Optimization",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CICM",
+      "title": "Conference on Intelligent Computer Mathematics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITP",
+      "title": "Conference on Interactive Theorem Proving (previously TPHOLs, changed in 2009)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COLT",
+      "title": "Conference on Learning Theory",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CoRL",
+      "title": "Conference on Robot Learning",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SCN",
+      "title": "Conference on Security and Cryptography for Networks",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSEET",
+      "title": "Conference on Software Engineering Education and Training (previously Conference is Software Engineering Education, CSEE, changed in 1997)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SOFTCOM",
+      "title": "Conference on Software in Telecommunications and Computer Networks",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TAMC",
+      "title": "Conference on Theory and Applications of Models of Computation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VDA",
+      "title": "Conference on Visualization and Data Analysis",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CDVE",
+      "title": "Cooperative Design, Visualization, and Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CT-RSA",
+      "title": "Cryptographers Track at RSA Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SOFSEM",
+      "title": "Current Trends in Theory and Practice of Computer Science",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DCC",
+      "title": "Data Compression Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DaWaK",
+      "title": "Data Warehousing and Knowledge Discovery",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BTW",
+      "title": "Datenbanksysteme für Business, Technologie und Web",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DATE",
+      "title": "Design, Automation and Test in Europe Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DIS",
+      "title": "Designing Interactive Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DeSE",
+      "title": "Developments in eSystems Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DLT",
+      "title": "Developments in Language Theory",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DAFX",
+      "title": "Digital Audio Effects Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DIGRA",
+      "title": "Digital Games Research Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DICTA",
+      "title": "Digital Image Computing Techniques and Applications",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DS",
+      "title": "Discovery Science",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DNA",
+      "title": "DNA Computing and Molecular Programming",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DLS",
+      "title": "Dynamic Languages Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EDM",
+      "title": "Educational Data Mining",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EMAS",
+      "title": "EMAS (merger of DALT, AOSE and PROMAS)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EMNLP",
+      "title": "Empirical Methods in Natural Language Processing",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ETHICOMP",
+      "title": "ETHICOMP Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EATIS",
+      "title": "EURO AMERICAN CONFERENCE ON TELEMATICS AND INFORMATION SYSTEMS",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Euro XR",
+      "title": "Euro XR International Conference (was Euro VR)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EUroComb",
+      "title": "EuroConference on Combinatorics, Graph Theory and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EGPGV",
+      "title": "Eurographics Symposium on Parallel Graphics and Visualization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroVis",
+      "title": "Eurographics/IEEE Symposium on Visualization",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECRTS",
+      "title": "Euromicro Conference on Real-Time Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEAA",
+      "title": "Euromicro Conference on Software Engineering and Advanced Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PDP",
+      "title": "Euromicro International Conference on Parallel, Distributed and Network Based Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EACL",
+      "title": "European Association for Computational Linguistics",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECCO",
+      "title": "European Chapter on Combinatorial Optimization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECAI",
+      "title": "European Conference on Artificial Intelligence",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECCB",
+      "title": "European Conference on Computational Biology",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECSCW",
+      "title": "European Conference on Computer Supported Cooperative Work",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECCV",
+      "title": "European Conference on Computer Vision",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECDG",
+      "title": "European Conference on Digital Government (was European Conference on e-Government ECEG)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EvoCOP",
+      "title": "European Conference on Evolutionary Computation in Combinatorial Optimisation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EUROGP",
+      "title": "European Conference on Genetic Programming",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECIR",
+      "title": "European Conference on Information Retrieval",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECML PKDD",
+      "title": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Database (PKDD and ECML combined from 2008)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECMFA",
+      "title": "European Conference on Modelling Foundations and Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EUMAS",
+      "title": "European Conference on Multi-Agent Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECOOP",
+      "title": "European Conference on Object-Oriented Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EURO",
+      "title": "European Conference on Operations Research",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroPLop",
+      "title": "European Conference on Pattern Languages of Programs",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECSA",
+      "title": "European Conference on Software Architecture",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ECSQARU",
+      "title": "European Conference on Symbolic and Quantitative Approaches to Reasoning with Uncertainty",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EC-TEL",
+      "title": "European Conference on Technology Enhanced Learning",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EDCC",
+      "title": "European Dependable Computing Conference",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroMPI",
+      "title": "European MPI Users' Group Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroSPI",
+      "title": "European SPI",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESA",
+      "title": "European Symposium on Algorithms",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESANN",
+      "title": "European Symposium on Artificial Neural Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESOP",
+      "title": "European Symposium on Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESORICS",
+      "title": "European Symposium On Research In Computer Security",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroCG",
+      "title": "European Workshop on Computational Geometry",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EJC",
+      "title": "European-Japanese Conference on Information Modelling and Knowledge Bases",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroSys",
+      "title": "Eurosys Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EMMSAD",
+      "title": "Exploring Modelling Methods in Systems Analysis and Design",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESWC",
+      "title": "Extended Semantic Web Conference (was European Semantic Web Conference)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EDBT",
+      "title": "Extending Database Technology",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ETRA",
+      "title": "Eye Tracking Research and Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FC",
+      "title": "Financial Cryptography and Data Security Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FQAS",
+      "title": "Flexible Query-Answering Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FlAIRS",
+      "title": "Florida Artificial Intelligence Research Society Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FMCAD",
+      "title": "Formal Methods in Computer-Aided Design",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FDL",
+      "title": "Forum on Specification and Design Languages",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FOGA",
+      "title": "Foundations of Genetic Algorithms",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FOSSACS",
+      "title": "Foundations of Software Science and Computational Structures",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FST&TCS",
+      "title": "Foundations of Software Technology and Theoretical Computer Science",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FIE",
+      "title": "Frontiers in Education",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FASE",
+      "title": "Fundamental Approaches to Software Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GECCO",
+      "title": "Genetic and Evolutionary Computations",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GMP",
+      "title": "Geometry Modeling and Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DIMVA",
+      "title": "GI International Conference on Detection of Intrusions and Malware, and Vulnerability Assessment",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GD",
+      "title": "Graph Drawing",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GI",
+      "title": "Graphics Interface",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HASKELL",
+      "title": "Haskell Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HCist",
+      "title": "HCist - International Conference on Health and Social Care Information Systems and Technologies",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HIC",
+      "title": "Health Informatics Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HCW",
+      "title": "Heterogeneity in Computing Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HSI",
+      "title": "Human System Interaction",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HAI",
+      "title": "Human-Agent Interaction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IADIS AC",
+      "title": "IADIS International Conference Applied Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIARP",
+      "title": "IberoAmerican Congress on Pattern Recognition",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTERI",
+      "title": "ICT in Education, Research, and Industrial Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASRU",
+      "title": "IEEE Automatic Speech Recognition and Understanding Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BIBE",
+      "title": "IEEE Bioinformatics and Bioengineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSF",
+      "title": "IEEE Computer Security Foundations Symposium (was CSFW)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FRUCT",
+      "title": "IEEE Conference of the Open Innovations Association FRUCT",
+      "rank": "Regional",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CogSIMA",
+      "title": "IEEE Conference on Cognitive and Computational Aspects of Situation Management",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CCC",
+      "title": "IEEE Conference on Computational Complexity",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CVPR",
+      "title": "IEEE Conference on Computer Vision and Pattern Recognition",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LCN",
+      "title": "IEEE Conference on Local Computer Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MSST",
+      "title": "IEEE Conference on Mass Storage Systems and Technologies",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SMC",
+      "title": "IEEE Conference on Systems, Man and Cybernetics",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VR",
+      "title": "IEEE Conference on Virtual Reality and 3D User Interfaces",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CEC",
+      "title": "IEEE Congress on Evolutionary Computation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SERVICES",
+      "title": "IEEE Congress on Services",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CCNC",
+      "title": "IEEE Consumer Communications and Networking Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroS&P",
+      "title": "IEEE European Symposium on Security and Privacy",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GI",
+      "title": "IEEE Global Internet Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GLOBECOM",
+      "title": "IEEE Global Telecommunications Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IAS",
+      "title": "IEEE Industry Applications Society Annual Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICASSP",
+      "title": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICALT",
+      "title": "IEEE International Conference on Advanced Learning Technologies",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AVSS",
+      "title": "IEEE International Conference on Advanced Video and Signal Based Surveillance",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FG",
+      "title": "IEEE International Conference on Automatic Face and Gesture Recognition",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BigData",
+      "title": "IEEE International Conference on Big Data",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICBC",
+      "title": "IEEE International Conference on Blockchain and Cryptocurrency",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CLOUD",
+      "title": "IEEE International Conference on Cloud Computing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CCEM",
+      "title": "IEEE International Conference on Cloud Computing in Emerging Markets",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CloudCom",
+      "title": "IEEE International Conference on Cloud Computing Technology and Science (International Conference on Cloud Computing pre 2010)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CLUSTER",
+      "title": "IEEE International Conference on Cluster Computing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCI",
+      "title": "IEEE International Conference on Cognitive Informatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIT",
+      "title": "IEEE International Conference on Computer and Information Technology",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "INFOCOM",
+      "title": "IEEE International Conference on Computer Communications",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCV",
+      "title": "IEEE International Conference on Computer Vision",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIS",
+      "title": "IEEE International Conference on Cybernetics and Intelligent Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDM",
+      "title": "IEEE International Conference on Data Mining",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DSAA",
+      "title": "IEEE International Conference on Data Science and Advanced Analytics",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDSE",
+      "title": "IEEE International Conference on Data Science and Engineering",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DCOSS",
+      "title": "IEEE International Conference on Distributed Computing in Sensor Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDAR",
+      "title": "IEEE International Conference on Document Analysis and Recognition",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "e-Science",
+      "title": "IEEE International Conference on e-Science and Grid Computing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HealthCom",
+      "title": "IEEE international conference on ehealth networking applications and services (was International Workshop on Enterprise Networking and Computing in Health Care Industry; changed 2006)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICECCS",
+      "title": "IEEE International Conference on Engineering of Complex Computer Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICFEC",
+      "title": "IEEE International Conference on Fog and Edge Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FUZZ-IEEE",
+      "title": "IEEE International Conference on Fuzzy Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICGSE",
+      "title": "IEEE International Conference on Global Software Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HPCC",
+      "title": "IEEE International Conference on High Performance Computing and Communications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIP",
+      "title": "IEEE International Conference on Image Processing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IRI",
+      "title": "IEEE International Conference on Information Reuse and Integration",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISI",
+      "title": "IEEE International Conference on Intelligence and Security Informatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCP",
+      "title": "IEEE International Conference on Intelligent Computer Communication and Processing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE IS",
+      "title": "IEEE International Conference on Intelligent Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MASS",
+      "title": "IEEE International Conference on Mobile Ad-hoc and Sensor Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICME",
+      "title": "IEEE International Conference on Multimedia and Expo",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PERCOM",
+      "title": "IEEE International Conference on Pervasive Computing and Communications",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPC",
+      "title": "IEEE International Conference on Program Comprehension (previously IWPC, changed in 2006)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICRA",
+      "title": "IEEE International Conference on Robotics and Automation",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SECON",
+      "title": "IEEE International Conference on Sensing, Communication and Networking",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SANER",
+      "title": "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSME",
+      "title": "IEEE International Conference on Software Maintenance and Evolution (prior to 2014 was ICSM, IEEE International Conference on Software Maintenance)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE SSE",
+      "title": "IEEE International Conference on Software Services Engineering (previously IEEE International Conference on Services Computing SCC)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VCIP",
+      "title": "IEEE International Conference on Visual Communications and Image Processing (was SPIE ... pre 2011)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICWS",
+      "title": "IEEE International Conference on Web Services",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WiMob",
+      "title": "IEEE International Conference on Wireless and Mobile Computing, Networking and Communications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EDOC",
+      "title": "IEEE International Enterprise Distributed Object Computing Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IGARSS",
+      "title": "IEEE International Geoscience and Remote Sensing Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IJCNN",
+      "title": "IEEE International Joint Conference on Neural Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPDPS",
+      "title": "IEEE International Parallel and Distributed Processing Symposium (was IPPS and SPDP)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPCCC",
+      "title": "IEEE International Performance Computing and Communications Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RE",
+      "title": "IEEE International Requirements Engineering Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Informatics",
+      "title": "IEEE International Scientific Conference on Informatics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WoWMoM",
+      "title": "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE ADPRL",
+      "title": "IEEE International Symposium on Adaptive Dynamic Programming and Reinforcement Learning",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE Alife",
+      "title": "IEEE International Symposium on Artificial Life",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CCGRID",
+      "title": "IEEE International Symposium on Cluster, Cloud and Grid Computing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISIT",
+      "title": "IEEE International Symposium on Information Theory",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISM",
+      "title": "IEEE International Symposium on Multimedia",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NCA",
+      "title": "IEEE International Symposium on Network Computing and Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISPA",
+      "title": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISPASS",
+      "title": "IEEE International Symposium on Performance Analysis of Systems and Software",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PIMRC",
+      "title": "IEEE International Symposium on Personal and Indoor Mobile Radio Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RSP",
+      "title": "IEEE International Symposium on Rapid System Prototyping (was IEEE Symposium on Rapid Prototyping)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISORC",
+      "title": "IEEE International Symposium on Real-Time Distributed Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MSR",
+      "title": "IEEE International Working Conference on Mining Software Repositories",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VISSOFT",
+      "title": "IEEE International Working Conference on Software Visualisation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SCAM",
+      "title": "IEEE International Working Conference on Source Code Analysis and Manipulation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWQoS",
+      "title": "IEEE International Workshop on Quality of Service",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LANMAN",
+      "title": "IEEE LAN/MAN Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NOMS",
+      "title": "IEEE Network Operations and Management Symposium",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PacificVis",
+      "title": "IEEE Pacific Visualization Symposium (was APVIS)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RTAS",
+      "title": "IEEE Real-Time and Embedded Technology and Applications Symposium",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Tencon",
+      "title": "IEEE Region 10 Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEW",
+      "title": "IEEE Software Engineering Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE SIS",
+      "title": "IEEE Swarm Intelligence Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIDM",
+      "title": "IEEE Symposium on Computational Intelligence and Data Mining",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CIFEr",
+      "title": "IEEE Symposium on Computational Intelligence for Financial Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CIMSIVP",
+      "title": "IEEE Symposium on Computational intelligence for Multimedia Signal and Vision Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CISDA",
+      "title": "IEEE Symposium on Computational Intelligence for Security and Defence Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIBCB",
+      "title": "IEEE Symposium on Computational Intelligence in Bioinformatics and Computational Biology",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CICA",
+      "title": "IEEE Symposium on Computational Intelligence in Control and Automation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE CICS",
+      "title": "IEEE Symposium on Computational Intelligence in Cyber Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ARITH",
+      "title": "IEEE Symposium on Computer Arithmetic",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISCC",
+      "title": "IEEE Symposium on Computers and Communications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FCCM",
+      "title": "IEEE Symposium on Field Programmable Custom Computing Machines",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FOCS",
+      "title": "IEEE Symposium on Foundations of Computer Science",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HOTI",
+      "title": "IEEE Symposium on High-Performance Interconnects",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LICS",
+      "title": "IEEE Symposium on Logic in Computer Science",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
       "acronym": "SP",
       "title": "IEEE Symposium on Security and Privacy",
       "rank": "A*",
-      "aliases": [
-        "S&P",
-        "Oakland",
-        "IEEE S&P"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "USENIX Security",
-      "title": "USENIX Security Symposium",
+      "acronym": "VL/HCC",
+      "title": "IEEE Symposium on Visual Languages and Human-Centric Computing (was VL)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VTC",
+      "title": "IEEE Vehicular Technology Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE VIS",
+      "title": "IEEE Visualization",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WCNC",
+      "title": "IEEE Wireless Communications and Networking Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WACV",
+      "title": "IEEE Workshop on Applications of Computer Vision",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HPSR",
+      "title": "IEEE Workshop on High Performance Switching and Routing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIS",
+      "title": "IEEE/ACIS International Conference on Computer and Information Science",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASONAM",
+      "title": "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BDCAT",
+      "title": "IEEE/ACM International Conference on Big Data Computing, Applications and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCAD",
+      "title": "IEEE/ACM International Conference on Computer-Aided Design",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISMAR",
+      "title": "IEEE/ACM International Symposium on Mixed and Augmented Reality",
       "rank": "A*",
-      "aliases": [
-        "SEC",
-        "USENIX-Security"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "NDSS",
-      "title": "Network and Distributed System Security Symposium",
-      "rank": "A*"
+      "acronym": "DSN",
+      "title": "IEEE/IFIP International Conference on Dependable Systems and Networks",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "SIGMOD",
-      "title": "ACM SIGMOD International Conference on Management of Data",
-      "rank": "A*"
+      "acronym": "EUC",
+      "title": "IEEE/IFIP International Conference on Embedded and Ubiquitous Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IROS",
+      "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WI",
+      "title": "IEEE/WIC/ACM International Conference on Web Intelligence (previously joint with Intelligent Agent Technology WI-IAT)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSSC",
+      "title": "IFAC Conference on System Structure and Control",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAFEProcess",
+      "title": "IFAC Symposium on Fault Detection, Supervision and Safety of Technical Processes",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IFIP SEC",
+      "title": "IFIP Information Security & Privacy Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DAIS",
+      "title": "IFIP International Conference on Distributed Applications and Interoperable Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NPC",
+      "title": "IFIP International Conference on Network and Parallel Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Networking",
+      "title": "IFIP International Conference on Networking",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FORTE",
+      "title": "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Interact",
+      "title": "IFIP TC13 Conference on Human-Computer Interaction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DBSEC",
+      "title": "IFIP WG 11.3 Working Conference on Data and Applications Security (also known as DBSEC)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PoEM",
+      "title": "IFIP WG8.1 Working Conference on the Practice of Enterprise Modeling",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PRO-VE",
+      "title": "IFIP Working Conferences on Virtual Enterprises",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PEMWN",
+      "title": "IFIP/IEEE International Conference on Performance Evaluation and Modeling in Wired and Wireless Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IM",
+      "title": "IFIP/IEEE International Symposium on Integrated Management (even years sharing with NOMS)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IFSA",
+      "title": "IFSA World Congress",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IMACC",
+      "title": "IMA International Conference on Cryptography and Coding",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IVCNZ",
+      "title": "Image and Vision Computing Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IndiaHCI",
+      "title": "Indian Conference on Human-Computer Interaction",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ILP",
+      "title": "Inductive Logic Programming",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISC",
+      "title": "Industrial Simulation Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IH&MMSec",
+      "title": "Information Hiding and Multimedia Security Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IIWAS",
+      "title": "Information Integration and Web-based Applications and Services",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPSN",
+      "title": "Information Processing in Sensor Networks",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISC",
+      "title": "Information Security Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISPEC",
+      "title": "Information Security Practice and Experience Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CERIAS",
+      "title": "Information Security Symposium",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITW",
+      "title": "Information Theory Workshop",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "InfVis",
+      "title": "Information Visualisation Theory and Practice",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IVBI",
+      "title": "Information Visualization in Biomedical Informatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "InSITE",
+      "title": "Informing Science and Information Technology Education",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITCS",
+      "title": "Innovations in Theoretical Computer Science",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IAAI",
+      "title": "Innovative Applications in AI",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FMICS",
+      "title": "Int. Workshop on Formal Methods for Industrial Critical Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IFM",
+      "title": "Integrated Formal Methods",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDA",
+      "title": "Intelligent Data Analysis",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDC",
+      "title": "Intelligent Distributed Computing",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEEE-IV",
+      "title": "Intelligent Vehicles Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IVA",
+      "title": "Intelligent Virtual Agents",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "iEMSs",
+      "title": "Intenational Environmental Modelling and Software Society",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDC",
+      "title": "Interaction Design and Children (ACM)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IE",
+      "title": "Interactive Entertainment",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASSETS",
+      "title": "International ACM SIGACCESS Conference on Computers and Accessibility",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DB&IS",
+      "title": "International Baltic Conference on Databases and Information Systems",
+      "rank": "Regional",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICALP",
+      "title": "International Colloquium on Automata Languages and Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIROCCO",
+      "title": "International Colloquium on Structural Information and Communication Complexity",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTAC",
+      "title": "International Colloquium on Theoretical Aspects of Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSR",
+      "title": "International Computer Science Symposium in Russia",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COMPSAC",
+      "title": "International Computer Software and Applications Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICER",
+      "title": "International Computing Education Research Workshop",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ABZ",
+      "title": "International Conference Abstract State Machines, Alloy, B, TLA, VDM, and Z (Previously International Conference of B and Z Users, ZB, changed in 2008)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HPC Asia",
+      "title": "International Conference and Exhibition on High Performance Computing in the Asia-Pacific Region",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WALCOM",
+      "title": "International Conference and Workshops on Algorithms and Computation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SC",
+      "title": "International Conference for High Performance Computing, Networking, Storage and Analysis (was Supercomputing Conference)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICFCA",
+      "title": "International Conference Formal Concept Analysis Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "BPM",
+      "title": "International Conference in Business Process Management",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MIS4TEL",
+      "title": "International Conference in Methodologies and Intelligent Systems for Technology Enhanced Learning",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "iLRN",
+      "title": "International Conference of the Immersive Learning Research Network",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ATC",
+      "title": "International Conference on Advanced and Trusted Computing (was International Conference on Autonomic and Trusted Computing)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AdCom",
+      "title": "International Conference on Advanced Computing and Communications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ADMA",
+      "title": "International Conference on Advanced Data Mining and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AINA",
+      "title": "International Conference on Advanced Information Networking and Applications (was ICOIN)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CaiSE",
+      "title": "International Conference on Advanced Information Systems Engineering",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ATSIP",
+      "title": "International Conference on Advanced Technologies For Signal & Image Processing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACHI",
+      "title": "International Conference on Advances in Computer-Human Interactions",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MOMM",
+      "title": "International Conference on Advances in Mobile Computing and Multimedia",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACII",
+      "title": "International Conference on Affective Computing and Intelligent",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICAART",
+      "title": "International Conference on Agents and Artificial Intelligence",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICA3PP",
+      "title": "International Conference on Algorithms and Architectures for Parallel Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIAC",
+      "title": "International Conference on Algorithms and Complexity (was Italian Conference )",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AIST",
+      "title": "International Conference on Analysis of Images, Social Networks and Texts",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EvoApplications",
+      "title": "International Conference on Applications of Evolutionary Computation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACNS",
+      "title": "International Conference on Applied Cryptography and Network Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IC-AI",
+      "title": "International Conference on Artificial Intelligence",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICAIL",
+      "title": "International Conference on Artificial Intelligence and Law",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICAISC",
+      "title": "International Conference on Artificial Intelligence and Soft Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AIED",
+      "title": "International Conference on Artificial Intelligence in Education",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AIME",
+      "title": "International Conference on Artificial Intelligence in Medicine",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EvoMUSART",
+      "title": "International Conference on Artificial Intelligence in Music, Sound, Art and Design",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AIMSA",
+      "title": "International Conference on Artificial Intelligence: Methodology, Systems, Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICANN",
+      "title": "International Conference on Artificial Neural Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EGVE",
+      "title": "International Conference on Artificial Reality and Telexistance & Eurographics Symposium on Virtual Environments",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CADE",
+      "title": "International Conference on Automated Deduction",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICAPS",
+      "title": "International Conference on Automated Planning and Scheduling",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ARES",
+      "title": "International Conference on Availability, Reliability and Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Broadnets",
+      "title": "International Conference on Broadband Communications, Networks and Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCBR",
+      "title": "International Conference on Case-Based Reasoning",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CLOSER",
+      "title": "International Conference on Cloud Computing and Services Science",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CollaborateCom",
+      "title": "International Conference on Collaborative Computing: Networks, Applications and Worksharing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COMSNETS",
+      "title": "International Conference on COMmunication Systems & NETworkS",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCSA",
+      "title": "International Conference on Communication Systems and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CC",
+      "title": "International Conference on Compiler Construction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CISIS",
+      "title": "International Conference on Complex, Intelligent and Software Intensive Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COMPLEXIS",
+      "title": "International Conference on Complexity, Future Information Systems and Risk",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CCA",
+      "title": "International Conference on Computability and Complexity in Analysis",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCCI",
+      "title": "International Conference on Computational Collective Intelligence",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCC",
+      "title": "International Conference on Computational Creativity",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIS",
+      "title": "International Conference on Computational Intelligence and Security",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COLING",
+      "title": "International Conference on Computational Linguistics",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RECOMB",
+      "title": "International Conference on Computational Molecular Biology",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCSA",
+      "title": "International Conference on Computational Science and its Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CAIP",
+      "title": "International Conference on Computer Analysis of Images and Patterns",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCCN",
+      "title": "International Conference on Computer Communication and Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAFECOMP",
+      "title": "International Conference on Computer Safety, Reliability and Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSCWD",
+      "title": "International Conference on Computer Supported Cooperative Work in Design",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSEDU",
+      "title": "International Conference on Computer Supported Education",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCVG",
+      "title": "International Conference on Computer Vision and Graphics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICVS",
+      "title": "International Conference on Computer Vision Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CHIRA",
+      "title": "International Conference on Computer-Human Interaction Research and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CATA",
+      "title": "International Conference on Computers and their Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCHP",
+      "title": "International Conference on Computers Helping People with Special Needs",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICCE",
+      "title": "International Conference on Computers in Education",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COCOON",
+      "title": "International Conference on Computing and Combinatorics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICOCI",
+      "title": "International Conference on Computing and Informatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ER",
+      "title": "International Conference on Conceptual Modelling",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CONCUR",
+      "title": "International Conference on Concurrency Theory",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICARCV",
+      "title": "International Conference on Control, Automation, Robotics and Vision",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CoDIT",
+      "title": "International Conference on Control, Decision and Information Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CoopIS",
+      "title": "International Conference on Cooperative Information Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Coordination",
+      "title": "International Conference on Coordination Models and Languages",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CANS",
+      "title": "International Conference on Cryptology and Network Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "INDOCRYPT",
+      "title": "International Conference on Cryptology in India",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CW",
+      "title": "International Conference on Cyberworlds (was International Symposium on Cyberworlds)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDE",
+      "title": "International Conference on Data Engineering",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DATA",
+      "title": "International Conference on Data Science, Technology and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DEXA",
+      "title": "International Conference on Database and Expert Systems Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DASFAA",
+      "title": "International Conference on Database Systems for Advanced Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDT",
+      "title": "International Conference on Database Theory",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DEPCoS",
+      "title": "International Conference on Dependability of Computer Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DASC",
+      "title": "International Conference on Dependable, Autonomic and Secure Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDS",
+      "title": "International Conference on Digital Society",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DCAI",
+      "title": "International Conference on Distributed Computing and Artificial Intelligence",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDCIT",
+      "title": "International Conference on Distributed Computing and Internet Technologies",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDCN",
+      "title": "International Conference on Distributed Computing and Networking",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICDCS",
+      "title": "International Conference on Distributed Computing Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DC",
+      "title": "International Conference on Dublin Core and Metadata Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICEC",
+      "title": "International Conference on Electronic Commerce",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RTCSA",
+      "title": "International Conference on Embedded and Real Time Computing Systems and Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EWSN",
+      "title": "International Conference on Embedded Wireless Systems and Networks (wasEuropean Conference on Wireless Sensor Networks)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EUSPN",
+      "title": "International Conference on Emerging Ubiquitous Systems and Pervasive Networks",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EANN",
+      "title": "International Conference on Engineering Applications of Neural Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICEC",
+      "title": "International Conference on Entertainment Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EASE",
+      "title": "International Conference on Evaluation and Assessment in Software Engineering",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ENASE",
+      "title": "International Conference on Evaluation of Novel Approaches to Software Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICFEM",
+      "title": "International Conference on Formal Engineering Methods",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MEMOCODE",
+      "title": "International Conference on Formal Methods and Models for Co-Design",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FOIS",
+      "title": "International Conference on Formal Ontology in Information Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FSCD",
+      "title": "International Conference on Formal Structures for Computation and Deduction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICFHR",
+      "title": "International Conference on Frontiers of Handwriting Recognition",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FIT",
+      "title": "International Conference on Frontiers of Information Technology",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICFP",
+      "title": "International Conference on Functional Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GPCE",
+      "title": "International Conference on Generative Programming and Component Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICGT",
+      "title": "International Conference on Graph Transformations",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GPC",
+      "title": "International Conference on Green, Pervasive and Cloud Computing (was Grid and Pervasive Computing)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CODES+ISSS",
+      "title": "International Conference on Hardware/Software Codesign and System Synthesis (previously ISSN, changed in 2003)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Qshine",
+      "title": "International Conference on Heterogeneous Networking for Quality, Reliability, Security and Robustness (was International Conference on Quality of Service in Heterogeneous Wired/Wireless Networks)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HiPC",
+      "title": "International Conference on High Performance Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HPSC",
+      "title": "International Conference on High Performance Scientific Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CHI",
+      "title": "International Conference on Human Factors in Computing Systems",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MobileHCI",
+      "title": "International Conference on Human-Computer Interaction with Mobile Devices and Services",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HAIS",
+      "title": "International Conference on Hybrid Artificial Intelligence Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HIS",
+      "title": "International Conference on Hybrid Intelligent Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIAP",
+      "title": "International Conference on Image Analysis and Processing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIG",
+      "title": "International Conference on Image and Graphics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICISP",
+      "title": "International Conference on Image and Signal Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIAA",
+      "title": "International Conference on Implementation and Application of Automata",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPIN",
+      "title": "International Conference on Indoor Positioning and Indoor Navigation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IEA/AIE",
+      "title": "International Conference on Industrial and Engineering Applications of Artificial Intelligence and Expert Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDDM",
+      "title": "International Conference on Informatics & Data-Driven Medicine",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICINCO",
+      "title": "International Conference on Informatics in Control, Automation and Robotics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTD",
+      "title": "International Conference on Information and Communication Technologies and Development",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICT4AWE",
+      "title": "International Conference on Information and Communication Technologies for Ageing Well and e-Health",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ENTER",
+      "title": "International Conference on Information and Communication Technologies in Tourism",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICICS",
+      "title": "International Conference on Information and Communications Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IKE",
+      "title": "International Conference on Information and Knowledge Engineering",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FUSION",
+      "title": "International Conference on Information Fusion",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPMU",
+      "title": "International Conference on Information Processing and Management of Uncertainty",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SECRYPT",
+      "title": "International Conference on Information Security and Cryptography",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICISC",
+      "title": "International Conference on Information Security and Cryptology",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICISS",
+      "title": "International Conference on Information Systems Security",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICISSP",
+      "title": "International Conference on Information Systems Security and Privacy",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICITA",
+      "title": "International Conference on Information Technology and Applications",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IV",
+      "title": "International Conference on Information Visualisation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "I4CS",
+      "title": "International Conference on Innovations for Community Services (was Innovative Internet Computer Systems IICS until 2014)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CPAIOR",
+      "title": "International Conference on Integration of Artificial Intelligence and Operations Research Techniques in Constraint Programming for Combinatorial Optimization Problems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDEAL",
+      "title": "International Conference on Intelligent Data Engineering and Automated Learning",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SoMeT",
+      "title": "International Conference on Intelligent Software Methodologies, Tools, and Techniques (was International Conference on Software Methods and Tools)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISKE",
+      "title": "International Conference on Intelligent Systems and Knowledge Engineering",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISDA",
+      "title": "International Conference on Intelligent Systems Designs and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CICLING",
+      "title": "International Conference on Intelligent Text Processing and Computational Linguistics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITS",
+      "title": "International Conference on Intelligent Tutoring Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IUI",
+      "title": "International Conference on Intelligent User Interfaces",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIDS",
+      "title": "International Conference on Interactive Digital Storytelling (2008 merger of 'ICVS International Conference on Virtual Storytelling' and 'TIDSE Technology for Interactive Digital Storytelling')",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIW",
+      "title": "International Conference on Internet and Web Applications and Services",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICICSE",
+      "title": "International Conference on Internet Computing in Science and Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICIMP",
+      "title": "International Conference on Internet Monitoring and Protection",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IoTBDS",
+      "title": "International Conference on Internet of Things, Big Data and Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITA",
+      "title": "International Conference on Internet Technologies and Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EKAW",
+      "title": "International Conference on Knowledge Engineering and Knowledge Management",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KEOD",
+      "title": "International Conference on Knowledge Engineering and Ontology Development",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KSEM",
+      "title": "International Conference on Knowledge Science, Engineering and Management",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KES",
+      "title": "International Conference on Knowledge-Based and Intelligent Information and Engineering Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LATA",
+      "title": "International Conference on Language and Automata Theory and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LAK",
+      "title": "International Conference on Learning Analytics and Knowledge",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICLR",
+      "title": "International Conference on Learning Representations",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "JURIX",
+      "title": "International Conference on Legal Knowledge and Information Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICLP",
+      "title": "International Conference on Logic Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LPNMR",
+      "title": "International Conference on Logic Programming and Non-monotonic Reasoning",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICML",
+      "title": "International Conference on Machine Learning",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICMLA",
+      "title": "International Conference on Machine Learning and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICMLC",
+      "title": "International Conference on Machine Learning and Cybernetics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICMV",
+      "title": "International Conference on Machine Vision",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MPLR",
+      "title": "International Conference on Managed Programming Languages and Runtimes (was ManLang and previously Principles and Practice of Programming in Java: PPPJ)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COMAD",
+      "title": "International Conference on Management of Data",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MEDES",
+      "title": "International Conference on Management of Digital EcoSystems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MFPS",
+      "title": "International Conference on Mathematical Foundations of Programming Semantics",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MMAR",
+      "title": "International Conference on Methods and Models in Automation and Robotics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Mobiquitous",
+      "title": "International Conference on Mobile and Ubiquitous Systems: Networks and Services",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MDM",
+      "title": "International Conference on Mobile Data Management",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MobiSPC",
+      "title": "International Conference on Mobile Systems and Pervasive Computing",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UBICOMM",
+      "title": "International Conference on Mobile Ubiquitous Computing, Systems, Services and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MEDI",
+      "title": "International Conference on Model and Data Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MODELS",
+      "title": "International Conference on Model Driven Engineering Languages and Systems (Previously UML, changed in 2005)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MODELSWARD",
+      "title": "International Conference on Model-Driven Engineering and Software Development",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MDAI",
+      "title": "International Conference on Modelling Decisions for Artificial Intelligence",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MMM",
+      "title": "International Conference on Multimedia Modelling",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICMR",
+      "title": "International Conference on Multimedia Retrieval (previously MIR)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICMI",
+      "title": "International Conference on Multimodal Interaction (was International Conference on Multimodal Interfaces)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICNC",
+      "title": "International Conference on Natural Computation",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CNSM",
+      "title": "International Conference on Network and Service Management (amalgamation of DSOM and related workshops from 2010)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NSS",
+      "title": "International Conference on network and System Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICNP",
+      "title": "International Conference on Network Protocols",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NetSoft",
+      "title": "International Conference on Network Softwarization",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICONIP",
+      "title": "International Conference on Neural Information Processing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICORES",
+      "title": "International Conference on Operations Research and Enterprise Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICOTA",
+      "title": "International Conference on Optimization: Techniques And Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Pairing",
+      "title": "International Conference on Pairing-based Cryptography",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PDCAT",
+      "title": "International Conference on Parallel and Distributed Computing, Applications and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PDPTA",
+      "title": "International Conference on Parallel and Distributed Processing Techniques and Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPADS",
+      "title": "International Conference on Parallel and Distributed Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PACT",
+      "title": "International Conference on Parallel Architecture and Compilation Techniques",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPP",
+      "title": "International Conference on Parallel Processing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PPAM",
+      "title": "International Conference on Parallel Processing and Applied Mathematics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPR",
+      "title": "International Conference on Pattern Recognition",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPRAM",
+      "title": "International Conference on Pattern Recognition Applications and Methods",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PACBB",
+      "title": "International Conference on Practical Applications of Computational Biology & Bioinformatics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PKC",
+      "title": "International Conference on Practice and Theory in Public Key Cryptography",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CP",
+      "title": "International Conference on Principles and Practice of Constraint Programming",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PPDP",
+      "title": "International Conference on Principles and Practice of Declarative Programming",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "OPODIS",
+      "title": "International Conference on Principles of Distributed Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PRIMA",
+      "title": "International Conference on Principles of Practice in Multi-Agent Systems (prior to 2009 was Pacific Rim International Workshop on Multi-Agents)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AofA",
+      "title": "International Conference on Probabilistic, Combinatorial, and Asymptotic Methods in the Analysis of Algorithms (was Conference on Analysis of Algorithms)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICPM",
+      "title": "International Conference on Process Mining",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ProvSec",
+      "title": "International Conference on Provable Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "QoMEX",
+      "title": "International Conference on Quality of Multimedia Experience",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RTNS",
+      "title": "International Conference on Real-Time and Network Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RANLP",
+      "title": "International Conference on Recent Advances in Natural Language Processing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RAMiCS",
+      "title": "International Conference on Relational and AlgebraicMethods in Computer Science (was International Conference on Relational Methods in Computer Science RelMiCS)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RCIS",
+      "title": "International Conference on Research Challenges in Information Science",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RC",
+      "title": "International Conference on Reversible Computation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CRiSIS",
+      "title": "International Conference on Risks and Security of Internet and Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RoVISP",
+      "title": "International Conference on Robotics, Vision, Signal Processing and Power Applications (was ROVPIA)",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RV",
+      "title": "International Conference on Runtime Verification (was workshop pre 2010)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSDBM",
+      "title": "International Conference on Scientific and Statistical Data Base Management",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SecureComm",
+      "title": "International Conference on Security and Privacy for Communication Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIN",
+      "title": "International Conference on Security of Information and Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SETA",
+      "title": "International Conference on Sequences and their Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSOC",
+      "title": "International Conference on Service Oriented Computing",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SISAP",
+      "title": "International Conference on Similarity Search and Applications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIMULTECH",
+      "title": "International Conference on Simulation and Modeling Methodologies, Technologies and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICOST",
+      "title": "International Conference on Smart homes and health Telematics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSoft",
+      "title": "International Conference on Software and Data Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSSP",
+      "title": "International Conference on Software and System Processes (was ICSP prior to 2011)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSA",
+      "title": "International Conference on Software Architecture (was previously WICSA)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSE",
+      "title": "International Conference on Software Engineering",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSEA",
+      "title": "International Conference on Software Engineering Advances",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEFM",
+      "title": "International Conference on Software Engineering and Formal Methods",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEKE",
+      "title": "International Conference on Software Engineering and Knowledge Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SNPD",
+      "title": "International Conference on Software Engineering, Artificial Intelligence, Networking and Parallel/Distributed Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SLE",
+      "title": "International Conference on Software Language Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SQM",
+      "title": "International Conference on Software Quality Management",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSR",
+      "title": "International Conference on Software Reuse",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICST",
+      "title": "International Conference on Software Testing, Verification and Validation",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEIT",
+      "title": "International Conference on Sustainable Energy Information Technology",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICSEng",
+      "title": "International Conference on Systems Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TechDebt",
+      "title": "International Conference on Technical Debt",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTSS",
+      "title": "International Conference on Testing Software and Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TAP",
+      "title": "International Conference on Tests and Proofs",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Petri Nets",
+      "title": "International Conference on the Application and Theory of Petri Nets and Concurrency",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FDG",
+      "title": "International Conference on the Foundations of Digital Games",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KR",
+      "title": "International Conference on the Principles of Knowledge Representation and Reasoning",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "QUATIC",
+      "title": "International Conference on the Quality of Information and Communications Technology",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ALIFE",
+      "title": "International Conference on the Simulation and Synthesis of Living Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "JADT",
+      "title": "International Conference on the Statistical Analysis of Textual Data",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroCrypt",
+      "title": "International Conference on the Theory and Application of Cryptographic Techniques",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ASIACRYPT",
+      "title": "International Conference on the Theory and Application of Cryptology and Information Security",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTIR",
+      "title": "International Conference on the Theory of Information Retrieval",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TABLEAUX",
+      "title": "International Conference on Theorem Proving with Analytic Tableaux and Related Methods",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAT",
+      "title": "International Conference on Theory and Applications of Satisfiability Testing",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TPDL",
+      "title": "International Conference on Theory and Practice of Digital Libraries (was ECDL until 2010)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ICTAI",
+      "title": "International Conference on Tools with Artificial Intelligence",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TrustBus",
+      "title": "International Conference on Trust, Privacy and Security in Digital Business",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TrustCom",
+      "title": "International Conference on Trust, Security and Privacy in Computing and Communications",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UIC",
+      "title": "International Conference on Ubiquitous Intelligence and Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UC",
+      "title": "International Conference on Unconventional Computation and Natural Computation (was International Conference on Unconventional Computation)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UMAP",
+      "title": "International Conference on User Modelling, Adaptation, and Personalization (was AH and UM)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VEHITS",
+      "title": "International Conference on Vehicle Technology and Intelligent Transport Systems",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
       "acronym": "VLDB",
       "title": "International Conference on Very Large Databases",
       "rank": "A*",
-      "aliases": [
-        "PVLDB",
-        "Proceedings of the VLDB Endowment"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICDE",
-      "title": "IEEE International Conference on Data Engineering",
-      "rank": "A*"
+      "acronym": "VEE",
+      "title": "International Conference on Virtual Execution Environments",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "PODS",
-      "title": "ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems",
-      "rank": "A*"
+      "acronym": "ICVR",
+      "title": "International Conference on Virtual Rehabilitation",
+      "rank": "Unranked",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "KDD",
-      "title": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-      "rank": "A*"
+      "acronym": "VLSID",
+      "title": "International Conference on VLSI Design",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "WWW",
-      "title": "The Web Conference",
-      "rank": "A*",
-      "aliases": [
-        "The Web Conference",
-        "WebConf",
-        "International World Wide Web Conference"
-      ]
-    },
-    {
-      "acronym": "SIGIR",
-      "title": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ICDM",
-      "title": "IEEE International Conference on Data Mining",
-      "rank": "A*"
-    },
-    {
-      "acronym": "WSDM",
-      "title": "ACM International Conference on Web Search and Data Mining",
-      "rank": "A*"
-    },
-    {
-      "acronym": "CIKM",
-      "title": "ACM International Conference on Information and Knowledge Management",
-      "rank": "A"
-    },
-    {
-      "acronym": "ECML PKDD",
-      "title": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+      "acronym": "ICWSM",
+      "title": "International Conference on Web and Social Media",
       "rank": "A",
-      "aliases": [
-        "ECML",
-        "PKDD",
-        "ECML/PKDD"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "RecSys",
-      "title": "ACM Conference on Recommender Systems",
-      "rank": "A"
+      "acronym": "ICWE",
+      "title": "International Conference on Web Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ISWC",
-      "title": "International Semantic Web Conference",
-      "rank": "A"
+      "acronym": "WEBIST",
+      "title": "International Conference on Web Information Systems and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ESWC",
-      "title": "Extended Semantic Web Conference",
-      "rank": "B"
+      "acronym": "WISE",
+      "title": "International Conference on Web Information Systems Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "NeurIPS",
-      "title": "Conference on Neural Information Processing Systems",
-      "rank": "A*",
-      "aliases": [
-        "NIPS",
-        "Advances in Neural Information Processing Systems"
-      ]
+      "acronym": "WINCOM",
+      "title": "International Conference on Wireless Networks and Mobile Communications",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICML",
-      "title": "International Conference on Machine Learning",
-      "rank": "A*"
+      "acronym": "SETIT",
+      "title": "International Conference: Sciences of Electronics, Technologies of information and Telecommunication",
+      "rank": "Unranked",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICLR",
-      "title": "International Conference on Learning Representations",
-      "rank": "A*"
+      "acronym": "WSCG",
+      "title": "International Conferences in Central Europe on Computer Graphics, Visualization and Computer Vision",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "AAAI",
-      "title": "AAAI Conference on Artificial Intelligence",
-      "rank": "A*"
+      "acronym": "ICCAM",
+      "title": "International Congress on Computational and Applied Mathematics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MODSIM",
+      "title": "International Congress on Modelling and Simulation",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CD-MAKE",
+      "title": "International Cross-Domain Conference for Machine Learning and Knowledge Extraction",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CSICC",
+      "title": "International CSI Computer Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IDEAS",
+      "title": "International Database Engineering and Applications Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroPar",
+      "title": "International European Conference on Parallel and Distributed Computing (was International Conference on Parallel Processing)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FLINS",
+      "title": "International FLINS Conference on Robotics and Artificial Intelligence (was International Fuzzy Logic and Intelligent technologies in Nuclear Science Conference)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FAW",
+      "title": "International Frontiers of Algorithmics Workshop",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
       "acronym": "IJCAI",
       "title": "International Joint Conference on Artificial Intelligence",
-      "rank": "A*"
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IJCAR",
+      "title": "International Joint Conference on Automated Reasoning",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
       "acronym": "AAMAS",
-      "title": "International Conference on Autonomous Agents and Multiagent Systems",
-      "rank": "A*"
-    },
-    {
-      "acronym": "KR",
-      "title": "International Conference on Principles of Knowledge Representation and Reasoning",
-      "rank": "A*"
-    },
-    {
-      "acronym": "COLT",
-      "title": "Annual Conference on Learning Theory",
-      "rank": "A*"
-    },
-    {
-      "acronym": "UAI",
-      "title": "Conference on Uncertainty in Artificial Intelligence",
-      "rank": "A"
-    },
-    {
-      "acronym": "AISTATS",
-      "title": "International Conference on Artificial Intelligence and Statistics",
-      "rank": "A"
-    },
-    {
-      "acronym": "ICAPS",
-      "title": "International Conference on Automated Planning and Scheduling",
-      "rank": "A"
-    },
-    {
-      "acronym": "ECAI",
-      "title": "European Conference on Artificial Intelligence",
-      "rank": "A"
-    },
-    {
-      "acronym": "GECCO",
-      "title": "Genetic and Evolutionary Computation Conference",
-      "rank": "A"
-    },
-    {
-      "acronym": "CVPR",
-      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ICCV",
-      "title": "International Conference on Computer Vision",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ECCV",
-      "title": "European Conference on Computer Vision",
-      "rank": "A"
-    },
-    {
-      "acronym": "ACM MM",
-      "title": "ACM International Conference on Multimedia",
+      "title": "International Joint Conference on Autonomous Agents and Multiagent Systems (previously the International Conference on Multiagent Systems, ICMAS, changed in 2000)",
       "rank": "A*",
-      "aliases": [
-        "ACMMM",
-        "MM"
-      ]
+      "edition": "CORE2023"
     },
     {
-      "acronym": "BMVC",
-      "title": "British Machine Vision Conference",
-      "rank": "A"
+      "acronym": "IJCB",
+      "title": "International Joint Conference on Biometrics",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "WACV",
-      "title": "IEEE Winter Conference on Applications of Computer Vision",
-      "rank": "B"
+      "acronym": "IJCCI",
+      "title": "International Joint Conference on Computational Intelligence",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ACL",
-      "title": "Annual Meeting of the Association for Computational Linguistics",
-      "rank": "A*"
+      "acronym": "IC3K",
+      "title": "International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "EMNLP",
-      "title": "Conference on Empirical Methods in Natural Language Processing",
-      "rank": "A*"
+      "acronym": "IJCNLP",
+      "title": "International Joint Conference on Natural Language Processing",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "NAACL",
-      "title": "Annual Conference of the North American Chapter of the Association for Computational Linguistics",
-      "rank": "A"
+      "acronym": "IJCRS (was RSCTC)",
+      "title": "International Joint Conference on Rough Sets (2014 International Conference on Rough Sets and Current Trends in Computing joined with 3 others)",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "EACL",
-      "title": "Conference of the European Chapter of the Association for Computational Linguistics",
-      "rank": "A"
+      "acronym": "RuleML+RR",
+      "title": "International Joint Conference on Rules and Reasoning",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "COLING",
-      "title": "International Conference on Computational Linguistics",
-      "rank": "A"
+      "acronym": "KES AMSTA",
+      "title": "International KES Conference on Agents and Multiagent systems - Technologies and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CoNLL",
-      "title": "Conference on Computational Natural Language Learning",
-      "rank": "A"
+      "acronym": "IMVIP",
+      "title": "International Machine Vision and Image Processing Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "INLG",
+      "title": "International Natural Language Generation Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "INOC",
+      "title": "International Network Optimization Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PCS",
+      "title": "International Picture Coding Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISWC",
+      "title": "International Semantic Web Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Redundancy",
+      "title": "International Symposium 'Problems of Redundancy in Information and Control Systems'",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAGT",
+      "title": "International Symposium on Algorithmic Game Theory",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISAAC",
+      "title": "International Symposium on Algorithms and Computation",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Algosensors",
+      "title": "International Symposium on Algorithms and Experiments for  Wireless Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SACI",
+      "title": "International Symposium on Applied Computational Intelligence and Informatics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAMI",
+      "title": "International Symposium on Applied Machine Intelligence and Informatics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISAIM",
+      "title": "International Symposium on Artificial Intelligence and Mathematics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AROB",
+      "title": "International Symposium on Artificial Life and Robotics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ATVA",
+      "title": "International Symposium on Automated Technology for Verification and Analysis",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISARC",
+      "title": "International Symposium on Automation and Robotics in Construction",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISADS",
+      "title": "International Symposium on Autonomous Decentralized Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CGO",
+      "title": "International Symposium on Code Generation and Optimization",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISCO",
+      "title": "International Symposium on Combinatorial Optimisation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SoCG",
+      "title": "International Symposium on Computational Geometry",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SBAC-PAD",
+      "title": "International Symposium on Computer Architecture and High Performance Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DISC",
+      "title": "International Symposium on Distributed Computing (was WDAG)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DS-RT",
+      "title": "International Symposium on Distributed Simulation and Real Time Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ESEM",
+      "title": "International Symposium on Empirical Software Engineering and Measurement",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEA",
+      "title": "International Symposium on Experimental Algorithms",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FM",
+      "title": "International Symposium on Formal Methods (was Formal Methods Europe FME)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISMIS",
+      "title": "International Symposium on Foundations of Intelligent Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FLOPS",
+      "title": "International Symposium on Functional and Logic Programming",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FCT",
+      "title": "International Symposium on Fundamentals of Computation Theory",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISGC",
+      "title": "International Symposium on Grids and Clouds (was International Symposium on Grid Computing)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HPCA",
+      "title": "International Symposium on High Performance Computer Architecture",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IAS",
+      "title": "International Symposium on Information Assurance and Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISITA",
+      "title": "International Symposium on Information Theory and Its Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "INISTA",
+      "title": "International Symposium on Innovations in Intelligent Systems and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SISY",
+      "title": "International Symposium on Intelligent Systems and Informatics",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LATIN",
+      "title": "International Symposium on Latin American Theoretical Informatics",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISoLA",
+      "title": "International Symposium on Leveraging Applications of Formal Methods, Verification and Validation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LOPSTR",
+      "title": "International Symposium on Logic-based Program Synthesis and Transformation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MFCS",
+      "title": "International Symposium on Mathematical Foundations of Computer Science",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISMM",
+      "title": "International Symposium on Memory Management",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WiOpt",
+      "title": "International Symposium on Modelling and Optimization in Mobile, Ad Hoc, and Wireless Networks",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISNCC",
+      "title": "International Symposium on Networks, Computers and Communications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISNN",
+      "title": "International Symposium on Neural Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Onward",
+      "title": "International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "OPENSYM",
+      "title": "International Symposium on Open Collaboration (was International Symposiums on Wikis)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISPDC",
+      "title": "International Symposium on Parallel and Distributed Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IPEC",
+      "title": "International Symposium on Parameterized and Exact Computation (was IWPEC pre 2004)",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISRR",
+      "title": "International Symposium on Robotics Research",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSBSE",
+      "title": "International Symposium on Search Based Software Engineering",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SEAMS",
+      "title": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SETTA",
+      "title": "International Symposium on Software Engineering: Theories, Tools, and Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISSRE",
+      "title": "International Symposium on Software Reliability Engineering",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISSTA",
+      "title": "International Symposium on Software Testing and Analysis",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSTD",
+      "title": "International Symposium on Spatial and Temporal Databases",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SDH",
+      "title": "International Symposium on Spatial Data Handling",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISSDQ",
+      "title": "International Symposium on Spatial Data Quality",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SPIRE",
+      "title": "International Symposium on String Processing and Information Retrieval",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISSAC",
+      "title": "International Symposium on Symbolic and Algebraic Computation",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SYNASC",
+      "title": "International Symposium on Symbolic and Numeric Algorithms for Scientific Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISTAS",
+      "title": "International Symposium on Technology and Society",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TIME",
+      "title": "International Symposium on Temporal Representation and Reasoning",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MTNS",
+      "title": "International Symposium on the Mathematical Theory of Networks and Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "STACS",
+      "title": "International Symposium on Theoretical Aspects of Computer Science",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TASE",
+      "title": "International Symposium on Theoretical Aspects of Software Engineering",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISUVR",
+      "title": "International Symposium on Ubiquitous Virtual Reality",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ISVC",
+      "title": "International Symposium on Visual Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITNAC",
+      "title": "International Telecommunication Networks and Applications Conference (was Australian Telecommunication Networks and Applications Conference)",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ITC",
+      "title": "International Teletraffic Congress",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TRB",
+      "title": "International Visualization in Transportation Symposium",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GWC",
+      "title": "International Wordnet Conference (Global Wordnet Conference)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWANN",
+      "title": "International Work-Conference on Artificial and Natural Neural Networks",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWINAC",
+      "title": "International Work-conference on the Interplay between Natural and Artificial Computation",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ACCT",
+      "title": "International Workshop on Algebraic and Combinatorial Coding Theory",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APPROX/RANDOM",
+      "title": "International Workshop on Approximation Algorithms for Combinatorial Optimization Problems and International Conference on Randomization and Computation",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CIMA",
+      "title": "International Workshop on Combinations of Intelligent Methods and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWOCA",
+      "title": "International Workshop on Combinatorial Algorithm",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWCIA",
+      "title": "International Workshop on Combinatorial Image Analysis: Theory and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COINE",
+      "title": "International Workshop on Coordination, Organizations, Institutions, Norms and Ethics for Governance of Multi-Agent Systems (Ethics added 2020)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CRITIS",
+      "title": "International Workshop on Critical Information Infrastructures Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DaMoN",
+      "title": "International Workshop on Data Management on New Hardware",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DOLAP",
+      "title": "International Workshop on Data Warehousing and OLAP",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWDW",
+      "title": "International Workshop on Digital Watermarking",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DAS",
+      "title": "International Workshop on Document Analysis Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EOMAS",
+      "title": "International Workshop on Enterprise and Organizational Modelling and Simulation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FMIS",
+      "title": "International Workshop on Formal Methods for interactive Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WG",
+      "title": "International Workshop on Graph-Theoretic Concepts in Computer Science",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HLPP",
+      "title": "International workshop on High-Level Parallel Programming and Applications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HIPS",
+      "title": "International Workshop on High-Level Parallel Programming Models and Supportive Environments",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WISA",
+      "title": "International Workshop on Information Security Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MISE",
+      "title": "International Workshop on Modelling in Software Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MABS",
+      "title": "International Workshop on MultiAgent Based Simulation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MMSP",
+      "title": "International Workshop on Multimedia Signal Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PQCrypto",
+      "title": "International Workshop on Post-Quantum Cryptography",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DX",
+      "title": "International Workshop on Principles of Diagnosis",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "REFSQ",
+      "title": "International Workshop on Requirements Engineering: Foundation for Software Quality",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IWSEC",
+      "title": "International Workshop on Security",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SOFA",
+      "title": "International Workshop on Soft Computing Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SCOPES",
+      "title": "International Workshop on Software and Compilers for Embedded Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WAFR",
+      "title": "International Workshop on the Algorithmic Foundations of Robotics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VizSec",
+      "title": "International Workshop on Visualization for Cyber Security",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "W2GIS",
+      "title": "International Workshop on Web and Wireless Geographical Information Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WETICE",
+      "title": "International Workshops on Enabling Technologies: Infrastructures for Collaborative Enterprises",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WWW",
+      "title": "International World Wide Web Conference",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IMC",
+      "title": "Internet Measurement Conference",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
       "acronym": "Interspeech",
-      "title": "Conference of the International Speech Communication Association",
-      "rank": "A"
+      "title": "Interspeech (combined EuroSpeech and ICSLP in 2000)",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICASSP",
-      "title": "IEEE International Conference on Acoustics Speech and Signal Processing",
-      "rank": "B"
+      "acronym": "ISC",
+      "title": "ISC High Performance (was International Supercomputing Conference)",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CHI",
-      "title": "ACM Conference on Human Factors in Computing Systems",
-      "rank": "A*"
+      "acronym": "CAINE",
+      "title": "ISCA International Conference on Computer Applications in Industry and Engineering",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CSCW",
-      "title": "ACM Conference on Computer Supported Cooperative Work and Social Computing",
-      "rank": "A*"
+      "acronym": "IWSM Mensura",
+      "title": "Joint Conference of the International Workshop on Software Measurement and the International Conference on Software Process and Product Measurement (IWSM and Mensura combined from 2007)",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "UIST",
-      "title": "ACM Symposium on User Interface Software and Technology",
-      "rank": "A*"
+      "acronym": "KES IDT",
+      "title": "KES International Symposium on Intelligent Decision Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "UbiComp",
-      "title": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
+      "acronym": "K-CAP",
+      "title": "Knowledge capture",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KDViz",
+      "title": "Knowledge Domain Visualisation",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "KV",
+      "title": "Knowledge Visualization and Visual Thinking",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LREC",
+      "title": "Language Resources and Evaluation Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LDK",
+      "title": "Language, Data and Knowledge",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CLEI",
+      "title": "Latin American Conference on Informatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LAGOS",
+      "title": "Latin-American Algorithms, Graphs and Optimization Symposium",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LPAR",
+      "title": "Logic Programming and Automated Reasoning",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "LFCS",
+      "title": "Logical Foundations of Computer Science",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "JELIA",
+      "title": "Logics in Artificial Intelligence, European Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MT SUMMIT",
+      "title": "Machine Translation Summit",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MVA",
+      "title": "Machine Vision Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MCU",
+      "title": "Machines, Computations and Universality (was Universal Machines and Computations)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MICC",
+      "title": "Malaysia International Conference on Communications",
+      "rank": "Regional",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MPC",
+      "title": "Mathematics of Program Construction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SIGMETRICS",
+      "title": "Measurement and Modeling of Computer Systems",
       "rank": "A*",
-      "aliases": [
-        "IMWUT"
-      ]
-    },
-    {
-      "acronym": "IEEE VIS",
-      "title": "IEEE Visualization Conference",
-      "rank": "A*",
-      "aliases": [
-        "VIS",
-        "InfoVis",
-        "VAST"
-      ]
-    },
-    {
-      "acronym": "EuroVis",
-      "title": "Eurographics Conference on Visualization",
-      "rank": "A"
-    },
-    {
-      "acronym": "SIGGRAPH",
-      "title": "ACM SIGGRAPH Annual Conference",
-      "rank": "A*"
-    },
-    {
-      "acronym": "MobileHCI",
-      "title": "International Conference on Human Computer Interaction with Mobile Devices and Services",
-      "rank": "B"
-    },
-    {
-      "acronym": "ICRA",
-      "title": "IEEE International Conference on Robotics and Automation",
-      "rank": "A*"
-    },
-    {
-      "acronym": "RSS",
-      "title": "Robotics Science and Systems",
-      "rank": "A*"
-    },
-    {
-      "acronym": "IROS",
-      "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
-      "rank": "A"
-    },
-    {
-      "acronym": "STOC",
-      "title": "ACM Symposium on Theory of Computing",
-      "rank": "A*"
-    },
-    {
-      "acronym": "FOCS",
-      "title": "IEEE Symposium on Foundations of Computer Science",
-      "rank": "A*"
-    },
-    {
-      "acronym": "SODA",
-      "title": "ACM/SIAM Symposium on Discrete Algorithms",
-      "rank": "A*"
-    },
-    {
-      "acronym": "ESA",
-      "title": "European Symposium on Algorithms",
-      "rank": "A"
-    },
-    {
-      "acronym": "ISMB",
-      "title": "Intelligent Systems for Molecular Biology",
-      "rank": "A*"
-    },
-    {
-      "acronym": "RECOMB",
-      "title": "International Conference on Research in Computational Molecular Biology",
-      "rank": "A"
+      "edition": "CORE2023"
     },
     {
       "acronym": "MICCAI",
-      "title": "International Conference on Medical Image Computing and Computer Assisted Intervention",
-      "rank": "A"
+      "title": "Medical Image Computing and Computer-Assisted Intervention",
+      "rank": "A",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "CAiSE",
-      "title": "International Conference on Advanced Information Systems Engineering",
-      "rank": "A"
+      "acronym": "MuC",
+      "title": "Mensch & Computer",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ER",
-      "title": "International Conference on Conceptual Modeling",
-      "rank": "A"
+      "acronym": "MUM",
+      "title": "Mobile and Ubiquitous Multimedia (ACM)",
+      "rank": "B",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "BPM",
-      "title": "International Conference on Business Process Management",
-      "rank": "A"
+      "acronym": "MOPTA",
+      "title": "Modelling and Optimization: Theory and Applications",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ICSOC",
-      "title": "International Conference on Service Oriented Computing",
-      "rank": "B"
+      "acronym": "MISSI",
+      "title": "Multimedia and Network Information Systems",
+      "rank": "National",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "SIGCSE",
-      "title": "ACM Technical Symposium on Computer Science Education",
-      "rank": "A"
+      "acronym": "AAAI",
+      "title": "National Conference of the American Association for Artificial Intelligence",
+      "rank": "A*",
+      "edition": "CORE2023"
     },
     {
-      "acronym": "ITiCSE",
-      "title": "Conference on Innovation and Technology in Computer Science Education",
-      "rank": "B"
+      "acronym": "ASOR",
+      "title": "National Conference of The Australian Society for Operations Research",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NOSSDAV",
+      "title": "Network and Operating System Support for Digital Audio and Video",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NSPW",
+      "title": "New Security Paradigms Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NZGDC",
+      "title": "New Zealand Game Developers Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NordiCHI",
+      "title": "Nordic Conference on Human-Computer Interaction",
+      "rank": "Regional",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NAACL",
+      "title": "North American Association for Computational Linguistics",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IOLTS",
+      "title": "On-Line Testing and Robust System Design",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PACLIC",
+      "title": "Pacific Asia Conference on Language, Information and Computation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PRICAI",
+      "title": "Pacific Rim International Conference on Artificial Intelligence",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PRDC",
+      "title": "Pacific Rim International Symposium on Dependable Computing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PKAW",
+      "title": "Pacific Rim Knowledge Acquisition Workshop",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PSB",
+      "title": "Pacific Symposium on Biocomputing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PAKDD",
+      "title": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PSIVT",
+      "title": "Pacific-Rim Symposium on Image and Video Technology",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PPSN",
+      "title": "Parallel Problem Solving from Nature",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PAM",
+      "title": "Passive and Active Measurement Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PLOP",
+      "title": "Pattern Languages of Programs",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EPIA",
+      "title": "Portuguese Conference on Artificial Intelligence",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PAAMS",
+      "title": "Practical Applications of Agents and Multiagent Systems",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PADL",
+      "title": "Practical Aspects of Declarative Languages",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PATAT",
+      "title": "Practice and Theory of Automated Timetabling",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PSC",
+      "title": "Prague Stringology Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PPoPP",
+      "title": "Principles and Practice of Parallel Programming",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PETS",
+      "title": "Privacy Enhancing Technologies Symposium (was International Workshop of Privacy Enhancing Technologies)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PSD",
+      "title": "Privacy in Statistical Databases",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PROFES",
+      "title": "Product Focused Software Process Improvement",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RTSS",
+      "title": "Real Time Systems Symposium",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Tapia",
+      "title": "Richard Tapia Celebration of Diversity in Computing Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RoboCup",
+      "title": "Robot Soccer World Cup",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAC",
+      "title": "Selected Areas in Cryptography",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Semantics",
+      "title": "Semantics - International Conference on Semantic Systems",
+      "rank": "Regional",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SGAI",
+      "title": "SGAI International Conference on Artificial Intelligence",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DM",
+      "title": "SIAM Conference on Discrete Mathematics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "OP",
+      "title": "SIAM Conference on Optimization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SDM",
+      "title": "SIAM International Conference on Data Mining",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SASHIMI",
+      "title": "Simulation and Synthesis in Medical Imaging",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SimTecT",
+      "title": "Simulation Technology and Training Conference",
+      "rank": "Australasian C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Inscrypt",
+      "title": "SKLOIS Conference on Information Security and Cryptology",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CARDIS",
+      "title": "Smart Card Research and Advanced Application Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SPICE",
+      "title": "Software Process Improvement and Capability Determination",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SPLC",
+      "title": "Software Product Lines Conference",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "QRS",
+      "title": "Software Quality, Reliability, and Security (was International Conference on Quality Software, QSIC, that merged with SERE 2015)",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SAS",
+      "title": "Static Analysis Symposium",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSPR",
+      "title": "Structural and Syntactical Pattern Recognition",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "MASCOTS",
+      "title": "Symposium Model Analysis and Simulation of Computer and Telecommunications Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "AAAC",
+      "title": "Symposium of Asian Association for Algorithms and Computation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ADBIS",
+      "title": "Symposium on Advances in DB and Information Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SGP",
+      "title": "Symposium on Geometry Processing",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HOTCHIPS (HCS)",
+      "title": "Symposium on High Performance Chips",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NSDI",
+      "title": "Symposium on Networked Systems, Design and Implementation",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SPAA",
+      "title": "Symposium on Parallelism in Algorithms and Architectures",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SRDS",
+      "title": "Symposium on Reliable Distributed Systems",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SSS",
+      "title": "Symposium on Stabilization, Safety, and Security of Distributed Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SOUPS",
+      "title": "Symposium On Usable Privacy and Security",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TEI",
+      "title": "Tangible, Embedded, and Embodied Interaction",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TridentCom",
+      "title": "Testbeds and Research Infrastructures for the Development of Networks and Communities",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SYSTOR",
+      "title": "The ACM International System and Storage Conference",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FNC",
+      "title": "The International Conference on Future Networks and Communications",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "IE",
+      "title": "The International Conference on Intelligent Environments",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VECoS",
+      "title": "The International Conference on Verification and Evaluation of Computer and Communication Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "RAID",
+      "title": "The International Symposium on Research in Attacks, Intrusions and Defenses (was International Symposium on Recent Advances in Intrusion Detection)",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "SoCS",
+      "title": "The Symposium of Combinatorial Search",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DIAGRAMS",
+      "title": "The Theory and Application of Diagrams",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TARK",
+      "title": "Theoretical Aspects of Rationality and Knowledge",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TCC",
+      "title": "Theory of Cryptography Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "TACAS",
+      "title": "Tools and Algorithms for Construction and Analysis of Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "USEC",
+      "title": "Usable Security and Privacy",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "USENIX",
+      "title": "Usenix Annual Technical Conference",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "NDSS",
+      "title": "Usenix Network and Distributed System Security Symposium",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "USENIX-Security",
+      "title": "Usenix Security Symposium",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "OSDI",
+      "title": "Usenix Symposium on Operating Systems Design and Implementation",
+      "rank": "A*",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HotOS",
+      "title": "USENIX Workshop on Hot Topics in Operating Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "UCC",
+      "title": "Utility and Cloud Computing",
+      "rank": "Unranked",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VMCAI",
+      "title": "Verification, Model Checking and Abstract Interpretation",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "EuroVA",
+      "title": "Visual Analytics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "VINCI",
+      "title": "Visual Information Communication and Interaction",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "GRC",
+      "title": "Visualization In Science and Education",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "APWEB",
+      "title": "Web and Big Data",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WSC",
+      "title": "Winter Simulation Conference",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WISTP",
+      "title": "Workshop in Information Security Theory and Practices",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ALENEX",
+      "title": "Workshop on Algorithm Engineering and Experiments",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ATMOS",
+      "title": "Workshop on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WAW",
+      "title": "Workshop on Algorithms And Models For The Web Graph",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WABI",
+      "title": "Workshop on Algorithms in Bioinformatics",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "Graph-hoc",
+      "title": "Workshop on Applications of Graph Theory in Wireless Ad hoc Networks and Sensor Networks",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WAOA",
+      "title": "Workshop on Approximation and Online Algorithms",
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WCO",
+      "title": "Workshop on Computational Optimization",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WCAE",
+      "title": "Workshop on Computer Architecture Education",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "COPLAS",
+      "title": "Workshop on Constraint Satisfaction for Planning and Scheduling",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "CHES",
+      "title": "Workshop on Cryptographic Hardware and Embedded Systems",
+      "rank": "A",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "DSM",
+      "title": "Workshop on Domain Specific Modelling",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FDTC",
+      "title": "Workshop on Fault Diagnosis and Tolerance in Cryptography",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "FTfJP",
+      "title": "Workshop on Formal Techniques for Java-like Programs",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "JSSPP",
+      "title": "Workshop on Job Scheduling Strategies for Parallel Processing",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WoLLIC",
+      "title": "Workshop on Logic, Language, Information and Computation",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "HOTMOBILE",
+      "title": "Workshop on Mobile Computing Systems and Applications",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "PLOS",
+      "title": "Workshop on Programming Languages and Operating Systems",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WAIFI",
+      "title": "Workshop on the Arithmetic of Finite Fields",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "ED-MEDIA",
+      "title": "World Conference on Educational Multimedia, Hypermedia and Telecommunications",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WorldCIST",
+      "title": "World Conference on Information Systems and Technologies",
+      "rank": "C",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WORLDCOMP",
+      "title": "World Congress in Computer Science, Computer Engineering, and Applied Computing",
+      "rank": "National",
+      "edition": "CORE2023"
+    },
+    {
+      "acronym": "WMSCI",
+      "title": "World Multi-Conference on Systemics, Cybernetics and Informatics",
+      "rank": "National",
+      "edition": "CORE2023"
     }
   ]
 }

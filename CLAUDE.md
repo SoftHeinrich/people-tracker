@@ -13,7 +13,7 @@ the code.
 
 ```bash
 pip install -e '.[dev]'
-pytest                          # 371 tests, no network, no model calls, ~6s
+pytest                          # 396 tests, no network, no model calls, ~6s
 pytest tests/test_verify_gate.py -q
 tracker tools --schemas         # the agent-facing surface, as declared
 tracker audit --tools           # what was actually called, append-only
@@ -62,6 +62,11 @@ would drown the record of what the agent did. So it reads `report`, `coverage` a
 stores directly. What holds instead: it has no write path at all, and no handler may
 return a field `api/schema.py` does not name.
 
+**What the portal hides, it hides at the store read.** `api/app.py` `HIDDEN_WORK_TYPES`
+(theses) is applied in `_Stores.papers()`, not per handler: eight handlers return papers
+and one that forgot would publish what the others hide. Widen that set rather than adding
+a filter to a route.
+
 **The public surface cannot write.** `api/` answers GET and nothing else: no POST, PUT
 or DELETE route exists, and `tests/test_api.py` asserts both that and that a read leaves
 the store byte-identical. A correction from a reader arrives as mail and is made in the
@@ -73,7 +78,10 @@ derived from `models.Paper`, because the stored record carries the verification 
 the flags that provoked it and the model that signed it — statements a language model
 made about a named person's paper. Deriving the response would publish every future
 internal field by default. Adding a field to the public surface is an edit to that file
-and to the test that asserts the omission.
+and to the test that asserts the omission. `RankOut` is the same rule applied to a
+classification: the tier, the entry key, the edition and the table version are published
+because they are what make a rank checkable; `checked_by` and `reasoning` are not, because
+those are a model speaking.
 
 **A write needs a human.** `chat.tools.MUTATING` names the tools that write or spend
 minutes on the network; `execute` refuses them unless the `confirm` callback says yes. In
@@ -141,9 +149,10 @@ not be used well.
 ## Not tools, on purpose
 
 `tracker coverage`, `runs`, `audit`, `verify-identity`, `sources`, `classify`, `ranks`,
-`taxonomy` are commands only. Note what "only" means now: `coverage` is also on the
-public web surface, which is not a contradiction — the rule keeps sidelines out of the
-*agent's* reach, and a reader looking at a table is not an agent that can act on it. `classify` writes and spends model calls, which is what
+`taxonomy` are commands only. Note what "only" means now: `coverage` and the rank
+distribution `ranks` prints are also on the public web surface, which is not a
+contradiction — the rule keeps sidelines out of the *agent's* reach, and a reader looking
+at a table is not an agent that can act on it. `classify` writes and spends model calls, which is what
 `MUTATING` exists for — it stays a command anyway, because ranking venues is a reporting
 sideline rather than one of the two jobs the agent is for.
 Reporting sidelines stay outside the agent surface — a surface the agent cannot reach is

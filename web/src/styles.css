@@ -172,6 +172,36 @@ ol.papers li {
   border-color: #bfdcc9;
 }
 
+.tag.rank {
+  font-weight: 600;
+  color: var(--accent);
+  border-color: #c3d3e4;
+}
+
+/* Only the two top tiers are coloured. A palette across all ten would read as a scoreboard
+   and invite comparing people by it, which is not what a venue's tier says. */
+.tag.rank-astar,
+.tag.rank-a {
+  color: #6a3d9a;
+  border-color: #d5c3e6;
+  background: #faf7fd;
+}
+
+.tag.rank-unknown,
+.tag.rank-unranked {
+  color: var(--muted);
+  border-color: var(--line);
+  font-weight: 400;
+}
+
+table.grid td .zero {
+  color: var(--line);
+}
+
+p.warn {
+  color: var(--warn);
+}
+
 .tag.missing {
   color: var(--warn);
   border-style: dashed;

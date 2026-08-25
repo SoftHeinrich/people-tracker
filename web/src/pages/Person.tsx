@@ -102,6 +102,7 @@ export function Person() {
         <a href={exportUrl('csv', { researcher: id })}>CSV</a>
         <a href={exportUrl('bib', { researcher: id })}>BibTeX</a>
         <Link to={`/papers?researcher=${encodeURIComponent(id)}`}>search these papers →</Link>
+        <Link to={`/papers?researcher=${encodeURIComponent(id)}&sort=rank`}>by CORE rank →</Link>
       </div>
 
       {brief.loading && <Loading />}
@@ -116,6 +117,7 @@ export function Person() {
           <div className="breakdowns">
             <Breakdown title="Years" counts={brief.data.breakdowns.by_year} />
             <Breakdown title="Types" counts={brief.data.breakdowns.by_work_type} />
+            <Breakdown title="CORE ranks" counts={brief.data.breakdowns.by_core_rank} />
             <Breakdown title="Venues" counts={brief.data.breakdowns.by_venue} />
             <Breakdown title="Sources" counts={brief.data.breakdowns.by_source} />
             <Breakdown title="Coauthors" counts={brief.data.breakdowns.coauthors} />

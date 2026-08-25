@@ -56,13 +56,14 @@ TITLE_STOPWORDS = frozenset(
 
 
 class CoreRank(StrEnum):
-    """The vocabulary. The first eight tiers are CORE's; the last two are this tool's."""
+    """The vocabulary. The first nine tiers are CORE's; the last two are this tool's."""
 
     A_STAR = "A*"
     A = "A"
     B = "B"
     C = "C"
     AUSTRALASIAN_B = "Australasian B"
+    AUSTRALASIAN_C = "Australasian C"
     NATIONAL = "National"
     REGIONAL = "Regional"
     UNRANKED = "Unranked"
@@ -73,6 +74,12 @@ class CoreRank(StrEnum):
     UNKNOWN = "unknown"
 
 
+#: Labels the portal export carries that state no tier at all: a venue awaiting a round
+#: (`TBR`), one that became a journal, or a multiconference umbrella. The row is dropped
+#: rather than mapped — a paper at a venue we have no rank for belongs in `unknown`, and
+#: guessing `Unranked` for it would state something CORE did not.
+NOT_A_TIER = frozenset({"tbr", "to be ranked", "journal published", "multiconference", "multi-conference"})
+
 #: The tiers a table may state. A table row claiming `unknown` is a malformed row: that
 #: label is a statement about our lookup, never about the venue.
 CORE_TIERS = frozenset(
@@ -82,6 +89,7 @@ CORE_TIERS = frozenset(
         CoreRank.B,
         CoreRank.C,
         CoreRank.AUSTRALASIAN_B,
+        CoreRank.AUSTRALASIAN_C,
         CoreRank.NATIONAL,
         CoreRank.REGIONAL,
         CoreRank.UNRANKED,
@@ -253,6 +261,31 @@ class Taxonomy:
                 found.append((entry, float(score)))
         return found[:limit]
 
+    def longest_title_within(self, text: str) -> CoreEntry | None:
+        """The entry whose full title is quoted verbatim inside `text`, longest first.
+
+        A source rarely writes a venue the way the table does — it writes
+        'Proceedings. 26th International Conference on Software Engineering' — but the
+        table's own title is often in there word for word, and an entry found that way is
+        identified, not guessed. Longest wins because the short title is frequently a
+        prefix of the long one: ICSE's title is the opening of SEFM's, and taking the
+        first hit would file a B conference as an A*. A genuine tie answers None, since
+        two entries with the same title text are not a lookup this can settle.
+        """
+        haystack = f" {normalize_title(text)} "
+        if not haystack.strip():
+            return None
+        found: list[CoreEntry] = []
+        for entry in self.entries:
+            title = entry.title_norm
+            if title and f" {title} " in haystack:
+                found.append(entry)
+        if not found:
+            return None
+        longest = max(len(entry.title_norm) for entry in found)
+        top = [entry for entry in found if len(entry.title_norm) == longest]
+        return top[0] if len({entry.key for entry in top}) == 1 else None
+
     def search(self, text: str) -> list[CoreEntry]:
         """Substring search over acronym and title, for `tracker taxonomy --search`."""
         needle = text.strip().lower()
@@ -346,8 +379,11 @@ def _build_entries(rows: list[dict[str, Any]], source: Path) -> list[CoreEntry]:
         edition = str(row.get("edition") or "CORE").strip()
         if not raw_rank or not (acronym or title):
             continue  # the portal export carries rows for venues it no longer ranks
+        canonical = _canonical_rank(raw_rank)
+        if canonical is None:
+            continue  # states a status, not a tier: see NOT_A_TIER
         try:
-            rank = CoreRank(_canonical_rank(raw_rank))
+            rank = CoreRank(canonical)
         except ValueError as exc:
             raise TaxonomyError(f"{source} row {position}: {raw_rank!r} is not a CORE rank") from exc
         if rank not in CORE_TIERS:
@@ -375,10 +411,28 @@ def _build_entries(rows: list[dict[str, Any]], source: Path) -> list[CoreEntry]:
     return entries
 
 
-def _canonical_rank(raw: str) -> str:
-    """Accept the spellings the portal and its exports use ('A*', 'a*', 'Australasian B')."""
+def _canonical_rank(raw: str) -> str | None:
+    """Map one export spelling onto the vocabulary, or None if it states no tier.
+
+    The real CORE2023 export is messier than the portal's own documentation: the national
+    and regional tiers carry the country (`National: USA`, `National:China`,
+    `Regional - Baltic`, and a dozen spellings and capitalizations of each), and a handful
+    of rows state a status rather than a rank. The country is CORE's sub-label on a tier
+    this vocabulary already has, so it is folded into that tier; a status is not a rank at
+    all, so the row is dropped. Anything else still raises — a spelling nobody anticipated
+    is a table to look at, not a row to silently reinterpret.
+    """
     text = " ".join(raw.split())
     lowered = text.lower()
+    if lowered in NOT_A_TIER:
+        return None
+    # `National: USA`, `National(Spain)`, `National/Regional`, `National Russia`,
+    # `Regional - Baltic`, `Regional:Scandinavia`.
+    stem = re.split(r"[:/(\-\s]", lowered, maxsplit=1)[0].strip()
+    if stem in {"national", "regional"} and lowered not in {"national", "regional"}:
+        return "National" if stem == "national" else "Regional"
+    if lowered.startswith("unranked"):
+        return "Unranked"
     aliases = {
         "a*": "A*",
         "astar": "A*",
@@ -387,6 +441,7 @@ def _canonical_rank(raw: str) -> str:
         "b": "B",
         "c": "C",
         "australasian b": "Australasian B",
+        "australasian c": "Australasian C",
         "australasian": "Australasian B",
         "national": "National",
         "regional": "Regional",

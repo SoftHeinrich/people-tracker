@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { authorLine, paperLink, staleness } from './format'
+import { authorLine, paperLink, rankSlug, staleness } from './format'
 
 describe('staleness', () => {
   const now = new Date('2026-08-18T00:00:00Z')
@@ -34,5 +34,13 @@ describe('paperLink', () => {
     expect(paperLink({ doi: null, arxiv_id: '1234.5', landing_url: 'https://e.org' })).toBe('https://arxiv.org/abs/1234.5')
     expect(paperLink({ doi: null, arxiv_id: null, landing_url: 'https://e.org' })).toBe('https://e.org')
     expect(paperLink({ doi: null, arxiv_id: null, landing_url: null })).toBeNull()
+  })
+})
+
+describe('rankSlug', () => {
+  it('survives the two ranks that are not identifiers', () => {
+    expect(rankSlug('A*')).toBe('astar')
+    expect(rankSlug('Australasian B')).toBe('australasian-b')
+    expect(rankSlug('not-applicable')).toBe('not-applicable')
   })
 })

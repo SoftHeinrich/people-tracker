@@ -24,10 +24,14 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from ..classify.models import RankAssignment
+from ..classify.report import UNCLASSIFIED, distribution, rank_order, rows_from
+from ..classify.store import ClassificationStore
+from ..classify.taxonomy import CoreRank
 from ..config import Settings, load_settings
 from ..coverage import all_collections
 from ..coverage import collect as collect_coverage
-from ..models import Paper, SourceName
+from ..models import Paper, SourceName, WorkType
 from ..report import build_brief, in_period, parse_day
 from ..store import PaperStore, ResearcherStore
 from .schema import (
@@ -40,6 +44,8 @@ from .schema import (
     MetaOut,
     PaperOut,
     PaperPage,
+    RanksOut,
+    RankRowOut,
     ResearcherOut,
     paper_out,
     researcher_out,
@@ -48,6 +54,17 @@ from .schema import (
 log = logging.getLogger("tracker.api")
 
 MAX_LIMIT = 200
+
+#: The rank columns a table has, in report order: CORE's eight tiers, this tool's two
+#: labels, and the papers nobody has classified yet. Fixed rather than derived from what
+#: the store happens to hold, so an empty column is visible as a zero instead of missing.
+RANK_COLUMNS: list[str] = [str(rank) for rank in CoreRank] + [UNCLASSIFIED]
+
+#: Work types the portal does not publish. A dissertation is a qualification rather than
+#: the group's output, and it distorts every count it appears in — one per person, always
+#: single-author, always not-applicable to CORE. It stays in the store and the CLI still
+#: sees it; the filter is applied where the web surface reads, not where the pull writes.
+HIDDEN_WORK_TYPES = frozenset({WorkType.THESIS})
 
 
 class _Stores:
@@ -65,10 +82,39 @@ class _Stores:
         self.settings = settings
 
     def papers(self) -> PaperStore:
-        return PaperStore.load(self.settings.papers_path)
+        """The store as the portal sees it: everything but `HIDDEN_WORK_TYPES`.
+
+        Filtered here, at the one place the web surface reads papers, rather than in each
+        handler — a handler that forgot would publish a thesis in a list, a count or an
+        export, and there are eight of them. `remove` is in-memory: nothing is written,
+        which `test_the_store_is_untouched_by_a_read` still asserts.
+        """
+        store = PaperStore.load(self.settings.papers_path)
+        for paper in store.all():
+            if paper.work_type in HIDDEN_WORK_TYPES:
+                store.remove(paper.paper_id)
+        return store
 
     def researchers(self) -> ResearcherStore:
         return ResearcherStore.load(self.settings.researchers_path)
+
+    def classifications(self) -> ClassificationStore:
+        """The CORE ranks, joined to papers by id. Empty until `tracker classify` runs:
+        a store with no classifications file is a store where every paper is
+        `unclassified`, which is a state the pages have to be able to show."""
+        return ClassificationStore.load(self.settings.classifications_path)
+
+
+def _rank_label(paper_id: str, classifications: ClassificationStore) -> str:
+    """The rank a paper carries, or `unclassified` if no classify run has reached it."""
+    assignment = classifications.get(paper_id)
+    return str(assignment.rank) if assignment else UNCLASSIFIED
+
+
+def _rank_counts(papers: list[Paper], classifications: ClassificationStore) -> dict[str, int]:
+    """The distribution, best tier first — the same join and the same order `tracker
+    ranks` prints, so a number on the page and a number in the terminal agree."""
+    return distribution(rows_from(classifications, papers))
 
 
 def _matches(paper: Paper, needle: str) -> bool:
@@ -131,12 +177,17 @@ def _bibtex(papers: list[Paper]) -> str:
     return "\n\n".join(out) + ("\n" if out else "")
 
 
-def _csv(papers: list[Paper]) -> str:
-    """One row per paper. No verification column: see `schema` for why."""
+def _csv(papers: list[Paper], ranks: dict[str, RankAssignment] | None = None) -> str:
+    """One row per paper. No verification column: see `schema` for why.
+
+    `core_rank` is empty for a paper with no stored classification, which is the same
+    distinction the API draws — nobody looked, as against looked and found nothing.
+    """
+    ranks = ranks or {}
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(
-        ["paper_id", "year", "title", "authors", "venue", "work_type", "doi", "arxiv_id", "open_access", "citations", "sources"]
+        ["paper_id", "year", "title", "authors", "venue", "work_type", "doi", "arxiv_id", "open_access", "citations", "core_rank", "sources"]
     )
     for paper in papers:
         writer.writerow(
@@ -151,6 +202,7 @@ def _csv(papers: list[Paper]) -> str:
                 paper.ids.arxiv_id or "",
                 "yes" if paper.open_access.is_oa else "no",
                 paper.citations.count,
+                str(ranks[paper.paper_id].rank) if paper.paper_id in ranks else "",
                 " ".join(sorted(str(source) for source in paper.source_names())),
             ]
         )
@@ -305,6 +357,7 @@ def create_app(settings: Settings | None = None) -> Any:
         except LookupError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
+        classifications = stores.classifications()
         page = brief.papers[offset : offset + limit]
         return BriefOut(
             scope=brief.scope,
@@ -323,9 +376,12 @@ def create_app(settings: Settings | None = None) -> Any:
                 by_collection=brief.collections(),
                 coauthors=brief.coauthors(),
                 open_access=brief.open_access(),
+                # Over the whole window, not the page: a distribution that changed as you
+                # paged through it would not be a distribution.
+                by_core_rank=_rank_counts(brief.papers, classifications),
                 citations=brief.citations(),
             ),
-            papers=[paper_out(paper) for paper in page],
+            papers=[paper_out(paper, classifications.get(paper.paper_id)) for paper in page],
             limit=limit,
             offset=offset,
         )
@@ -343,10 +399,19 @@ def create_app(settings: Settings | None = None) -> Any:
         source: str | None,
         work_type: str | None,
         collection: str | None,
+        rank: str | None,
         sort: str,
-    ) -> list[Paper]:
+    ) -> tuple[list[Paper], ClassificationStore]:
+        """The selection and the classifications it was joined against.
+
+        Both come back because every caller needs both: the rank filter reads them and
+        so does the answer. `classifications.jsonl` is one line per paper and orders of
+        magnitude smaller than `papers.jsonl`, so loading it per request is noise against
+        the store read this class already documents.
+        """
         papers = stores.papers()
         researchers = stores.researchers()
+        classifications = stores.classifications()
 
         if researcher:
             if researchers.get(researcher) is None:
@@ -374,6 +439,14 @@ def create_app(settings: Settings | None = None) -> Any:
             selected = {pid: p for pid, p in selected.items() if str(p.work_type) == work_type}
         if collection:
             selected = {pid: p for pid, p in selected.items() if collection in p.collections}
+        if rank:
+            if rank not in RANK_COLUMNS:
+                raise HTTPException(status_code=422, detail=f"unknown CORE rank {rank!r}")
+            selected = {
+                pid: p
+                for pid, p in selected.items()
+                if _rank_label(pid, classifications) == rank
+            }
 
         start = date(year_from, 1, 1) if year_from else None
         end = date(year_to, 12, 31) if year_to else None
@@ -389,9 +462,19 @@ def create_app(settings: Settings | None = None) -> Any:
             rows.sort(key=lambda paper: paper.title.lower())
         elif sort == "first_seen":
             rows.sort(key=lambda paper: paper.first_seen, reverse=True)
+        elif sort == "rank":
+            # Best tier first, then newest — the order a report is written in. Papers with
+            # no classification sort last, because `unclassified` is last in RANK_COLUMNS.
+            rows.sort(
+                key=lambda paper: (
+                    rank_order(_rank_label(paper.paper_id, classifications)),
+                    -paper.year,
+                    paper.title.lower(),
+                )
+            )
         else:
             rows.sort(key=lambda paper: (paper.publication_date or date(paper.year, 12, 31)), reverse=True)
-        return rows
+        return rows, classifications
 
     @app.get("/api/v1/papers", response_model=PaperPage, tags=["papers"])
     def search_papers(
@@ -403,16 +486,20 @@ def create_app(settings: Settings | None = None) -> Any:
         source: str | None = Query(None),
         work_type: str | None = Query(None),
         collection: str | None = Query(None),
-        sort: str = Query("date", pattern="^(date|citations|title|first_seen)$"),
+        rank: str | None = Query(None, description="A CORE rank, or 'unclassified' for papers no classify run has reached."),
+        sort: str = Query("date", pattern="^(date|citations|title|first_seen|rank)$"),
         limit: int = Query(50, ge=1, le=MAX_LIMIT),
         offset: int = Query(0, ge=0),
     ) -> PaperPage:
-        rows = _select(q, researcher, group, year_from, year_to, source, work_type, collection, sort)
+        rows, classifications = _select(q, researcher, group, year_from, year_to, source, work_type, collection, rank, sort)
         return PaperPage(
             total=len(rows),
             limit=limit,
             offset=offset,
-            papers=[paper_out(paper) for paper in rows[offset : offset + limit]],
+            papers=[
+                paper_out(paper, classifications.get(paper.paper_id))
+                for paper in rows[offset : offset + limit]
+            ],
         )
 
     @app.get("/api/v1/papers.csv", response_class=PlainTextResponse, tags=["papers"])
@@ -425,11 +512,12 @@ def create_app(settings: Settings | None = None) -> Any:
         source: str | None = Query(None),
         work_type: str | None = Query(None),
         collection: str | None = Query(None),
-        sort: str = Query("date", pattern="^(date|citations|title|first_seen)$"),
+        rank: str | None = Query(None),
+        sort: str = Query("date", pattern="^(date|citations|title|first_seen|rank)$"),
     ) -> Response:
-        rows = _select(q, researcher, group, year_from, year_to, source, work_type, collection, sort)
+        rows, classifications = _select(q, researcher, group, year_from, year_to, source, work_type, collection, rank, sort)
         return Response(
-            content=_csv(rows),
+            content=_csv(rows, {row.paper_id: row for row in classifications.all()}),
             media_type="text/csv; charset=utf-8",
             headers={"Content-Disposition": 'attachment; filename="papers.csv"'},
         )
@@ -444,9 +532,10 @@ def create_app(settings: Settings | None = None) -> Any:
         source: str | None = Query(None),
         work_type: str | None = Query(None),
         collection: str | None = Query(None),
-        sort: str = Query("date", pattern="^(date|citations|title|first_seen)$"),
+        rank: str | None = Query(None),
+        sort: str = Query("date", pattern="^(date|citations|title|first_seen|rank)$"),
     ) -> Response:
-        rows = _select(q, researcher, group, year_from, year_to, source, work_type, collection, sort)
+        rows, _ = _select(q, researcher, group, year_from, year_to, source, work_type, collection, rank, sort)
         return Response(
             content=_bibtex(rows),
             media_type="application/x-bibtex; charset=utf-8",
@@ -458,7 +547,7 @@ def create_app(settings: Settings | None = None) -> Any:
         paper = stores.papers().get(paper_id)
         if paper is None:
             raise HTTPException(status_code=404, detail=f"no paper {paper_id!r}")
-        return paper_out(paper)
+        return paper_out(paper, stores.classifications().get(paper_id))
 
     # ----------------------------------------------------------------------------------
     # Coverage
@@ -525,6 +614,78 @@ def create_app(settings: Settings | None = None) -> Any:
             for row in entry.missing_from(wanted)
         ]
         return GapsOut(source=str(wanted), group=group, total=len(gaps), papers=gaps[:limit])
+
+    # ----------------------------------------------------------------------------------
+    # CORE ranks
+    # ----------------------------------------------------------------------------------
+
+    @app.get("/api/v1/ranks", response_model=RanksOut, tags=["ranks"])
+    def ranks(
+        group: str | None = Query(None),
+        since_year: int | None = Query(None, ge=1500, le=2200),
+    ) -> RanksOut:
+        """Where the work appeared, per researcher: the CORE rank distribution.
+
+        A rank is read off `data/core_ranks.json` and never from a model, so this table
+        is a report about venues and not a judgement about people — which is why it may
+        be published where the verification block may not. It shows `unclassified` as its
+        own column rather than folding it into `unknown`: a paper nobody has looked up and
+        a paper the table does not list are different facts, and a distribution that hid
+        the first would overstate what the second means.
+        """
+        people = stores.researchers().all()
+        if group:
+            people = [person for person in people if group in person.groups]
+        if not people:
+            raise HTTPException(
+                status_code=404,
+                detail=f"no researcher is in group {group!r}" if group else "nobody is tracked",
+            )
+        people.sort(key=lambda person: person.display_name)
+
+        papers = stores.papers()
+        classifications = stores.classifications()
+        floor = date(since_year, 1, 1) if since_year else None
+
+        rows: list[RankRowOut] = []
+        everyone: dict[str, Paper] = {}
+        for person in people:
+            selected = [
+                paper
+                for paper in papers.for_researcher(person.researcher_id)
+                if floor is None or in_period(paper, floor, None)
+            ]
+            everyone.update({paper.paper_id: paper for paper in selected})
+            counts = _rank_counts(selected, classifications)
+            rows.append(
+                RankRowOut(
+                    researcher_id=person.researcher_id,
+                    display_name=person.display_name,
+                    papers=len(selected),
+                    per_rank=counts,
+                )
+            )
+
+        # The total counts papers, not authorships: a paper two tracked people wrote is
+        # one A* for the group, and appears in both of their rows above.
+        shared = list(everyone.values())
+        stored = [classifications.get(paper_id) for paper_id in everyone]
+        classified = [assignment for assignment in stored if assignment is not None]
+        return RanksOut(
+            group=group,
+            since_year=since_year,
+            ranks=[label for label in RANK_COLUMNS if any(row.per_rank.get(label) for row in rows)],
+            rows=rows,
+            totals=RankRowOut(
+                researcher_id="TOTAL",
+                display_name="TOTAL",
+                papers=len(shared),
+                per_rank=_rank_counts(shared, classifications),
+            ),
+            classified=len(classified),
+            unclassified=len(shared) - len(classified),
+            taxonomy_versions=sorted({assignment.taxonomy_version for assignment in classified}),
+        )
 
     # ----------------------------------------------------------------------------------
     # The SPA

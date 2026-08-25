@@ -127,7 +127,11 @@ def item_for(paper, taxonomy, *, candidates=None) -> ClassifyItem:
     return item
 
 
-CLOUD = "CC 2025: the Conference on Cloud Computing"
+#: Resembles two table entries and quotes neither: 'CC' is ambiguous in the table and the
+#: string is not the entry's title word for word, so nothing but the model can settle it.
+#: (A string that *does* quote the title is settled by the substring tier — see
+#: `test_a_quoted_table_title_settles_an_acronym_the_table_cannot`.)
+CLOUD = "CC 2025: the Cloud Computing Conf."
 
 
 def answers(*matches):
@@ -241,6 +245,58 @@ def test_core_portal_csv_is_read_with_or_without_a_header(tmp_path):
         encoding="utf-8",
     )
     assert Taxonomy.load(with_header).by_acronym("icse")[0].rank is CoreRank.A_STAR
+
+
+def test_the_national_and_regional_tiers_absorb_the_country_the_export_names(tmp_path):
+    """The real CORE2023 export spells one tier a dozen ways. The country is CORE's
+    sub-label on a tier this vocabulary already has, so it folds into that tier."""
+    export = tmp_path / "core.csv"
+    export.write_text(
+        "1,A National Conference,NAT1,CORE2023,National: USA,,1,,,\n"
+        "2,Another National Conference,NAT2,CORE2023,National:China,,1,,,\n"
+        "3,A Third National Conference,NAT3,CORE2023,National Russia,,1,,,\n"
+        "4,A Fourth National Conference,NAT4,CORE2023,National(Spain),,1,,,\n"
+        "5,A Baltic Conference,REG1,CORE2023,Regional - Baltic,,1,,,\n"
+        "6,A Nordic Conference,REG2,CORE2023,Regional:Scandinavia,,1,,,\n"
+        "7,An Australasian Conference,AUSC,CORE2023,Australasian C,,1,,,\n"
+        "8,A Niche Conference,NICHE,CORE2023,unranked: not primarily CS,,1,,,\n",
+        encoding="utf-8",
+    )
+    table = Taxonomy.load(export)
+    assert [entry.rank for entry in table.entries] == [
+        CoreRank.NATIONAL,
+        CoreRank.NATIONAL,
+        CoreRank.NATIONAL,
+        CoreRank.NATIONAL,
+        CoreRank.REGIONAL,
+        CoreRank.REGIONAL,
+        CoreRank.AUSTRALASIAN_C,
+        CoreRank.UNRANKED,
+    ]
+
+
+def test_a_row_that_states_a_status_rather_than_a_rank_is_dropped(tmp_path):
+    """`TBR`, `Journal Published` and `Multiconference` say what happened to a venue, not
+    what tier it holds. A paper there belongs in `unknown`, not in an invented `Unranked`."""
+    export = tmp_path / "core.csv"
+    export.write_text(
+        "1,International Conference on Software Engineering,ICSE,CORE2023,A*,,1,,,\n"
+        "2,A Conference Awaiting A Round,TBR1,CORE2023,TBR,,1,,,\n"
+        "3,A Conference That Became A Journal,JP1,CORE2023,Journal Published,,1,,,\n"
+        "4,An Umbrella Event,MC1,CORE2023,Multiconference,,1,,,\n",
+        encoding="utf-8",
+    )
+    table = Taxonomy.load(export)
+    assert [entry.acronym for entry in table.entries] == ["ICSE"]
+
+
+def test_a_spelling_nobody_anticipated_is_still_an_error(tmp_path):
+    """The reader folds what CORE actually writes and refuses the rest: a table that
+    states something new is a file to look at, not a row to reinterpret."""
+    export = tmp_path / "core.csv"
+    export.write_text("1,A Conference,X,CORE2023,Platinum,,1,,,\n", encoding="utf-8")
+    with pytest.raises(TaxonomyError):
+        Taxonomy.load(export)
 
 
 def test_the_digest_changes_when_the_table_does(tmp_path):
@@ -436,6 +492,117 @@ def test_a_malformed_response_is_retried_once_then_held(settings, taxonomy, ctx)
     VenueMatcher(settings, stub).resolve([item], ctx, taxonomy)
     assert len(stub.calls) == 2
     assert item.assignment.status is ClassificationStatus.QUARANTINED
+
+
+# --------------------------------------------------------------------------------------
+# The two signals outside the venue string
+# --------------------------------------------------------------------------------------
+
+SATELLITE_TABLE = {
+    "version": "satellite-table-1",
+    "edition": "CORE2023",
+    "entries": [
+        {"acronym": "ICSE", "title": "International Conference on Software Engineering", "rank": "A*"},
+        {"acronym": "SEAMS", "title": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems", "rank": "A"},
+        {"acronym": "MOBICOM", "title": "International Conference on Mobile Computing and Networking", "rank": "A*"},
+        {"acronym": "DCC", "title": "Data Compression Conference", "rank": "B"},
+        {"acronym": "WETICE", "title": "IEEE International Workshop on Enabling Technologies", "rank": "C"},
+    ],
+}
+
+
+@pytest.fixture
+def satellite_taxonomy(tmp_path) -> Taxonomy:
+    return Taxonomy.load(write_table_json(tmp_path, SATELLITE_TABLE, name="satellite.json"))
+
+
+def dblp(paper, key):
+    paper.ids.dblp_key = key
+    return paper
+
+
+def test_the_dblp_key_names_the_venue_the_string_cannot(satellite_taxonomy):
+    """The venue string here is unreadable by any rule — a catalogue number and an
+    apostrophe-year. The key that DBLP curates per venue is not."""
+    paper = dblp(
+        conference(venue="Proceedings DCC'99 Data Compression Conference (Cat. No. PR00096)", short=None),
+        "conf/dcc/WagnerHHHS99",
+    )
+    result = match_paper(paper, satellite_taxonomy, now=NOW)
+    assert result.assignment.rank is CoreRank.B
+    assert result.assignment.method is ClassificationMethod.DBLP_KEY
+    assert result.assignment.entry_key == "CORE2023:DCC"
+    assert result.assignment.matched_on == "conf/dcc/WagnerHHHS99"
+
+
+def test_a_workshop_filed_under_its_host_conference_is_refused(satellite_taxonomy):
+    """DBLP files co-located events under the host's key: a decade of VANET workshops sit
+    under `conf/mobicom/`. Trusting the key alone would report a workshop as A*."""
+    paper = dblp(
+        conference(venue="Proceedings of the 2nd ACM international workshop on Vehicular ad hoc networks", short=None),
+        "conf/mobicom/Torrent-MorenoJH04",
+    )
+    result = match_paper(paper, satellite_taxonomy, now=NOW)
+    # Whatever else happens to it, it is not MobiCom's A*: with this table there is not
+    # even a fuzzy candidate left, so it comes back as the stated gap instead.
+    assert result.assignment.rank is CoreRank.UNKNOWN
+    assert result.assignment.entry_key is None
+
+
+def test_a_workshop_the_table_itself_ranks_is_not_refused(satellite_taxonomy):
+    """The guard compares the venue string against the entry's own words. CORE ranks
+    workshops too, and WETICE is one in the table's own title."""
+    paper = dblp(
+        conference(venue="Proceedings Tenth IEEE International Workshop on Enabling Technologies", short=None),
+        "conf/wetice/HartensteinJLSSW01",
+    )
+    result = match_paper(paper, satellite_taxonomy, now=NOW)
+    assert result.assignment.rank is CoreRank.C
+    assert result.assignment.entry_key == "CORE2023:WETICE"
+
+
+def test_a_quoted_table_title_beats_the_shorter_entry_it_contains(satellite_taxonomy):
+    """SEAMS's title opens with ICSE's. Taking the first hit would file an A conference
+    as an A*, so the longest quoted title wins."""
+    paper = conference(
+        venue="Proceedings of the 15th International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+        short=None,
+    )
+    result = match_paper(paper, satellite_taxonomy, now=NOW)
+    assert result.assignment.method is ClassificationMethod.TITLE_SUBSTRING
+    assert result.assignment.entry_key == "CORE2023:SEAMS"
+
+
+def test_two_signals_that_disagree_settle_nothing(satellite_taxonomy):
+    """A SEAMS paper filed under `conf/icse/`: the key says A*, the venue string says A.
+    Neither is reliably right, so the paper is held rather than decided."""
+    paper = dblp(
+        conference(
+            venue="Proceedings of the 15th International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+            short=None,
+        ),
+        "conf/icse/ScheererKRB20",
+    )
+    result = match_paper(paper, satellite_taxonomy, now=NOW)
+    assert result.assignment is None
+    assert result.candidates
+
+
+def test_a_quoted_table_title_settles_an_acronym_the_table_cannot(taxonomy):
+    """`CC` is two conferences at different ranks, so the acronym rule stays silent. The
+    venue string quoting one entry's title settles which of them it is."""
+    result = match_paper(conference(venue="CC 2025: the Conference on Cloud Computing", short="CC"), taxonomy, now=NOW)
+    assert result.assignment.rank is CoreRank.C
+    assert result.assignment.method is ClassificationMethod.TITLE_SUBSTRING
+
+
+def test_a_journals_key_is_not_read_as_a_venue(satellite_taxonomy):
+    """`journals/` names a journal, which CORE does not rank; only `conf/` is a venue."""
+    from tracker.classify.match import dblp_venue_acronym
+
+    assert dblp_venue_acronym("conf/icse/GrassiMM13") == "icse"
+    assert dblp_venue_acronym("journals/tse/Meyer92") is None
+    assert dblp_venue_acronym(None) is None
 
 
 # --------------------------------------------------------------------------------------

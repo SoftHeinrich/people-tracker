@@ -18,6 +18,7 @@ from ..models import Paper
 from .gate import verify_assignment
 from .models import RankAssignment
 from .pipeline import ClassifyServices
+from .store import ClassificationStore
 from .taxonomy import RANK_ORDER, CoreRank
 
 #: What a paper with no stored assignment counts as in a distribution. Distinct from
@@ -41,18 +42,25 @@ class RankRow:
         return self.paper.venue.short_name or self.paper.venue.name or ""
 
 
+def rows_from(classifications: ClassificationStore, papers: list[Paper]) -> list[RankRow]:
+    """The join, on `paper_id`. Kept separate from `rows_for` because the read-only web
+    surface holds a classification store and no `ClassifyServices` — it never classifies,
+    so it has no taxonomy loaded and no model to load one for."""
+    return [RankRow(paper=paper, assignment=classifications.get(paper.paper_id)) for paper in papers]
+
+
 def rows_for(services: ClassifyServices, papers: list[Paper]) -> list[RankRow]:
-    return [RankRow(paper=paper, assignment=services.classifications.get(paper.paper_id)) for paper in papers]
+    return rows_from(services.classifications, papers)
 
 
 def distribution(rows: list[RankRow]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for row in rows:
         counts[row.rank] = counts.get(row.rank, 0) + 1
-    return dict(sorted(counts.items(), key=lambda item: _rank_order(item[0])))
+    return dict(sorted(counts.items(), key=lambda item: rank_order(item[0])))
 
 
-def _rank_order(rank: str) -> int:
+def rank_order(rank: str) -> int:
     try:
         return RANK_ORDER[CoreRank(rank)]
     except ValueError:
@@ -61,7 +69,7 @@ def _rank_order(rank: str) -> int:
 
 def render_table(rows: list[RankRow]) -> str:
     lines = [f"{'rank':<16} {'year':<6} {'venue':<18} title"]
-    for row in sorted(rows, key=lambda item: (_rank_order(item.rank), -item.paper.year)):
+    for row in sorted(rows, key=lambda item: (rank_order(item.rank), -item.paper.year)):
         lines.append(f"{row.rank:<16} {row.paper.year:<6} {row.venue[:18]:<18} {row.paper.title[:60]}")
     return "\n".join(lines)
 
@@ -70,7 +78,7 @@ def render_csv(rows: list[RankRow]) -> str:
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(["paper_id", "rank", "method", "entry", "edition", "year", "venue", "title", "taxonomy"])
-    for row in sorted(rows, key=lambda item: (_rank_order(item.rank), -item.paper.year)):
+    for row in sorted(rows, key=lambda item: (rank_order(item.rank), -item.paper.year)):
         assignment = row.assignment
         writer.writerow(
             [
@@ -95,7 +103,7 @@ def render_markdown(rows: list[RankRow]) -> str:
     lines.append("")
     lines.append("| rank | year | venue | title |")
     lines.append("|---|---|---|---|")
-    for row in sorted(rows, key=lambda item: (_rank_order(item.rank), -item.paper.year)):
+    for row in sorted(rows, key=lambda item: (rank_order(item.rank), -item.paper.year)):
         title = row.paper.title.replace("|", "\\|")
         lines.append(f"| {row.rank} | {row.paper.year} | {row.venue} | {title} |")
     return "\n".join(lines)

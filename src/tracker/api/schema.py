@@ -19,6 +19,7 @@ from datetime import date, datetime
 
 from pydantic import BaseModel
 
+from ..classify.models import RankAssignment
 from ..models import Paper, Researcher, SourceName
 
 
@@ -60,6 +61,32 @@ class VersionOut(BaseModel):
     work_type: str
 
 
+class RankOut(BaseModel):
+    """The CORE rank of the venue a paper appeared in, and what it was read off.
+
+    A rank may be published where a verification verdict may not, and the difference is
+    what the statement is about: a verdict is a language model's judgement about a named
+    person's authorship, a rank is a property of a *venue* read out of a table any reader
+    can open (`data/core_ranks.json`). What is left behind here is the part that would be
+    a model speaking — `checked_by`, which names the model that matched the venue, and
+    `reasoning`, its prose. What is kept is what makes the rank checkable: the entry it
+    came from, the edition, and the version of the table in force when it was made, which
+    are the same three `tracker ranks --recheck` re-derives it from.
+    """
+
+    rank: str
+    #: How the venue was placed: an exact acronym, an alias, a title, or a model choosing
+    #: among candidates the table itself produced. Published as provenance, not judgement.
+    method: str
+    entry_key: str | None = None
+    entry_acronym: str | None = None
+    entry_title: str | None = None
+    edition: str | None = None
+    #: The venue string that matched, so a rank that looks wrong can be traced to it.
+    matched_on: str | None = None
+    taxonomy_version: str
+
+
 class PaperOut(BaseModel):
     paper_id: str
     title: str
@@ -84,6 +111,10 @@ class PaperOut(BaseModel):
     collections: list[str] = []
     versions: list[VersionOut] = []
     is_retracted: bool = False
+    #: None when the paper has no stored classification — nobody has run `tracker
+    #: classify` over it yet. Distinct from a rank of `unknown` (looked up, not in the
+    #: table) and `not-applicable` (not the kind of work CORE ranks).
+    core_rank: RankOut | None = None
     sources: list[SourceOut] = []
     #: field name -> the source whose value won the merge.
     field_provenance: dict[str, str] = {}
@@ -130,6 +161,7 @@ class BreakdownsOut(BaseModel):
     by_collection: dict[str, int] = {}
     coauthors: dict[str, int] = {}
     open_access: dict[str, int] = {}
+    by_core_rank: dict[str, int] = {}
     citations: int = 0
 
 
@@ -174,6 +206,27 @@ class CoverageOut(BaseModel):
     totals: CoverageRowOut
 
 
+class RankRowOut(BaseModel):
+    researcher_id: str
+    display_name: str
+    papers: int
+    per_rank: dict[str, int] = {}
+
+
+class RanksOut(BaseModel):
+    group: str | None = None
+    since_year: int | None = None
+    #: Column order, best tier first, then this tool's two labels and `unclassified`.
+    ranks: list[str] = []
+    rows: list[RankRowOut] = []
+    totals: RankRowOut
+    classified: int = 0
+    unclassified: int = 0
+    #: Every table version the stored assignments in scope name. More than one means the
+    #: table moved between runs — `tracker ranks --recheck` is the command that says how.
+    taxonomy_versions: list[str] = []
+
+
 class GapPaperOut(BaseModel):
     researcher_id: str
     paper_id: str
@@ -204,7 +257,20 @@ class MetaOut(BaseModel):
 # --------------------------------------------------------------------------------------
 
 
-def paper_out(paper: Paper) -> PaperOut:
+def rank_out(assignment: RankAssignment) -> RankOut:
+    return RankOut(
+        rank=str(assignment.rank),
+        method=str(assignment.method),
+        entry_key=assignment.entry_key,
+        entry_acronym=assignment.entry_acronym,
+        entry_title=assignment.entry_title,
+        edition=assignment.edition,
+        matched_on=assignment.matched_on,
+        taxonomy_version=assignment.taxonomy_version,
+    )
+
+
+def paper_out(paper: Paper, assignment: RankAssignment | None = None) -> PaperOut:
     return PaperOut(
         paper_id=paper.paper_id,
         title=paper.title,
@@ -260,6 +326,7 @@ def paper_out(paper: Paper) -> PaperOut:
             for version in paper.versions
         ],
         is_retracted=paper.is_retracted,
+        core_rank=rank_out(assignment) if assignment else None,
         sources=[
             SourceOut(source=str(ref.source), source_id=ref.source_id, fetched_at=ref.fetched_at)
             for ref in paper.sources

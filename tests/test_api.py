@@ -24,7 +24,12 @@ from tracker.models import (
     Verification,
     VerificationStatus,
 )
+from tracker.classify.models import ClassificationMethod, ClassificationStatus, RankAssignment
+from tracker.classify.store import ClassificationStore
+from tracker.classify.taxonomy import CoreRank
 from tracker.store import PaperStore, ResearcherStore
+
+from tracker.models import VenueType, WorkType
 
 from conftest import NOW, make_paper, make_researcher
 
@@ -80,6 +85,50 @@ def store(settings):
         papers.upsert(paper)
     papers.save()
     return settings
+
+
+@pytest.fixture
+def classified(store):
+    """Two of the three papers classified, one left alone.
+
+    The gap is the point: `unclassified` is a paper no classify run has reached, which is
+    a different fact from `unknown` (looked up, not in the table), and the surface has to
+    keep them apart. `checked_by` and `reasoning` are filled in with what a model would
+    have said, so the omission test has something to fail on.
+    """
+    classifications = ClassificationStore.load(store.classifications_path)
+    classifications.upsert(
+        RankAssignment(
+            paper_id="doi:10.1/one",
+            rank=CoreRank.A_STAR,
+            status=ClassificationStatus.LLM_OK,
+            method=ClassificationMethod.LLM_MATCHED,
+            entry_key="CORE2023:ICSE",
+            entry_acronym="ICSE",
+            entry_title="International Conference on Software Engineering",
+            edition="CORE2023",
+            matched_on="ICSE 2025",
+            venue_name="ICSE 2025",
+            checked_by="openai/gpt-5.6-terra",
+            reasoning="candidate 2 is the software engineering conference, not the ICSE workshop",
+            taxonomy_version="CORE2023",
+            taxonomy_digest="deadbeefcafe",
+            classified_at=NOW,
+        )
+    )
+    classifications.upsert(
+        RankAssignment(
+            paper_id="doi:10.1/two",
+            rank=CoreRank.NOT_APPLICABLE,
+            status=ClassificationStatus.NOT_APPLICABLE,
+            method=ClassificationMethod.NOT_APPLICABLE,
+            taxonomy_version="CORE2023",
+            taxonomy_digest="deadbeefcafe",
+            classified_at=NOW,
+        )
+    )
+    classifications.save()
+    return store
 
 
 @pytest.fixture
@@ -139,6 +188,34 @@ def test_the_store_is_untouched_by_a_read(settings, client):
     client.get("/api/v1/researchers/jane-zhang-kit/brief")
     client.get("/api/v1/coverage")
     assert (settings.papers_path.read_bytes(), settings.researchers_path.read_bytes()) == before
+
+
+def test_a_thesis_is_not_part_of_what_the_portal_reports(settings, client):
+    """A dissertation is a qualification, not the group's output, and it distorts every
+    count it appears in. Adding one to the store must change nothing the portal says."""
+    papers = PaperStore.load(settings.papers_path)
+    thesis = make_paper(
+        "On Some Structures: A Dissertation",
+        year=2023,
+        doi="10.1/thesis",
+        authors=["Jane Zhang"],
+        venue="Karlsruhe Institute of Technology",
+        venue_type=VenueType.OTHER,
+        work_type=WorkType.THESIS,
+        tracked_for=["jane-zhang-kit"],
+    )
+    papers.upsert(thesis)
+    papers.save()
+
+    assert client.get("/api/v1/meta").json()["papers"] == 3
+    assert client.get("/api/v1/papers").json()["total"] == 3
+    assert client.get("/api/v1/researchers/jane-zhang-kit/brief").json()["total"] == 2
+    assert client.get("/api/v1/coverage").json()["totals"]["papers"] == 4
+    assert client.get("/api/v1/ranks").json()["totals"]["papers"] == 3
+    assert "Dissertation" not in client.get("/api/v1/papers.csv").text
+    assert "Dissertation" not in client.get("/api/v1/papers.bib").text
+    # And it is not reachable by id either: the portal does not publish it at all.
+    assert client.get("/api/v1/papers/doi:10.1/thesis").status_code == 404
 
 
 def test_indexing_is_refused_at_the_header_and_in_robots(client):
@@ -288,6 +365,101 @@ def test_coverage_gaps_lists_the_actual_papers(client):
 
 def test_coverage_gaps_refuses_an_unknown_source(client):
     assert client.get("/api/v1/coverage/gaps", params={"source": "nowhere"}).status_code == 422
+
+
+# --------------------------------------------------------------------------------------
+# CORE ranks
+# --------------------------------------------------------------------------------------
+
+
+def test_a_paper_carries_the_rank_and_the_entry_it_was_read_off(classified, client):
+    """A rank without its table entry is a number to be trusted; with it, one to check."""
+    paper = client.get("/api/v1/papers/doi:10.1/one").json()
+    assert paper["core_rank"]["rank"] == "A*"
+    assert paper["core_rank"]["entry_key"] == "CORE2023:ICSE"
+    assert paper["core_rank"]["edition"] == "CORE2023"
+    assert paper["core_rank"]["matched_on"] == "ICSE 2025"
+    assert paper["core_rank"]["taxonomy_version"] == "CORE2023"
+
+
+def test_the_model_behind_a_rank_does_not_reach_the_wire(classified, client):
+    """Same rule as the verification block: the venue's tier is publishable, the model
+    that picked the candidate and the prose it wrote are not."""
+    for path in (
+        "/api/v1/papers",
+        "/api/v1/papers/doi:10.1/one",
+        "/api/v1/researchers/jane-zhang-kit/brief",
+        "/api/v1/ranks",
+    ):
+        body = client.get(path).text
+        assert "gpt-5.6-terra" not in body
+        assert "checked_by" not in body
+        assert "reasoning" not in body
+        assert "deadbeefcafe" not in body
+
+
+def test_an_unclassified_paper_says_nothing_rather_than_guessing(classified, client):
+    assert client.get("/api/v1/papers/doi:10.1/three").json()["core_rank"] is None
+
+
+def test_a_store_with_no_classifications_still_answers(client):
+    """`tracker classify` has never run here — every paper is unclassified, and the
+    surface has to render that rather than 500."""
+    assert client.get("/api/v1/papers/doi:10.1/one").json()["core_rank"] is None
+    ranks = client.get("/api/v1/ranks").json()
+    assert ranks["classified"] == 0
+    assert ranks["unclassified"] == 3
+    assert ranks["taxonomy_versions"] == []
+
+
+def test_the_brief_counts_ranks_over_the_window_not_the_page(classified, client):
+    brief = client.get("/api/v1/researchers/jane-zhang-kit/brief", params={"limit": 1}).json()
+    assert len(brief["papers"]) == 1
+    assert brief["breakdowns"]["by_core_rank"] == {"A*": 1, "not-applicable": 1}
+
+
+def test_ranks_pivots_per_researcher_and_counts_a_shared_paper_once(classified, client):
+    ranks = client.get("/api/v1/ranks").json()
+    rows = {row["researcher_id"]: row for row in ranks["rows"]}
+    assert rows["jane-zhang-kit"]["per_rank"] == {"A*": 1, "not-applicable": 1}
+    assert rows["ada-lovelace-kit"]["per_rank"] == {"not-applicable": 1, "unclassified": 1}
+    # Both rows hold the shared paper; the total holds it once.
+    assert ranks["totals"]["papers"] == 3
+    assert ranks["totals"]["per_rank"] == {"A*": 1, "not-applicable": 1, "unclassified": 1}
+    assert ranks["ranks"] == ["A*", "not-applicable", "unclassified"]
+    assert ranks["classified"] == 2 and ranks["unclassified"] == 1
+    assert ranks["taxonomy_versions"] == ["CORE2023"]
+
+
+def test_ranks_filters_by_group_and_year(classified, client):
+    ess = client.get("/api/v1/ranks", params={"group": "ess"}).json()  # Ada only
+    assert ess["totals"]["per_rank"] == {"not-applicable": 1, "unclassified": 1}
+    recent = client.get("/api/v1/ranks", params={"since_year": 2024}).json()
+    assert recent["totals"]["per_rank"] == {"A*": 1, "not-applicable": 1}
+
+
+def test_ranks_for_an_empty_group_is_a_404(client):
+    assert client.get("/api/v1/ranks", params={"group": "nobody"}).status_code == 404
+
+
+def test_papers_filter_on_rank_including_the_unclassified_ones(classified, client):
+    top = client.get("/api/v1/papers", params={"rank": "A*"}).json()
+    assert [paper["paper_id"] for paper in top["papers"]] == ["doi:10.1/one"]
+    none = client.get("/api/v1/papers", params={"rank": "unclassified"}).json()
+    assert [paper["paper_id"] for paper in none["papers"]] == ["doi:10.1/three"]
+    assert client.get("/api/v1/papers", params={"rank": "A+"}).status_code == 422
+
+
+def test_papers_sort_by_rank_puts_the_unclassified_last(classified, client):
+    rows = client.get("/api/v1/papers", params={"sort": "rank"}).json()["papers"]
+    assert [paper["paper_id"] for paper in rows] == ["doi:10.1/one", "doi:10.1/two", "doi:10.1/three"]
+
+
+def test_csv_export_carries_the_rank_and_leaves_it_empty_when_there_is_none(classified, client):
+    lines = client.get("/api/v1/papers.csv", params={"sort": "rank"}).text.strip().splitlines()
+    assert "core_rank" in lines[0]
+    assert ",A*," in lines[1]
+    assert lines[3].endswith(',,openalex')
 
 
 # --------------------------------------------------------------------------------------

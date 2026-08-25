@@ -30,3 +30,8 @@ export function paperLink(paper: { doi: string | null; arxiv_id: string | null; 
   if (paper.arxiv_id) return `https://arxiv.org/abs/${paper.arxiv_id}`
   return paper.landing_url
 }
+
+/** A CORE rank as a class name: `A*` and `Australasian B` both have to survive it. */
+export function rankSlug(rank: string): string {
+  return rank.replace(/\*/g, 'star').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()
+}

@@ -33,6 +33,14 @@ RANKABLE_WORK_TYPES = frozenset({WorkType.CONFERENCE_PAPER})
 #: ... unless the venue itself says conference, whatever the work type claims.
 RANKABLE_VENUE_TYPES = frozenset({VenueType.CONFERENCE})
 
+#: Words a venue string uses about itself when it is a satellite of a bigger event. DBLP
+#: files a co-located workshop under its *host* conference's key — a decade of VANET
+#: workshops sit under `conf/mobicom/`, SEAMS papers under `conf/icse/` — so a key alone
+#: would promote a workshop to its host's rank. Matched against the entry's own title,
+#: because CORE ranks workshops too: WETICE is a workshop in the table's own words and
+#: must not be refused by this.
+SATELLITE_WORDS = ("workshop", "companion", "doctoral", "tutorial", "poster", "demo", "student")
+
 #: Below this fuzzy title score a table entry is not even a candidate worth showing.
 CANDIDATE_FLOOR = 70
 MAX_CANDIDATES = 6
@@ -135,7 +143,52 @@ def match_paper(paper: Paper, taxonomy: Taxonomy, *, now: datetime, run_id: str 
                 detail=f"exact title on {venue.name!r}",
             )
 
-    # 3. neither settles it: offer candidates, or state that there are none
+    # 3. two independent signals from the rest of the record.
+    #
+    # Neither is the venue string, which is where the first two rules gave up: the DBLP
+    # key names the venue where the string cannot be read at all ('Proceedings DCC'99
+    # Data Compression Conference (Cat. No. PR00096)'), and a table title quoted verbatim
+    # inside a long proceedings string identifies the entry it came from. Both are
+    # checkable after the fact, which is what separates them from a model's guess.
+    #
+    # Where both fire and disagree, neither decides. The disagreement is real — DBLP's
+    # filing and the venue string genuinely point at different entries for SEAMS papers
+    # at ICSE — and a paper two signals cannot agree on is exactly the paper a human or
+    # a model should look at.
+    from_key = dblp_entry(paper, taxonomy)
+    from_title = taxonomy.longest_title_within(venue.name) if venue.name else None
+    if from_key and from_title and from_key.key != from_title.key:
+        from_key = from_title = None
+
+    if from_key is not None:
+        return MatchResult(
+            assignment=assign(
+                from_key.rank,
+                ClassificationStatus.RULE_OK,
+                ClassificationMethod.DBLP_KEY,
+                entry=from_key,
+                matched_on=paper.ids.dblp_key,
+                reasoning=(
+                    f"the DBLP key files this under {from_key.acronym}"
+                    + (", and the venue string quotes that entry's title" if from_title else "")
+                ),
+            ),
+            detail=f"dblp key on {paper.ids.dblp_key!r}",
+        )
+    if from_title is not None:
+        return MatchResult(
+            assignment=assign(
+                from_title.rank,
+                ClassificationStatus.RULE_OK,
+                ClassificationMethod.TITLE_SUBSTRING,
+                entry=from_title,
+                matched_on=from_title.title,
+                reasoning=f"the venue string quotes the table's title for {from_title.acronym} verbatim",
+            ),
+            detail=f"title substring on {from_title.acronym!r}",
+        )
+
+    # 4. neither settles it: offer candidates, or state that there are none
     candidates = [entry for entry, _ in taxonomy.nearest(venue.name or venue.short_name or "", MAX_CANDIDATES, CANDIDATE_FLOOR)]
     for probe in _acronym_probes(venue.short_name, venue.name):
         for entry in taxonomy.by_acronym(probe):
@@ -153,6 +206,43 @@ def match_paper(paper: Paper, taxonomy: Taxonomy, *, now: datetime, run_id: str 
             detail="no candidate",
         )
     return MatchResult(candidates=candidates[:MAX_CANDIDATES], detail=f"{len(candidates)} candidates")
+
+
+def dblp_entry(paper: Paper, taxonomy: Taxonomy) -> CoreEntry | None:
+    """The table entry the record's own DBLP key names, if it names one unambiguously.
+
+    `conf/icassp/HartensteinSB97` says ICASSP where the venue string says '1997 IEEE
+    International Conference on Acoustics, Speech, and Signal Processing'. The key is
+    curated per venue, so it survives the reformatting, the 'Cat. No.' suffixes and the
+    ordinals that defeat every string rule.
+
+    Refused for a satellite event: see `SATELLITE_WORDS`.
+    """
+    acronym = dblp_venue_acronym(paper.ids.dblp_key)
+    if not acronym:
+        return None
+    entry = _unambiguous(taxonomy.by_acronym(acronym))
+    if entry is None:
+        return None
+    venue_text = " ".join(
+        part for part in ((paper.venue.name if paper.venue else None), (paper.venue.short_name if paper.venue else None)) if part
+    ).lower()
+    entry_text = f"{entry.title} {entry.acronym}".lower()
+    if any(word in venue_text for word in SATELLITE_WORDS) and not any(word in entry_text for word in SATELLITE_WORDS):
+        return None
+    return entry
+
+
+def dblp_venue_acronym(dblp_key: str | None) -> str | None:
+    """The venue segment of a DBLP key: `conf/icse/GrassiMM13` -> `icse`.
+
+    Only `conf/`. A `journals/` key names a journal, which CORE does not rank, and the
+    work-type rule has already answered for those.
+    """
+    parts = (dblp_key or "").split("/")
+    if len(parts) > 2 and parts[0] == "conf" and parts[1].strip():
+        return parts[1].strip()
+    return None
 
 
 def is_rankable(paper: Paper) -> bool:

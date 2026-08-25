@@ -461,9 +461,10 @@ npm --prefix web install && npm --prefix web run build
 tracker serve                      # http://127.0.0.1:8000
 ```
 
-Three views: a person (their brief for a window, the papers, and when the record was last
-pulled), a search across the whole store with CSV and BibTeX export, and the coverage
-table per cohort with the list of papers a given source is missing. `deploy/` has the
+Four views: a person (their brief for a window, the papers, and when the record was last
+pulled), a search across the whole store with CSV and BibTeX export, the coverage
+table per cohort with the list of papers a given source is missing, and the CORE rank
+distribution per researcher, where every number opens the papers behind it. `deploy/` has the
 systemd unit, the nginx configuration and the crontab; `docs/DEPLOY.md` is the runbook,
 including the order that matters — build, then restart, never the other way round.
 
@@ -476,14 +477,30 @@ leaves `papers.jsonl` and `researchers.json` byte-identical.
 
 **It publishes bibliography and provenance, not verdicts.** `api/schema.py` is a
 hand-written projection: title, authors, venue, ids, open access, citations, which sources
-hold the record, which source won each merged field, and — for a person — the evidence
-their identity was accepted on and the ids the evidence could *not* confirm. What it never
+hold the record, which source won each merged field, the CORE rank of the venue with the
+table entry it was read off, and — for a person — the evidence their identity was accepted
+on and the ids the evidence could *not* confirm. What it never
 returns is the verification block: whether a model was asked about a paper, what it
 answered, how confident it was. That is operational detail for the maintainer's CLI, and
 publishing it would turn a language model's judgement into a public statement about a
 named person's work. Deriving the response from the stored `Paper` would have shipped it
 by default, which is exactly why the projection is written out by hand and why a test
 asserts the omission.
+
+A CORE rank is published where a verdict is not, and the line is what the statement is
+about. A verdict is a model's judgement about whether a named person wrote a paper; a rank
+is a property of a *venue*, read out of `data/core_ranks.json`, which anyone can open. So
+the tier, the entry key, the edition and the table version go out — they are what make the
+rank checkable — and the two fields that would be a model speaking, `checked_by` and
+`reasoning`, stay in the CLI with the verdicts. The papers CSV gains a `core_rank` column
+on the same terms, empty for a paper no classify run has reached.
+
+**It does not list dissertations.** A thesis is a qualification rather than the group's
+published output, and one per person distorts every count it appears in — always single
+author, always not-applicable to CORE. `api/app.py` drops them where the web surface reads
+the store, so no handler can forget: they are absent from lists, briefs, coverage, the rank
+distribution, the exports and the meta count, and a direct id lookup is a 404. The store
+keeps them and the CLI still sees them.
 
 **It asks not to be indexed.** `robots.txt` and `X-Robots-Tag: noindex` on every response.
 Everything here comes from public sources, but a page per named researcher — including
@@ -511,19 +528,28 @@ be checked afterwards.
 
 ```bash
 tracker classify --group kastel          # classify what is not classified yet
-tracker ranks --group kastel             # A* 14, A 22, B 5, not-applicable 41, unknown 9
+tracker ranks --group kastel             # A* 35, A 77, B 138, not-applicable 977, unknown 70
 tracker ranks --explain doi:10.1145/1234.5678
 tracker ranks --recheck                 # re-derive every stored rank from the table
 tracker taxonomy --search architecture  # what the table holds
 ```
 
-**The taxonomy is closed and total.** Ten labels, and every paper gets exactly one. Eight
-are CORE's own tiers — `A*`, `A`, `B`, `C`, `Australasian B`, `National`, `Regional`,
-`Unranked`. Two are this tool's, because the alternative to naming them is a silent gap:
-`not-applicable` for work CORE does not rank (a journal article, a preprint, a thesis) and
-`unknown` for a conference paper whose venue the table does not list. A table may only
-state the eight; `unknown` is a statement about our lookup, and code refuses to load a
-table that claims it.
+**The taxonomy is closed and total.** Eleven labels, and every paper gets exactly one.
+Nine are CORE's own tiers — `A*`, `A`, `B`, `C`, `Australasian B`, `Australasian C`,
+`National`, `Regional`, `Unranked`. Two are this tool's, because the alternative to naming
+them is a silent gap: `not-applicable` for work CORE does not rank (a journal article, a
+preprint, a thesis) and `unknown` for a conference paper whose venue the table does not
+list. A table may only state the nine; `unknown` is a statement about our lookup, and code
+refuses to load a table that claims it.
+
+The national and regional tiers absorb the country the export names them with: the real
+CORE2023 file writes `National: USA`, `National:China`, `National Russia`,
+`National(Spain)` and `Regional - Baltic`, which are CORE's sub-labels on tiers this
+vocabulary already has. What it will not do is turn a *status* into a rank — a row marked
+`TBR`, `Journal Published` or `Multiconference` states what happened to a venue, not what
+tier it holds, so the row is dropped and papers there come back `unknown`. A spelling
+outside both sets still refuses to load, because a table that says something new is a file
+to look at rather than a row to reinterpret.
 
 **The table is local data.** It lives in the store, at `data/core_ranks.json`, next to the
 papers it classifies — and it is tracked in git like the watchlist, because a rank you
@@ -537,9 +563,10 @@ tracker ranks --recheck                 # which stored classifications that edit
 tracker classify --refresh              # re-derive them
 ```
 
-The repository ships a subset of the CORE2023 round covering the venues this watchlist
-publishes in — enough to be useful, and explicitly not the authority. Export the current
-list from the [CORE portal](https://portal.core.edu.au) and bring it in wholesale:
+`data/core_ranks.json` holds the full CORE2023 round as exported from the portal — 923
+venues, after the 33 rows that state a status rather than a tier are dropped. It is a
+snapshot, not the authority: re-export it when CORE publishes a new round, or edit it in
+place when you disagree with a row.
 
 ```bash
 tracker taxonomy --taxonomy ~/Downloads/CORE.csv --localize   # writes data/core_ranks.json
@@ -553,7 +580,24 @@ this repository ships — and `tracker taxonomy` says which one answered.
 **Rules decide, the model only points.** The workflow is
 `select → match → resolve → gate → commit`. `match` is deterministic: an acronym or a
 full title the table holds needs no model at all, and neither does a paper that is not a
-conference paper. Only what is left — a venue string that resembles several entries, or
+conference paper.
+
+Two further rules read the rest of the record rather than the venue string, because the
+venue string is often the worst-written field a source has. `Proceedings DCC'99 Data
+Compression Conference (Cat. No. PR00096)` defeats every string rule, but the record's own
+DBLP key, `conf/dcc/WagnerHHHS99`, names the venue outright — DBLP curates that segment per
+venue, so it survives the reformatting and the ordinals. And a long proceedings title very
+often quotes the table's own title word for word, which identifies the entry rather than
+resembling it; the *longest* quoted title wins, because ICSE's title is the opening of
+SEFM's and taking the first hit would file a B conference as an A*.
+
+Both have a failure mode worth stating. DBLP files a co-located event under its host's
+key: a decade of VANET workshops sit under `conf/mobicom/` and SEAMS papers under
+`conf/icse/`, so a key alone would promote a workshop to its host's rank. A venue string
+that calls itself a workshop, matched to an entry whose own title does not, is refused —
+and matched against the *entry's* words, because CORE ranks workshops too and WETICE is one
+in the table's own title. Where both rules fire and disagree, neither decides: that
+disagreement is exactly the paper a human or a model should look at. Only what is left — a venue string that resembles several entries, or
 none exactly — reaches the model, and the question it is asked is *which of these
 candidates is this venue*, answered with an index. It is never shown a rank and its answer
 schema has no field for one, so a rank can only ever be read off the table entry the index

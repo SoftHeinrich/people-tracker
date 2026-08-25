@@ -31,6 +31,22 @@ export interface SourceRef {
   fetched_at: string
 }
 
+/**
+ * The CORE rank of the venue, and what it was read off. There is no `checked_by` and no
+ * `reasoning` here because the server does not send them: a tier comes from a table a
+ * reader can open, and that is the half of a classification that may be published.
+ */
+export interface CoreRank {
+  rank: string
+  method: string
+  entry_key: string | null
+  entry_acronym: string | null
+  entry_title: string | null
+  edition: string | null
+  matched_on: string | null
+  taxonomy_version: string
+}
+
 export interface Paper {
   paper_id: string
   title: string
@@ -50,6 +66,8 @@ export interface Paper {
   pdf_url: string | null
   collections: string[]
   is_retracted: boolean
+  /** null when no classify run has reached this paper — not the same as `unknown`. */
+  core_rank: CoreRank | null
   sources: SourceRef[]
   field_provenance: Record<string, string>
   tracked_for: string[]
@@ -90,6 +108,7 @@ export interface Breakdowns {
   by_collection: Record<string, number>
   coauthors: Record<string, number>
   open_access: Record<string, number>
+  by_core_rank: Record<string, number>
   citations: number
 }
 
@@ -130,6 +149,24 @@ export interface Coverage {
   collections: string[]
   rows: CoverageRow[]
   totals: CoverageRow
+}
+
+export interface RankRow {
+  researcher_id: string
+  display_name: string
+  papers: number
+  per_rank: Record<string, number>
+}
+
+export interface Ranks {
+  group: string | null
+  since_year: number | null
+  ranks: string[]
+  rows: RankRow[]
+  totals: RankRow
+  classified: number
+  unclassified: number
+  taxonomy_versions: string[]
 }
 
 export interface Gaps {

@@ -25,6 +25,8 @@ class ClassificationMethod(StrEnum):
     EXACT_ACRONYM = "exact_acronym"
     EXACT_TITLE = "exact_title"
     ALIAS = "alias"
+    DBLP_KEY = "dblp_key"  # the venue named by the record's own DBLP key
+    TITLE_SUBSTRING = "title_substring"  # the table's title, quoted inside the venue string
     LLM_MATCHED = "llm_matched"  # the model chose among candidates the table produced
     NOT_APPLICABLE = "not_applicable"  # not the kind of work CORE ranks
     NO_MATCH = "no_match"  # a conference paper the table does not list
